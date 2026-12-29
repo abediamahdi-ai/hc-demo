@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbit · پلتفرم یکپارچه سرمایه انسانی شرکت شما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ORBIT DESIGN SYSTEM — tokens shared by every planet
+   Each module overrides only --p (planet accent) and --p2.
+   ========================================================= */
+:root{
+  --bg:#060D1A; --bg2:#0A1628; --surface:#0E1C33; --surface2:#122442; --line:rgba(200,169,107,.16); --line2:rgba(255,255,255,.07);
+  --tx:#F4F5F7; --tx2:#C9D1DC; --tx3:#97A3B5; --mut:#6F7E93;
+  --gold:#C8A96B; --champ:#E3C98B; --goldl:#F4E2B4;
+  --ok:#3FBF8F; --warn:#E5A84B; --bad:#E5636B; --info:#5B9BF0;
+  --p:#C8A96B; --p2:#E3C98B;
+  --r-sm:8px; --r:14px; --r-lg:22px;
+  --sh:0 10px 40px rgba(0,0,0,.35); --sh-sm:0 4px 14px rgba(0,0,0,.25);
+  --font:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+[data-theme="light"]{
+  --bg:#F3F1EC; --bg2:#EAE6DD; --surface:#FFFFFF; --surface2:#F7F5F0; --line:rgba(140,110,50,.18); --line2:rgba(10,20,40,.08);
+  --tx:#0E1A2E; --tx2:#2B3A52; --tx3:#55657D; --mut:#7D8AA0; --sh:0 10px 30px rgba(20,30,50,.10); --sh-sm:0 3px 10px rgba(20,30,50,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);font-size:14px;line-height:1.75;padding-top:var(--safe-t);padding-bottom:var(--safe-b);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--p2)}
+.en{font-family:var(--serif);letter-spacing:.04em}
+.num{font-feature-settings:"tnum"}
+[hidden]{display:none!important}
+::selection{background:rgba(200,169,107,.35)}
+
+/* ---------- buttons / inputs ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface2);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:500;transition:.18s;white-space:nowrap}
+.btn:hover{border-color:var(--p);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,var(--p),var(--p2));color:#0B1424;border-color:transparent;font-weight:700}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad);border-color:rgba(229,99,107,.35)}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn.xs{padding:2px 8px;font-size:12px;border-radius:7px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.inp,select.inp,textarea.inp{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;outline:none;transition:.15s}
+.inp:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(200,169,107,.15)}
+label.f{display:block;font-size:12.5px;color:var(--tx3);margin:0 0 5px}
+.field{margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.muted{color:var(--tx3)} .sm{font-size:12.5px} .xs{font-size:11.5px}
+
+/* ---------- cards / kpis / tables ---------- */
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:18px;box-shadow:var(--sh-sm)}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--p)}
+.kpi .v{font-size:24px;font-weight:800;margin-top:2px}
+.kpi .l{color:var(--tx3);font-size:12.5px}
+.kpi .d{font-size:11.5px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:right;color:var(--tx3);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr:hover td{background:rgba(200,169,107,.04)}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;border:1px solid var(--line2);background:var(--bg2);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(63,191,143,.35);background:rgba(63,191,143,.08)}
+.chip.warn{color:var(--warn);border-color:rgba(229,168,75,.35);background:rgba(229,168,75,.08)}
+.chip.bad{color:var(--bad);border-color:rgba(229,99,107,.35);background:rgba(229,99,107,.08)}
+.chip.info{color:var(--info);border-color:rgba(91,155,240,.35);background:rgba(91,155,240,.08)}
+.chip.p{color:var(--p2);border-color:var(--line);background:rgba(200,169,107,.08)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--mut)}
+.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)} .dot.warn{background:var(--warn);box-shadow:0 0 8px var(--warn)} .dot.bad{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.bar{height:7px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:99px}
+.empty{padding:30px;text-align:center;color:var(--tx3)}
+.sec-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.sec-t h2{margin:0;font-size:20px;font-weight:800}
+.sec-t p{margin:2px 0 0;color:var(--tx3);font-size:13px}
+.note{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--tx3);background:rgba(200,169,107,.04)}
+
+/* ---------- top bar (shared) ---------- */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(6,13,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+[data-theme="light"] .top{background:rgba(255,255,255,.85)}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;color:inherit}
+.brand .logo{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--goldl),var(--gold) 45%,#5a4320 100%);box-shadow:0 0 18px rgba(200,169,107,.45)}
+.brand b{font-family:var(--serif);font-size:20px;letter-spacing:.12em;color:var(--champ)}
+.brand small{display:block;font-size:11px;color:var(--tx3);margin-top:-4px}
+.crumb{display:flex;align-items:center;gap:8px;color:var(--tx3);font-size:13px}
+.crumb .pl{width:16px;height:16px;border-radius:50%}
+.top .sp{flex:1}
+.ubtn{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line2);border-radius:999px;padding:4px 4px 4px 12px;cursor:pointer}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:linear-gradient(135deg,#1d3560,#0d1d38);color:var(--champ);border:1px solid var(--line)}
+.menu{position:absolute;top:56px;left:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);min-width:240px;padding:8px;z-index:60}
+.menu button{display:flex;width:100%;gap:8px;align-items:center;background:none;border:0;padding:9px 10px;border-radius:9px;cursor:pointer;text-align:right}
+.menu button:hover{background:var(--surface2)}
+.datebx{font-size:11.5px;color:var(--tx3);text-align:left;line-height:1.4}
+@media(max-width:760px){.datebx,.crumb .lbl2{display:none}.brand small{display:none}}
+
+/* ---------- LOGIN ---------- */
+#v-login{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;background:radial-gradient(ellipse at 70% 40%,#10264a 0%,#060D1A 60%)}
+@media(max-width:900px){#v-login{grid-template-columns:1fr}.lg-art{display:none!important}}
+.lg-art{position:relative;overflow:hidden;display:grid;place-items:center}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 85% 15%,#fff9,transparent),radial-gradient(1px 1px at 10% 70%,#fff5,transparent),radial-gradient(1px 1px at 55% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 30% 50%,#fff4,transparent),radial-gradient(1px 1px at 90% 85%,#fff7,transparent);background-size:340px 340px;opacity:.7}
+.lg-sys{position:relative;width:min(520px,80%);aspect-ratio:1}
+.lg-sys .ring{position:absolute;border:1px solid rgba(200,169,107,.18);border-radius:50%;inset:var(--i)}
+.lg-sys .core{position:absolute;inset:40%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF4D6,#E3C98B 30%,#8a6a30 70%,#3b2c12);box-shadow:0 0 60px rgba(227,201,139,.55),0 0 140px rgba(200,169,107,.25);animation:pulse 5s ease-in-out infinite}
+.lg-sys .orb{position:absolute;inset:0;animation:spin var(--t) linear infinite}
+.lg-sys .orb i{position:absolute;top:var(--y);left:50%;width:var(--s);height:var(--s);border-radius:50%;transform:translate(-50%,-50%);background:var(--c);box-shadow:0 0 18px var(--g)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 80px rgba(227,201,139,.7),0 0 180px rgba(200,169,107,.32)}}
+.lg-cap{position:absolute;bottom:8%;right:0;left:0;text-align:center}
+.lg-cap b{font-family:var(--serif);font-size:44px;letter-spacing:.32em;color:var(--champ);display:block;line-height:1}
+.lg-cap span{color:var(--tx3);font-size:13px}
+.lg-form{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.lg-box{width:100%;max-width:400px}
+.lg-box h1{font-size:24px;margin:14px 0 4px;font-weight:800}
+.lg-box .card{padding:26px;background:rgba(14,28,51,.75);backdrop-filter:blur(10px);border-color:var(--line)}
+.demo{margin-top:16px}
+.demo button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;background:transparent;border:1px solid var(--line2);border-radius:10px;padding:7px 12px;margin-bottom:6px;cursor:pointer;font-size:12.5px;text-align:right}
+.demo button:hover{border-color:var(--gold)}
+.err{color:var(--bad);font-size:12.5px;min-height:18px}
+.otp{display:flex;gap:8px;direction:ltr;justify-content:center}
+.otp input{width:46px;height:52px;text-align:center;font-size:22px;font-weight:700;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+
+/* ---------- GALAXY ---------- */
+#v-galaxy{min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#0f2546 0%,#060D1A 62%)}
+[data-theme="light"] #v-galaxy{background:radial-gradient(ellipse at 50% 45%,#FFFFFF 0%,#ECE7DC 70%)}
+.gx-wrap{max-width:1280px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr 330px;gap:18px}
+@media(max-width:1100px){.gx-wrap{grid-template-columns:1fr}}
+.gx-hello h1{margin:0;font-size:22px;font-weight:800}
+.gx-hello p{margin:2px 0 0;color:var(--tx3)}
+.gx-stage{position:relative;width:100%;max-width:780px;margin:6px auto 0;aspect-ratio:1}
+.gx-stage .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(200,169,107,.20);transform:translate(-50%,-50%)}
+.gx-stage .ring.altair{border:2px solid rgba(143,199,255,.35);box-shadow:0 0 30px rgba(120,180,255,.18),inset 0 0 30px rgba(120,180,255,.12)}
+[data-theme="light"] .gx-stage .ring{border-color:rgba(140,110,50,.25)}
+.gx-core{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#FFF4D6,#E3C98B 30%,#8a6a30 70%,#3b2c12);box-shadow:0 0 60px rgba(227,201,139,.5),0 0 140px rgba(200,169,107,.22);animation:pulse 5s ease-in-out infinite;display:grid;place-items:center}
+.gx-core span{font-family:var(--serif);font-weight:700;color:#2a1d07;font-size:clamp(14px,2.2vw,22px);letter-spacing:.16em}
+.gx-core em{position:absolute;bottom:-26px;font-style:normal;font-size:12px;color:var(--champ);white-space:nowrap}
+.altair-tag{position:absolute;left:50%;transform:translateX(-50%);background:rgba(10,24,48,.85);border:1px solid rgba(143,199,255,.4);color:#BFE0FF;padding:2px 12px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap;z-index:3}
+[data-theme="light"] .altair-tag{background:#fff;color:#2462a8}
+.planet{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;animation:float 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes float{50%{margin-top:-6px}}
+.planet .sph{width:var(--sz);height:var(--sz);border-radius:50%;background:var(--bgc);box-shadow:0 0 26px var(--gl),inset -8px -10px 18px rgba(0,0,0,.45);transition:.25s;position:relative}
+.planet:hover .sph{transform:scale(1.08);box-shadow:0 0 44px var(--gl),inset -8px -10px 18px rgba(0,0,0,.45)}
+.planet .nm{font-weight:700;font-size:13px;white-space:nowrap}
+.planet .sb{font-size:11px;color:var(--tx3);margin-top:-6px;white-space:nowrap}
+.planet .badge{position:absolute;top:-4px;left:-4px;background:var(--bad);color:#fff;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 6px;line-height:18px}
+.planet.maint .sph{filter:grayscale(.8) brightness(.7)}
+.planet.maint .nm:after{content:" · در حال نگهداری";color:var(--warn);font-weight:400;font-size:11px}
+.planet.org .nm{font-weight:500;font-size:12px;color:var(--tx2)}
+.moon{position:absolute;top:-8px;right:-14px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e9d7ff,#8b6ccf 55%,#2e1d57);box-shadow:0 0 10px rgba(160,120,255,.6);border:0;cursor:pointer}
+.moon:hover{transform:scale(1.15)}
+.gx-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:12px;color:var(--tx3)}
+.gx-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px;vertical-align:-1px}
+.gx-list{display:none;margin-top:18px}
+@media(max-width:700px){.gx-stage{display:none}.gx-legend{display:none}.gx-list{display:grid}}
+.mcard{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:12px;cursor:pointer;text-align:right;width:100%}
+.mcard .sph{width:44px;height:44px;border-radius:50%;flex:none;background:var(--bgc);box-shadow:0 0 14px var(--gl)}
+.side .card{margin-bottom:14px}
+.notice{border-right:3px solid var(--gold);padding:8px 12px;background:rgba(200,169,107,.06);border-radius:8px;margin-bottom:8px;font-size:13px}
+.lunch{display:flex;gap:10px;align-items:center}
+
+/* ---------- MODULE SHELL (unified) ---------- */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 57px)}
+.sidenav{background:var(--bg2);border-left:1px solid var(--line2);padding:18px 12px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+.sidenav .mhead{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+.sidenav .mhead .sph{width:42px;height:42px;border-radius:50%;background:var(--bgc);box-shadow:0 0 18px var(--gl);flex:none}
+.sidenav .mhead b{display:block;font-size:15px}
+.sidenav .mhead span{font-size:11.5px;color:var(--tx3)}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--tx2);text-decoration:none;cursor:pointer;margin-bottom:2px;font-size:13.5px}
+.nav a:hover{background:var(--surface)}
+.nav a.on{background:var(--surface);color:var(--tx);box-shadow:inset -3px 0 0 var(--p)}
+.nav .grp{font-size:11px;color:var(--mut);padding:12px 12px 4px;letter-spacing:.03em}
+.nav svg{width:17px;height:17px;flex:none;opacity:.85}
+.main{padding:22px 26px 60px;min-width:0}
+.lvl{font-size:11.5px;color:var(--tx3);padding:10px 12px;margin-top:14px;border-top:1px solid var(--line2)}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.sidenav{position:static;height:auto;border-left:0;border-bottom:1px solid var(--line2);padding:10px}.sidenav .mhead{border:0;padding-bottom:6px;margin:0}.nav{display:flex;overflow-x:auto;gap:4px}.nav a{white-space:nowrap}.nav .grp,.lvl{display:none}.main{padding:16px 14px 80px}}
+
+/* kanban */
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.kcol{background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:10px;min-height:200px}
+.kcol h4{margin:0 0 10px;font-size:13px;display:flex;justify-content:space-between}
+.kc{background:var(--surface);border:1px solid var(--line2);border-radius:11px;padding:10px;margin-bottom:8px;font-size:12.5px}
+.kc b{font-size:13px}
+.kc .acts{display:flex;gap:4px;margin-top:8px}
+
+/* ---------- ORBIT DRAWER ---------- */
+.fab{position:fixed;left:20px;bottom:calc(20px + var(--safe-b));z-index:50;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#FFF4D6,#E3C98B 30%,#8a6a30 75%);box-shadow:0 0 30px rgba(227,201,139,.55);display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#2a1d07;font-size:13px;letter-spacing:.1em}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(420px,100vw);background:var(--surface);border-right:1px solid var(--line);z-index:70;display:flex;flex-direction:column;box-shadow:var(--sh);transform:translateX(-102%);transition:.28s}
+.drawer.open{transform:none}
+.drawer header{padding:16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;padding-top:calc(16px + var(--safe-t))}
+.drawer .msgs{flex:1;overflow:auto;padding:16px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;margin-bottom:10px;font-size:13.5px}
+.msg.u{background:var(--surface2);margin-right:auto;border-bottom-left-radius:4px}
+.msg.a{background:rgba(200,169,107,.07);border:1px solid var(--line);border-bottom-right-radius:4px}
+.msg.a.deny{background:rgba(229,99,107,.06);border-color:rgba(229,99,107,.3)}
+.route{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--tx3);margin-bottom:5px}
+.drawer form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line2);padding-bottom:calc(12px + var(--safe-b))}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.sugg button{font-size:12px;border:1px solid var(--line);background:transparent;border-radius:99px;padding:4px 10px;cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65}
+
+/* modal / toast */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(3,7,15,.6);padding:16px}
+.modal .card{width:min(520px,100%);max-height:88vh;overflow:auto;border-color:var(--line)}
+.toasts{position:fixed;bottom:calc(90px + var(--safe-b));right:20px;z-index:95;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--surface);border:1px solid var(--line);border-right:3px solid var(--ok);padding:10px 14px;border-radius:11px;box-shadow:var(--sh);font-size:13px;max-width:340px;animation:tin .25s}
+.toast.bad{border-right-color:var(--bad)} .toast.warn{border-right-color:var(--warn)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+
+/* admin specifics */
+.mx select{background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:4px 6px;font-size:12px}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:right}
+.lv-none{color:var(--mut)} .lv-view{color:var(--info)} .lv-use{color:var(--ok)} .lv-manage{color:var(--champ)}
+.upt{display:flex;gap:2px;height:22px;align-items:flex-end}
+.upt i{flex:1;border-radius:2px;background:var(--ok);opacity:.85}
+.upt i.w{background:var(--warn)} .upt i.b{background:var(--bad)}
+.spark{width:100%;height:36px}
+.sw{position:relative;display:inline-block;width:38px;height:22px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:var(--bg2);border:1px solid var(--line2);border-radius:99px;cursor:pointer;transition:.2s}
+.sw span:before{content:"";position:absolute;width:16px;height:16px;top:2px;right:2px;background:var(--mut);border-radius:50%;transition:.2s}
+.sw input:checked+span{background:rgba(63,191,143,.25);border-color:var(--ok)}
+.sw input:checked+span:before{transform:translateX(-16px);background:var(--ok)}
+.log{font-size:12.5px}
+.log .ln{display:grid;grid-template-columns:150px 120px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)}
+@media(max-width:700px){.log .ln{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line2);background:transparent;border-radius:99px;padding:5px 14px;cursor:pointer;font-size:12.5px}
+.tabs button.on{background:var(--p);color:#0B1424;border-color:var(--p);font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   1) CATALOG — planets, roles, agents
+   ========================================================= */
+var LEVELS=['none','view','use','manage'];
+var LV_FA={none:'بدون دسترسی',view:'مشاهده',use:'کاربر',manage:'مدیریت'};
+
+var MODULES={
+  sirius:{fa:'سیریوس',en:'SIRIUS',role:'درخواست‌ها و خدمات کارکنان',p:'#6FA8FF',p2:'#A9CBFF',bgc:'radial-gradient(circle at 38% 34%,#cfe2ff 0%,#5b8fe0 30%,#1d3f80 62%,#081530 100%)',gl:'rgba(110,160,255,.55)',agent:'Sirius'},
+  nova:{fa:'نوا',en:'NOVA',role:'جذب استعداد · ATS',p:'#FF8A6B',p2:'#FFC2A8',bgc:'radial-gradient(circle at 38% 34%,#ffe2d4 0%,#ff8a6b 28%,#a83a2a 62%,#2a0d0a 100%)',gl:'rgba(255,130,100,.55)',agent:'NOVA'},
+  vega:{fa:'وگا',en:'VEGA',role:'یادگیری و توسعه',p:'#5FD3C0',p2:'#A9EFE3',bgc:'radial-gradient(circle at 38% 34%,#dcfff8 0%,#5fd3c0 30%,#17766a 62%,#04221f 100%)',gl:'rgba(90,210,190,.5)',agent:'Vega'},
+  rigel:{fa:'ریگل',en:'RIGEL',role:'مدیریت عملکرد · OKR',p:'#B28BFF',p2:'#D8C4FF',bgc:'radial-gradient(circle at 38% 34%,#efe6ff 0%,#a985ff 30%,#4b2d93 62%,#120830 100%)',gl:'rgba(170,130,255,.5)',agent:'Rigel'},
+  altair:{fa:'آلتایر',en:'ALTAIR',role:'معماری شغل، سطح و مهارت',p:'#8FC7FF',p2:'#CFE7FF',bgc:'radial-gradient(circle at 38% 34%,#ffffff 0%,#9fd0ff 30%,#2d6aa8 62%,#071a33 100%)',gl:'rgba(140,200,255,.55)',agent:'Altair'}
+};
+var HC_ORDER=['sirius','nova','vega','rigel'];
+var SANJEH={fa:'سنجه',en:'SANJEH',role:'آزمون و سنجش · ماژول داخل NOVA'};
+
+var ORG={
+  fanoos:{fa:'فانوس',role:'اطلاع‌رسانی سازمانی',bgc:'radial-gradient(circle at 40% 40%,#F4E2B4,#c8a96b 30%,#0f2341 70%)',gl:'rgba(227,201,139,.35)'},
+  technoland:{fa:'درگاه داخلی',role:'شبکه داخلی و رفاه',bgc:'radial-gradient(circle at 40% 40%,#c6f3ff,#4fb3d9 35%,#0b2c45 75%)',gl:'rgba(80,180,220,.35)'},
+  orgsys:{fa:'سامانه‌های سازمانی',role:'اتوماسیون، مالی، …',bgc:'radial-gradient(circle at 40% 40%,#e6e6e6,#8c96a8 35%,#1d2433 75%)',gl:'rgba(160,170,190,.3)'},
+  karnameh:{fa:'کارنامه پرسنلی',role:'حکم، فیش و سوابق',bgc:'radial-gradient(circle at 40% 40%,#ffe9c2,#d79a4a 35%,#3a230b 75%)',gl:'rgba(215,154,74,.35)'},
+  barsa:{fa:'برسا',role:'سامانه برسا',bgc:'radial-gradient(circle at 40% 40%,#ffd6e4,#d4628b 35%,#3b0d1f 75%)',gl:'rgba(212,98,139,.35)'},
+  technofood:{fa:'سامانه ناهار',role:'رزرو ناهار',bgc:'radial-gradient(circle at 40% 40%,#e4ffd0,#7fc24f 35%,#173a0b 75%)',gl:'rgba(127,194,79,.35)'}
+};
+
+var ROLES={
+  employee:{fa:'کارمند'},
+  manager:{fa:'مدیر / سرپرست'},
+  recruiter:{fa:'کارشناس جذب'},
+  hrbp:{fa:'شریک کسب‌وکار منابع انسانی (HRBP)'},
+  itadmin:{fa:'ادمین فنی (IT)'},
+  superadmin:{fa:'مدیر ارشد پلتفرم'}
+};
+var ADMIN_AREAS={overview:'نمای کلی',users:'کاربران',access:'نقش‌ها و دسترسی',planets:'سیاره‌ها',agents:'ایجنت‌ها و Orbit',health:'پایش و پایداری',audit:'لاگ ممیزی',config:'تنظیمات امنیتی'};
+
+/* data domains each agent may touch — the guardrail behind "one LLM, separate knowledge" */
+var DOMAINS={requests:'درخواست‌ها',candidates:'داوطلبان و رزومه',assessments:'نتایج آزمون',learning:'سوابق آموزشی',performance:'ارزیابی و OKR',jobs:'شغل و مهارت',people:'اطلاعات پرسنلی پایه'};
+
+/* =========================================================
+   2) STATE (demo persistence in this browser only)
+   ========================================================= */
+var KEY='orbit-hc-proto-v1';
+function seed(){
+  var now=Date.now(), H=3600e3, D=24*H;
+  return {
+    users:[
+      {u:'m.abedi',name:'مهدی عابدی',title:'مدیر سرمایه انسانی (CHRO)',unit:'سرمایه انسانی',site:'HQ',role:'superadmin',active:true,mfa:true,last:now-20*60e3},
+      {u:'s.karimi',name:'سارا کریمی',title:'کارشناس توسعه نرم‌افزار',unit:'مهندسی محصول',site:'HQ',role:'employee',active:true,mfa:false,last:now-3*H},
+      {u:'a.rahimi',name:'علی رحیمی',title:'مدیر تولید سخت‌افزار',unit:'تولید',site:'CASPIAN',role:'manager',active:true,mfa:false,last:now-26*H},
+      {u:'n.ahmadi',name:'نگار احمدی',title:'کارشناس ارشد جذب',unit:'سرمایه انسانی',site:'HQ',role:'recruiter',active:true,mfa:true,last:now-50*60e3},
+      {u:'r.moradi',name:'رضا مرادی',title:'HRBP واحدهای فنی',unit:'سرمایه انسانی',site:'HQ',role:'hrbp',active:true,mfa:true,last:now-5*H},
+      {u:'it.admin',name:'حامد صالحی',title:'کارشناس زیرساخت',unit:'فناوری اطلاعات',site:'HQ',role:'itadmin',active:true,mfa:true,last:now-2*D},
+      {u:'k.jafari',name:'کامران جعفری',title:'تکنسین مونتاژ',unit:'تولید',site:'CASPIAN',role:'employee',active:false,mfa:false,last:now-40*D}
+    ],
+    matrix:{
+      employee:  {sirius:'use',nova:'none',  sanjeh:'none',  vega:'use',   rigel:'use',   altair:'view'},
+      manager:   {sirius:'use',nova:'view',  sanjeh:'view',  vega:'use',   rigel:'manage',altair:'view'},
+      recruiter: {sirius:'use',nova:'manage',sanjeh:'manage',vega:'use',   rigel:'use',   altair:'view'},
+      hrbp:      {sirius:'manage',nova:'use',sanjeh:'use',   vega:'manage',rigel:'manage',altair:'manage'},
+      itadmin:   {sirius:'use',nova:'none',  sanjeh:'none',  vega:'use',   rigel:'use',   altair:'view'},
+      superadmin:{sirius:'manage',nova:'manage',sanjeh:'manage',vega:'manage',rigel:'manage',altair:'manage'}
+    },
+    adminRights:{
+      employee:[],manager:[],recruiter:[],hrbp:['overview','audit'],
+      itadmin:['overview','planets','health','audit','config'],
+      superadmin:Object.keys(ADMIN_AREAS)
+    },
+    planets:{
+      sirius:{on:true,maint:false},nova:{on:true,maint:false},vega:{on:true,maint:false},rigel:{on:true,maint:false},altair:{on:true,maint:false},sanjeh:{on:true,maint:false},
+      fanoos:{on:true},technoland:{on:true},orgsys:{on:true},karnameh:{on:true},barsa:{on:true},technofood:{on:true}
+    },
+    agents:{
+      Orbit:{on:true,domains:['jobs'],desc:'هماهنگ‌کننده؛ فقط مسیر می‌دهد، داده نمی‌خواند'},
+      Sirius:{on:true,domains:['requests','people'],desc:'درخواست‌ها، وضعیت و راهنمای خدمات'},
+      NOVA:{on:true,domains:['candidates','assessments','jobs'],desc:'غربالگری رزومه، خلاصه داوطلب، سنجه'},
+      Vega:{on:true,domains:['learning','jobs'],desc:'پیشنهاد دوره و مسیر یادگیری'},
+      Rigel:{on:true,domains:['performance','jobs'],desc:'OKR، بازخورد و آماده‌سازی کالیبراسیون'},
+      Altair:{on:true,domains:['jobs'],desc:'شغل، سطح، مهارت و مسیر شغلی'}
+    },
+    policy:{selfOnly:true,maskPII:true,localModel:true,logPrompts:true},
+    model:{name:'Qwen2.5-14B-Instruct (داخلی)',endpoint:'http://llm.example.local:11434',status:'ok'},
+    config:{sessionMin:30,mfaAdmins:true,mfaAll:false,pwdMin:10,lockAfter:5,ipAllow:'10.0.0.0/8, 172.16.0.0/12',banner:'جلسه کالیبراسیون فصل پاییز ۲۷ آذر برگزار می‌شود.'},
+    backup:{last:now-7*H,size:'1.8 GB',schedule:'روزانه ۰۲:۳۰',retention:30,restoreTest:now-6*D},
+    services:[
+      {id:'gateway',fa:'دروازه و ورود (nginx)',st:'ok',lat:22},
+      {id:'api',fa:'API هسته (Node.js)',st:'ok',lat:48},
+      {id:'db',fa:'پایگاه داده PostgreSQL',st:'ok',lat:6},
+      {id:'ldap',fa:'Active Directory / LDAP',st:'warn',lat:410},
+      {id:'jira',fa:'Jira (موتور سیریوس)',st:'ok',lat:180},
+      {id:'smtp',fa:'ایمیل (SMTP)',st:'ok',lat:95},
+      {id:'llm',fa:'مدل زبانی داخلی',st:'ok',lat:920},
+      {id:'jobvision',fa:'اتصال JobVision',st:'ok',lat:340}
+    ],
+    incidents:[
+      {id:'INC-031',svc:'ldap',title:'تأخیر پاسخ کنترلر دامنه',sev:'متوسط',open:true,at:now-9*H,note:'ورود موقتاً با حساب محلی انجام می‌شود.'},
+      {id:'INC-029',svc:'jira',title:'قطعی ۱۲ دقیقه‌ای Jira',sev:'بالا',open:false,at:now-4*D,note:'صف outbox سیریوس ۴۱ درخواست را پس از اتصال ارسال کرد؛ بدون از دست رفتن داده.'}
+    ],
+    audit:[],
+    orbitLog:[],
+    requests:[
+      {id:'SR-1405-0218',svc:'گواهی اشتغال به کار',by:'s.karimi',st:'در حال بررسی',at:now-1*D,sla:2,jira:'HRS-2218'},
+      {id:'SR-1405-0212',svc:'مرخصی استحقاقی',by:'s.karimi',st:'تأیید شد',at:now-5*D,sla:1,jira:'HRS-2212'},
+      {id:'SR-1405-0220',svc:'وام ضروری',by:'a.rahimi',st:'منتظر تأیید مدیر',at:now-2*D,sla:5,jira:'HRS-2220'},
+      {id:'SR-1405-0221',svc:'معرفی‌نامه درمانی',by:'k.jafari',st:'در حال بررسی',at:now-3*D,sla:1,jira:'HRS-2221'},
+      {id:'SR-1405-0224',svc:'تغییر اطلاعات حساب بانکی',by:'n.ahmadi',st:'ثبت شد',at:now-3*H,sla:2,jira:'HRS-2224'}
+    ],
+    positions:[
+      {id:'P-118',t:'تکنسین مونتاژ SMD',unit:'تولید',site:'شمال',hm:'a.rahimi',open:3},
+      {id:'P-121',t:'توسعه‌دهنده ارشد Backend',unit:'مهندسی محصول',site:'تهران',hm:'m.abedi',open:2},
+      {id:'P-124',t:'کارشناس کنترل کیفیت',unit:'تولید',site:'شمال',hm:'a.rahimi',open:1}
+    ],
+    candidates:[
+      {id:1,n:'امید ف.',pos:'P-118',stg:1,sc:82,tag:'⭐ پیشنهاد ویژه'},{id:2,n:'مریم ک.',pos:'P-118',stg:3,sc:76,tag:'👍 خوب'},
+      {id:3,n:'حسین ر.',pos:'P-118',stg:0,sc:null,tag:''},{id:4,n:'زهرا ن.',pos:'P-118',stg:2,sc:71,tag:'👍 خوب'},
+      {id:5,n:'پویا س.',pos:'P-121',stg:2,sc:88,tag:'⭐ پیشنهاد ویژه'},{id:6,n:'الهام د.',pos:'P-121',stg:1,sc:69,tag:''},
+      {id:7,n:'بهنام ع.',pos:'P-124',stg:4,sc:80,tag:'👍 خوب'},{id:8,n:'فاطمه ج.',pos:'P-118',stg:1,sc:64,tag:'سابقه درخواست قبلی'}
+    ],
+    batteries:[
+      {t:'آزمون دقت و تمرکز (A)',fam:'تولید سخت‌افزار',n:24,avg:72,dur:'۲۵ دقیقه'},
+      {t:'آزمون مهارت لحیم‌کاری عملی',fam:'تولید سخت‌افزار',n:11,avg:68,dur:'۴۰ دقیقه'},
+      {t:'آزمون شناخت قطعات الکترونیک',fam:'تولید / کیفیت',n:19,avg:74,dur:'۲۰ دقیقه'},
+      {t:'پرسشنامه سبک کاری',fam:'همه خانواده‌ها',n:52,avg:null,dur:'۱۵ دقیقه'}
+    ],
+    courses:[
+      {id:'C-11',t:'امنیت اطلاعات برای همه',cat:'الزامی',h:3,prog:{'s.karimi':100,'a.rahimi':60,'k.jafari':20}},
+      {id:'C-14',t:'معماری میکروسرویس در عمل',cat:'فنی',h:16,prog:{'s.karimi':45}},
+      {id:'C-19',t:'گفت‌وگوی بازخورد مؤثر',cat:'رهبری',h:6,prog:{'a.rahimi':80}},
+      {id:'C-22',t:'استاندارد IPC-A-610 در مونتاژ',cat:'تولید',h:12,prog:{'k.jafari':70,'a.rahimi':100}},
+      {id:'C-25',t:'مصاحبه ساختاریافته مبتنی بر شایستگی',cat:'منابع انسانی',h:8,prog:{'n.ahmadi':100,'r.moradi':100}}
+    ],
+    certs:[{u:'s.karimi',c:'امنیت اطلاعات برای همه',code:'VG-1405-7731',at:now-12*D},{u:'a.rahimi',c:'استاندارد IPC-A-610 در مونتاژ',code:'VG-1405-7702',at:now-30*D},{u:'n.ahmadi',c:'مصاحبه ساختاریافته مبتنی بر شایستگی',code:'VG-1405-7688',at:now-45*D}],
+    okrs:{
+      default:[
+        {o:'تحویل به‌موقع تعهدات فصل',krs:[['تکمیل ۹۰٪ آیتم‌های اسپرینت',72],['کاهش باگ‌های بازگشتی به زیر ۵٪',55]]},
+        {o:'رشد مهارت حرفه‌ای',krs:[['گذراندن ۲ دوره تخصصی وگا',50],['ارائه یک جلسه دانش‌افزایی',0]]}
+      ],
+      'a.rahimi':[
+        {o:'افزایش ظرفیت خط مونتاژ شمال',krs:[['OEE از ۶۸٪ به ۷۸٪',61],['کاهش ضایعات به زیر ۱.۵٪',74]]},
+        {o:'تکمیل تیم تولید',krs:[['جذب ۳ تکنسین SMD',33],['آموزش IPC برای ۱۰۰٪ تیم',80]]}
+      ]
+    },
+    team:[
+      {n:'کامران جعفری',t:'تکنسین مونتاژ',okr:58,fb:2,rate:'در انتظار'},{n:'لیلا شریفی',t:'تکنسین کیفیت',okr:81,fb:4,rate:'فراتر از انتظار'},
+      {n:'مسعود یزدانی',t:'سرپرست شیفت',okr:73,fb:3,rate:'مطابق انتظار'},{n:'نرگس امینی',t:'تکنسین مونتاژ',okr:66,fb:1,rate:'در انتظار'}
+    ],
+    jobs:[
+      {fam:'مهندسی نرم‌افزار',job:'توسعه‌دهنده Backend',lv:['کارشناس','کارشناس ارشد','خبره','معمار'],grade:'G7–G11'},
+      {fam:'تولید سخت‌افزار',job:'تکنسین مونتاژ',lv:['تکنسین','تکنسین ارشد','سرپرست شیفت','مدیر خط'],grade:'G3–G8'},
+      {fam:'کیفیت',job:'کارشناس کنترل کیفیت',lv:['کارشناس','کارشناس ارشد','سرپرست کیفیت'],grade:'G5–G9'},
+      {fam:'سرمایه انسانی',job:'HRBP',lv:['کارشناس','کارشناس ارشد','HRBP ارشد','مدیر'],grade:'G7–G12'}
+    ],
+    skills:[['طراحی API',3,4],['پایگاه داده',3,3],['امنیت نرم‌افزار',2,3],['کار تیمی',4,3],['حل مسئله',3,4]],
+    lunch:{'s.karimi':'چلوخورش قیمه','m.abedi':'سالاد مرغ گریل','a.rahimi':'خوراک ماهی','n.ahmadi':'پاستا سبزیجات','r.moradi':'چلوکباب','it.admin':'—'},
+    seq:226
+  };
+}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!S.users)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var ME=null; var pendingUser=null; var ui={orbitOpen:false,menu:false,novaPos:'P-118',healthTick:0};
+var CHAT=[];
+
+/* =========================================================
+   3) HELPERS
+   ========================================================= */
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fa(n){return Number(n).toLocaleString('fa-IR')}
+function sh(t){try{return new Date(t).toLocaleDateString('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}}
+function gr(t){try{return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+function shT(t){try{return new Date(t).toLocaleString('fa-IR-u-ca-persian',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function ago(t){var m=Math.round((Date.now()-t)/60e3);if(m<1)return 'همین حالا';if(m<60)return fa(m)+' دقیقه پیش';var h=Math.round(m/60);if(h<24)return fa(h)+' ساعت پیش';return fa(Math.round(h/24))+' روز پیش'}
+function initials(n){var p=n.split(' ');return (p[0]||'').charAt(0)+' '+(p[1]||'').charAt(0)}
+function user(u){return S.users.find(function(x){return x.u===u})}
+function lvl(mod,u){u=u||ME;if(!u)return 'none';var l=(S.matrix[u.role]||{})[mod]||'none';return l}
+function can(mod,need,u){return LEVELS.indexOf(lvl(mod,u))>=LEVELS.indexOf(need)}
+function planetVisible(mod){return S.planets[mod]&&S.planets[mod].on&&can(mod,'view')}
+function adminAreas(u){u=u||ME;return u?(S.adminRights[u.role]||[]):[]}
+function isAdmin(){return adminAreas().length>0}
+function audit(act,target,det){S.audit.unshift({at:Date.now(),u:ME?ME.u:'system',act:act,target:target||'',det:det||''});if(S.audit.length>400)S.audit.length=400;save()}
+function toast(t,k){var d=document.createElement('div');d.className='toast '+(k||'');d.textContent=t;$('#toasts').appendChild(d);setTimeout(function(){d.remove()},3800)}
+function modal(html){var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card">'+html+'</div>';m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))m.remove()});document.body.appendChild(m);return m}
+function lvChip(l){return '<span class="lv-'+l+'">'+LV_FA[l]+'</span>'}
+function stChip(st){return st==='ok'?'<span class="chip ok"><i class="dot ok"></i>پایدار</span>':st==='warn'?'<span class="chip warn"><i class="dot warn"></i>کند</span>':'<span class="chip bad"><i class="dot bad"></i>قطع</span>'}
+function setP(mod){var m=MODULES[mod];var r=document.documentElement;r.style.setProperty('--p',m?m.p:'#C8A96B');r.style.setProperty('--p2',m?m.p2:'#E3C98B')}
+
+var IC={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ board:'<rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="11" rx="1"/>',
+ test:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',
+ award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13L17 22l-5-3-5 3 1.5-9"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+ scale:'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',
+ path:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h5a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h5"/>',
+ grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3M18 5l2 2"/>',
+ pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ bot:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4M8 13h.01M16 13h.01M9 17h6"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+ cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.7-4 3-9 3s-9-1.3-9-3M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/>'
+};
+function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||'')+'</svg>'}
+
+/* =========================================================
+   4) ROUTER (#login, #galaxy, #m-<mod>-<view>, #admin-<area>)
+   ========================================================= */
+function go(h){if(location.hash==='#'+h)render();else location.hash=h}
+window.addEventListener('hashchange',render);
+function route(){var h=(location.hash||'').slice(1);return h||'galaxy'}
+
+function render(){
+  var h=route();
+  if(!ME){restore();}
+  if(!ME&&h!=='login'){if(location.hash!=='#login'){location.replace('#login');} return renderLogin();}
+  if(h==='login'){if(ME){location.replace('#galaxy');return}return renderLogin()}
+  document.body.style.overflow='';
+  if(h==='galaxy')return renderGalaxy();
+  var m=h.match(/^m-([a-z]+)(?:-([a-z]+))?$/);
+  if(m)return renderModule(m[1],m[2]);
+  var a=h.match(/^admin(?:-([a-z]+))?$/);
+  if(a)return renderAdmin(a[1]||'overview');
+  renderGalaxy();
+}
+function restore(){try{var u=sessionStorage.getItem('orbit-sess');if(u){var x=user(u);if(x&&x.active)ME=x}}catch(e){}}
+
+/* =========================================================
+   5) LOGIN (single gateway, MFA by policy)
+   ========================================================= */
+function renderLogin(){
+  setP(null);
+  var demo=S.users.filter(function(u){return u.active}).map(function(u){return '<button type="button" data-act="fill" data-u="'+u.u+'"><span><b>'+esc(u.name)+'</b> <span class="muted xs">· '+ROLES[u.role].fa+'</span></span><span class="en xs muted" dir="ltr">'+u.u+'</span></button>'}).join('');
+  $('#app').innerHTML=
+  '<div id="v-login">'+
+   '<div class="lg-art"><div class="stars"></div><div class="lg-sys">'+
+     '<div class="ring" style="--i:6%"></div><div class="ring" style="--i:20%"></div><div class="ring" style="--i:31%;border:2px solid rgba(143,199,255,.35)"></div>'+
+     '<div class="orb" style="--t:60s"><i style="--y:6%;--s:30px;--c:'+MODULES.nova.bgc+';--g:'+MODULES.nova.gl+'"></i></div>'+
+     '<div class="orb" style="--t:80s;transform:rotate(90deg)"><i style="--y:6%;--s:26px;--c:'+MODULES.sirius.bgc+';--g:'+MODULES.sirius.gl+'"></i></div>'+
+     '<div class="orb" style="--t:70s;transform:rotate(200deg)"><i style="--y:20%;--s:24px;--c:'+MODULES.vega.bgc+';--g:'+MODULES.vega.gl+'"></i></div>'+
+     '<div class="orb" style="--t:95s;transform:rotate(300deg)"><i style="--y:20%;--s:22px;--c:'+MODULES.rigel.bgc+';--g:'+MODULES.rigel.gl+'"></i></div>'+
+     '<div class="core"></div></div>'+
+     '<div class="lg-cap"><b>ORBIT</b><span>پلتفرم یکپارچه سرمایه انسانی شرکت شما</span></div></div>'+
+   '<div class="lg-form"><div class="lg-box">'+
+     '<div class="brand"><div class="logo"></div><div><b>ORBIT</b><small>Human Capital Galaxy · Your Company</small></div></div>'+
+     '<h1 id="lgH">ورود به منظومه</h1><p class="muted sm" id="lgP" style="margin:0 0 16px">یک ورود برای همه سامانه‌ها: سیریوس، نوا، وگا، ریگل و آلتایر</p>'+
+     '<div class="card" id="lgCard">'+loginForm()+'</div>'+
+     '<div class="demo"><div class="muted xs" style="margin-bottom:6px">حساب‌های نمایشی (رمز همه: <b dir="ltr" class="en">Orbit#1405</b>) — برای دیدن تفاوت دسترسی هر نقش</div>'+demo+'</div>'+
+     '<p class="muted xs" style="margin-top:14px">نسخه پیش‌نمایش · داده‌ها فقط در همین مرورگر نگه داشته می‌شوند. در نسخه اصلی ورود از طریق AD/LDAP یا حساب تعریف‌شده در کنسول انجام می‌شود.</p>'+
+   '</div></div></div>';
+}
+function loginForm(){
+  return '<form id="lgForm" autocomplete="off"><div class="field"><label class="f">نام کاربری سازمانی</label><input class="inp" id="lgU" dir="ltr" placeholder="m.abedi"></div>'+
+   '<div class="field"><label class="f">رمز عبور</label><input class="inp" id="lgW" type="password" dir="ltr"></div>'+
+   '<div class="err" id="lgE"></div><button class="btn pri" style="width:100%;justify-content:center;padding:11px">ورود</button></form>';
+}
+var attempts={};
+function doLogin(){
+  var u=($('#lgU').value||'').trim().toLowerCase(), w=$('#lgW').value;
+  var x=user(u);
+  if(attempts[u]>=S.config.lockAfter){$('#lgE').textContent='حساب به‌دلیل تلاش‌های ناموفق موقتاً قفل شده است.';return}
+  if(!x||w!=='Orbit#1405'){attempts[u]=(attempts[u]||0)+1;$('#lgE').textContent='نام کاربری یا رمز عبور درست نیست.';var tmp=ME;ME={u:u||'?'};audit('ورود ناموفق',u||'—','تلاش '+fa(attempts[u]));ME=tmp;return}
+  if(!x.active){$('#lgE').textContent='این حساب غیرفعال است. با ادمین پلتفرم تماس بگیرید.';return}
+  var needMfa=S.config.mfaAll||(S.config.mfaAdmins&&(S.adminRights[x.role]||[]).length>0);
+  if(needMfa){pendingUser=x;showOtp();return}
+  finishLogin(x);
+}
+function showOtp(){
+  $('#lgH').textContent='تأیید دومرحله‌ای';$('#lgP').textContent='کد ۶ رقمی ارسال‌شده را وارد کنید (سیاست امنیتی نقش‌های مدیریتی).';
+  $('#lgCard').innerHTML='<form id="otpForm"><div class="otp">'+[0,1,2,3,4,5].map(function(){return '<input inputmode="numeric" maxlength="1">'}).join('')+'</div><p class="muted xs" style="text-align:center;margin:12px 0">کد نمایشی: <b class="en" dir="ltr">140508</b></p><div class="err" id="otpE"></div><button class="btn pri" style="width:100%;justify-content:center">تأیید و ورود</button> <button type="button" class="btn ghost sm" data-act="back-login" style="width:100%;justify-content:center;margin-top:8px">بازگشت</button></form>';
+  var ins=document.querySelectorAll('.otp input');ins[0].focus();
+  ins.forEach(function(inp,i){inp.addEventListener('input',function(){if(inp.value&&ins[i+1])ins[i+1].focus()});inp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!inp.value&&ins[i-1])ins[i-1].focus()})});
+}
+function finishLogin(x){ME=x;x.last=Date.now();try{sessionStorage.setItem('orbit-sess',x.u)}catch(e){}audit('ورود موفق','پلتفرم',ROLES[x.role].fa);save();CHAT=[];go('galaxy')}
+
+/* =========================================================
+   6) SHARED TOP BAR
+   ========================================================= */
+function topbar(crumb){
+  var now=Date.now();
+  return '<div class="top"><a class="brand" data-act="nav" data-h="galaxy"><div class="logo"></div><div><b>ORBIT</b><small>منظومه سرمایه انسانی</small></div></a>'+
+   (crumb||'')+'<div class="sp"></div>'+
+   '<div class="datebx"><div>'+sh(now)+'</div><div class="en" dir="ltr">'+gr(now)+'</div></div>'+
+   (isAdmin()?'<button class="btn sm ghost" data-act="nav" data-h="admin-overview">'+ic('shield').replace('<svg','<svg width="16" height="16"')+'<span class="lbl2">پنل ادمین</span></button>':'')+
+   '<button class="ubtn" data-act="menu"><span class="sm">'+esc(ME.name.split(' ')[0])+'</span><span class="av">'+initials(ME.name)+'</span></button></div>'+
+   (ui.menu?userMenu():'');
+}
+function userMenu(){
+  return '<div class="menu"><div style="padding:8px 10px 10px;border-bottom:1px solid var(--line2);margin-bottom:6px"><b>'+esc(ME.name)+'</b><div class="muted xs">'+esc(ME.title)+'</div><div class="xs" style="margin-top:4px"><span class="chip p">'+ROLES[ME.role].fa+'</span></div></div>'+
+   '<button data-act="myaccess">'+ic('key').replace('<svg','<svg width="16" height="16"')+'دسترسی‌های من</button>'+
+   '<button data-act="theme">'+ic('sun').replace('<svg','<svg width="16" height="16"')+'تغییر تم روشن / تیره</button>'+
+   '<button data-act="logout" style="color:var(--bad)">'+ic('out').replace('<svg','<svg width="16" height="16"')+'خروج</button></div>';
+}
+
+/* =========================================================
+   7) GALAXY (role-based planets + org platforms)
+   ========================================================= */
+function pos(cx,cy,r,deg){var a=deg*Math.PI/180;return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)}}
+function renderGalaxy(){
+  setP(null);
+  var hc=HC_ORDER.filter(planetVisible);
+  var org=Object.keys(ORG).filter(function(k){return S.planets[k].on});
+  var html='';
+  // rings
+  html+='<div class="ring" style="width:94%;height:94%"></div><div class="ring" style="width:66%;height:66%"></div><div class="ring altair" style="width:36%;height:36%"></div>';
+  html+='<button class="gx-core" data-act="orbit"><span>ORBIT</span><em>دستیار هماهنگ‌کننده</em></button>';
+  if(planetVisible('altair'))html+='<button class="altair-tag" style="top:30.5%" data-act="nav" data-h="m-altair">آلتایر · هسته شغل و مهارت</button>';
+  hc.forEach(function(k,i){
+    var p=pos(50,50,33,-90+i*(360/hc.length)+(hc.length===3?30:45));var m=MODULES[k],st=S.planets[k];
+    var badge=k==='sirius'?S.requests.filter(function(r){return r.by===ME.u&&r.st!=='تأیید شد'&&r.st!=='انجام شد'}).length:0;
+    if(k==='sirius'&&can('sirius','manage'))badge=S.requests.filter(function(r){return r.st!=='تأیید شد'&&r.st!=='انجام شد'}).length;
+    html+='<button class="planet'+(st.maint?' maint':'')+'" style="left:'+p.x+'%;top:'+p.y+'%;--dl:-'+i*1.3+'s" data-act="planet" data-k="'+k+'">'+
+      '<div class="sph" style="--sz:clamp(64px,12vw,104px);--bgc:'+m.bgc+';--gl:'+m.gl+'">'+(badge?'<span class="badge">'+fa(badge)+'</span>':'')+
+      (k==='nova'&&planetVisible('sanjeh')?'<span class="moon" data-act="nav" data-h="m-nova-sanjeh" title="سنجه · ماژول آزمون"></span>':'')+'</div>'+
+      '<span class="nm">'+m.fa+' <span class="en xs muted">'+m.en+'</span></span><span class="sb">'+m.role+'</span></button>';
+  });
+  org.forEach(function(k,i){
+    var p=pos(50,50,47,-60+i*(360/org.length));var o=ORG[k];
+    html+='<button class="planet org" style="left:'+p.x+'%;top:'+p.y+'%;--dl:-'+i+'s" data-act="org" data-k="'+k+'"><div class="sph" style="--sz:clamp(34px,5.5vw,50px);--bgc:'+o.bgc+';--gl:'+o.gl+'"></div><span class="nm">'+o.fa+'</span></button>';
+  });
+  var list=hc.concat(planetVisible('altair')?['altair']:[]).map(function(k){var m=MODULES[k];return '<button class="mcard" data-act="planet" data-k="'+k+'"><span class="sph" style="--bgc:'+m.bgc+';--gl:'+m.gl+'"></span><span><b>'+m.fa+'</b> <span class="en xs muted">'+m.en+'</span><br><span class="muted xs">'+m.role+'</span></span></button>'+(k==='nova'&&planetVisible('sanjeh')?'<button class="mcard" data-act="nav" data-h="m-nova-sanjeh" style="margin-right:24px;width:calc(100% - 24px)"><span class="sph" style="width:30px;height:30px;--bgc:radial-gradient(circle at 35% 35%,#e9d7ff,#8b6ccf 55%,#2e1d57);--gl:rgba(160,120,255,.5)"></span><span><b>سنجه</b> <span class="muted xs">· قمر نوا</span><br><span class="muted xs">آزمون و سنجش</span></span></button>':'')}).join('')+
+   org.map(function(k){var o=ORG[k];return '<button class="mcard" data-act="org" data-k="'+k+'"><span class="sph" style="width:34px;height:34px;--bgc:'+o.bgc+';--gl:'+o.gl+'"></span><span><b>'+o.fa+'</b><br><span class="muted xs">'+o.role+'</span></span></button>'}).join('');
+
+  var myReq=S.requests.filter(function(r){return r.by===ME.u});
+  var myCourses=S.courses.filter(function(c){return c.prog[ME.u]!=null&&c.prog[ME.u]<100});
+  var hidden=HC_ORDER.length-hc.length;
+  $('#app').innerHTML=topbar('')+
+  '<div id="v-galaxy"><div class="gx-wrap"><div>'+
+   '<div class="gx-hello"><h1>سلام '+esc(ME.name.split(' ')[0])+'، به منظومه خوش آمدید</h1><p>'+esc(ME.title)+' · '+esc(ME.unit)+' · '+(ME.site==='HQ'?'دفتر مرکزی':'کارخانه شمال')+'</p></div>'+
+   '<div class="gx-stage">'+html+'</div>'+
+   '<div class="gx-legend"><span><i style="background:#6FA8FF"></i>سیاره‌های سرمایه انسانی (بر اساس نقش شما)</span><span><i style="background:#8FC7FF;box-shadow:0 0 0 2px rgba(143,199,255,.4)"></i>حلقه آلتایر: داده مشترک شغل و مهارت</span><span><i style="background:#8c96a8"></i>سامانه‌های سازمانی</span>'+(hidden?'<span>'+fa(hidden)+' سیاره برای نقش شما نمایش داده نمی‌شود</span>':'')+'</div>'+
+   '<div class="gx-list grid">'+list+'</div>'+
+  '</div><aside class="side">'+
+   (S.config.banner?'<div class="card"><h3>'+ic('globe').replace('<svg','<svg width="16" height="16"')+'اطلاعیه</h3><div class="notice">'+esc(S.config.banner)+'</div></div>':'')+
+   '<div class="card"><h3>کارهای من</h3>'+
+     (can('sirius','use')?'<div class="row" style="justify-content:space-between"><span>درخواست‌های باز سیریوس</span><b>'+fa(myReq.filter(function(r){return r.st!=='تأیید شد'}).length)+'</b></div>':'')+
+     (can('vega','use')?'<div class="row" style="justify-content:space-between"><span>دوره‌های در حال گذراندن</span><b>'+fa(myCourses.length)+'</b></div>':'')+
+     (can('rigel','use')?'<div class="row" style="justify-content:space-between"><span>چک‌این OKR این هفته</span><span class="chip warn">در انتظار</span></div>':'')+
+     (can('nova','use')?'<div class="row" style="justify-content:space-between"><span>داوطلب منتظر اقدام</span><b>'+fa(S.candidates.filter(function(c){return c.stg<5}).length)+'</b></div>':'')+
+     (can('rigel','manage')&&ME.role==='manager'?'<div class="row" style="justify-content:space-between"><span>ارزیابی تیم در انتظار</span><b>'+fa(S.team.filter(function(t){return t.rate==='در انتظار'}).length)+'</b></div>':'')+
+   '</div>'+
+   (S.planets.technofood.on?'<div class="card"><h3>ناهار امروز <span class="muted xs">· سامانه ناهار</span></h3><div class="lunch"><span class="sph" style="width:30px;height:30px;border-radius:50%;background:'+ORG.technofood.bgc+'"></span><b>'+esc(S.lunch[ME.u]||'انتخاب نشده')+'</b></div></div>':'')+
+   '<div class="card"><h3>از Orbit بپرسید</h3><p class="muted sm" style="margin:0 0 10px">Orbit سؤال شما را به ایجنت تخصصی همان سیاره می‌سپارد و فقط در محدوده دسترسی شما جواب می‌دهد.</p><button class="btn pri" data-act="orbit">گفت‌وگو با Orbit</button></div>'+
+  '</aside></div></div>'+orbitUI();
+  bindOrbit();
+}
+
+/* =========================================================
+   8) MODULE SHELL — one layout, each planet keeps its colour
+   ========================================================= */
+var NAV={
+  sirius:[['home','requests','درخواست‌های من','use'],['new','plus','ثبت درخواست','use'],['queue','inbox','کارتابل رسیدگی','manage'],['catalog','list','کاتالوگ خدمات','view']],
+  nova:[['home','board','موقعیت‌های باز','view'],['pipeline','users','فرایند جذب (کانبان)','view'],['sanjeh','test','سنجه · آزمون‌ها','view']],
+  vega:[['home','book','یادگیری من','use'],['catalog','list','کاتالوگ دوره‌ها','use'],['certs','award','گواهی‌ها','use'],['report','chart','گزارش آموزش سازمان','manage']],
+  rigel:[['home','target','اهداف من (OKR)','use'],['review','file','چرخه ارزیابی','use'],['team','users','تیم من','manage'],['calib','scale','کالیبراسیون','manage']],
+  altair:[['home','path','مسیر شغلی من','view'],['catalog','grid','کاتالوگ مشاغل','view'],['skills','chart','ماتریس مهارت','view'],['links','db','اتصال به سیاره‌ها','manage']]
+};
+IC.requests=IC.inbox;
+function renderModule(mod,view){
+  var m=MODULES[mod];
+  if(!m){go('galaxy');return}
+  if(!planetVisible(mod)){toast('این سیاره برای نقش شما فعال نیست.','warn');audit('تلاش دسترسی رد شد',m.fa,'سطح: '+LV_FA[lvl(mod)]);go('galaxy');return}
+  if(S.planets[mod].maint&&!adminAreas().includes('planets')){toast(m.fa+' در حال نگهداری است. کمی بعد دوباره امتحان کنید.','warn');go('galaxy');return}
+  setP(mod);
+  var items=NAV[mod].filter(function(n){
+    if(n[0]==='sanjeh')return planetVisible('sanjeh');
+    return can(mod,n[3]);
+  });
+  view=view||items[0][0];
+  if(!items.some(function(n){return n[0]===view})){view=items[0][0]}
+  var nav=items.map(function(n){return '<a class="'+(n[0]===view?'on':'')+'" data-act="nav" data-h="m-'+mod+'-'+n[0]+'">'+ic(n[1])+n[2]+'</a>'}).join('');
+  var crumb='<div class="crumb"><span>/</span><span class="pl" style="background:'+m.bgc+'"></span><b style="color:var(--tx)">'+m.fa+'</b><span class="lbl2 en xs">'+m.en+'</span></div>';
+  var body=(VIEWS[mod]&&VIEWS[mod][view])?VIEWS[mod][view]():'<div class="empty">—</div>';
+  $('#app').innerHTML=topbar(crumb)+
+  '<div class="shell"><aside class="sidenav"><div class="mhead"><span class="sph" style="--bgc:'+m.bgc+';--gl:'+m.gl+'"></span><div><b>'+m.fa+' <span class="en xs muted">'+m.en+'</span></b><span>'+m.role+'</span></div></div>'+
+   '<nav class="nav"><div class="grp">منو</div>'+nav+'<div class="grp">منظومه</div><a data-act="nav" data-h="galaxy">'+ic('globe')+'بازگشت به منظومه</a><a data-act="orbit">'+ic('bot')+'پرسش از ایجنت '+m.agent+'</a></nav>'+
+   '<div class="lvl">سطح دسترسی شما: '+lvChip(lvl(mod))+(S.planets[mod].maint?'<br><span class="chip warn" style="margin-top:6px">حالت نگهداری فعال است</span>':'')+'</div></aside>'+
+   '<main class="main">'+body+'</main></div>'+orbitUI();
+  bindOrbit();
+}
+function head(t,p,act){return '<div class="sec-t"><div><h2>'+t+'</h2>'+(p?'<p>'+p+'</p>':'')+'</div>'+(act||'')+'</div>'}
+function kpi(l,v,d){return '<div class="kpi"><div class="l">'+l+'</div><div class="v num">'+v+'</div>'+(d?'<div class="d">'+d+'</div>':'')+'</div>'}
+function reqStChip(s){var k=s==='تأیید شد'||s==='انجام شد'?'ok':s==='ثبت شد'?'info':s==='منتظر تأیید مدیر'?'warn':'p';return '<span class="chip '+k+'">'+s+'</span>'}
+function slaChip(r){var due=r.at+r.sla*864e5,left=due-Date.now();if(r.st==='تأیید شد'||r.st==='انجام شد')return '<span class="chip ok">بسته</span>';if(left<0)return '<span class="chip bad">عبور از SLA</span>';return left<864e5?'<span class="chip warn">کمتر از ۱ روز</span>':'<span class="chip ok">'+fa(Math.ceil(left/864e5))+' روز</span>'}
+var SERVICES=[['گواهی اشتغال به کار',2,'آماده‌سازی و امضای الکترونیک'],['مرخصی استحقاقی',1,'تأیید مدیر مستقیم'],['وام ضروری',5,'تأیید مدیر و کمیته رفاه'],['معرفی‌نامه درمانی',1,'صدور برای بیمه تکمیلی'],['تغییر اطلاعات حساب بانکی',2,'نیازمند احراز هویت مجدد'],['تسویه حساب',10,'گردش کار چندواحدی']];
+
+var VIEWS={
+ sirius:{
+  home:function(){
+    var mine=S.requests.filter(function(r){return r.by===ME.u});
+    return head('درخواست‌های من','هر درخواست در Jira سازمان ثبت می‌شود؛ وضعیت همین‌جا به‌روز می‌شود.','<button class="btn pri" data-act="nav" data-h="m-sirius-new">'+ic('plus').replace('<svg','<svg width="16" height="16"')+'درخواست جدید</button>')+
+    '<div class="grid g3" style="margin-bottom:14px">'+kpi('باز',fa(mine.filter(function(r){return r.st!=='تأیید شد'&&r.st!=='انجام شد'}).length))+kpi('بسته‌شده',fa(mine.filter(function(r){return r.st==='تأیید شد'||r.st==='انجام شد'}).length))+kpi('میانگین زمان پاسخ','۱٫۴ روز','۳۰ روز اخیر')+'</div>'+
+    '<div class="card"><div class="tblw">'+(mine.length?'<table class="tbl"><tr><th>شماره</th><th>خدمت</th><th>تاریخ</th><th>وضعیت</th><th>SLA</th><th>Jira</th></tr>'+mine.map(function(r){return '<tr><td class="en">'+r.id+'</td><td>'+r.svc+'</td><td>'+sh(r.at)+'</td><td>'+reqStChip(r.st)+'</td><td>'+slaChip(r)+'</td><td class="en muted xs">'+r.jira+'</td></tr>'}).join('')+'</table>':'<div class="empty">هنوز درخواستی ثبت نکرده‌اید.</div>')+'</div></div>';
+  },
+  new:function(){
+    return head('ثبت درخواست','خدمت را انتخاب کنید؛ مسیر تأیید و SLA از تنظیمات گردش‌کار خوانده می‌شود.')+
+    '<div class="card" style="max-width:640px"><form id="reqForm"><div class="field"><label class="f">نوع خدمت</label><select class="inp" id="rqS">'+SERVICES.map(function(s){return '<option>'+s[0]+'</option>'}).join('')+'</select></div>'+
+    '<div class="field"><label class="f">توضیحات</label><textarea class="inp" id="rqD" rows="4" placeholder="جزئیات لازم برای رسیدگی…"></textarea></div>'+
+    '<div class="note" style="margin-bottom:14px">پس از ثبت: ایجاد Issue در Jira ← اعلان به رسیدگی‌کننده ← پیگیری SLA. اگر Jira در دسترس نباشد، درخواست در صف outbox می‌ماند و از دست نمی‌رود.</div>'+
+    '<button class="btn pri">ثبت درخواست</button></form></div>';
+  },
+  queue:function(){
+    var open=S.requests.filter(function(r){return r.st!=='تأیید شد'&&r.st!=='انجام شد'});
+    return head('کارتابل رسیدگی','همه درخواست‌های باز سازمان بر اساس SLA')+
+    '<div class="grid g4" style="margin-bottom:14px">'+kpi('باز',fa(open.length))+kpi('نزدیک سررسید',fa(open.filter(function(r){var l=r.at+r.sla*864e5-Date.now();return l>0&&l<864e5}).length))+kpi('عبور از SLA',fa(open.filter(function(r){return r.at+r.sla*864e5<Date.now()}).length))+kpi('صف outbox Jira','۰','همگام')+'</div>'+
+    '<div class="card"><div class="tblw"><table class="tbl"><tr><th>شماره</th><th>متقاضی</th><th>خدمت</th><th>وضعیت</th><th>SLA</th><th></th></tr>'+open.map(function(r){var u=user(r.by);return '<tr><td class="en">'+r.id+'</td><td>'+esc(u?u.name:r.by)+'<div class="muted xs">'+esc(u?u.unit:'')+'</div></td><td>'+r.svc+'</td><td>'+reqStChip(r.st)+'</td><td>'+slaChip(r)+'</td><td><button class="btn xs" data-act="req-done" data-id="'+r.id+'">انجام شد</button></td></tr>'}).join('')+'</table>'+(open.length?'':'<div class="empty">کارتابل خالی است.</div>')+'</div></div>';
+  },
+  catalog:function(){
+    return head('کاتالوگ خدمات','تعریف خدمات و SLA از پنل ادمین سیریوس مدیریت می‌شود.')+
+    '<div class="grid g3">'+SERVICES.map(function(s){return '<div class="card"><h3>'+s[0]+'</h3><p class="muted sm" style="margin:0 0 8px">'+s[2]+'</p><span class="chip p">SLA: '+fa(s[1])+' روز کاری</span></div>'}).join('')+'</div>';
+  }
+ },
+ nova:{
+  home:function(){
+    var ps=visiblePositions();
+    return head('موقعیت‌های باز',can('nova','manage')?'همه موقعیت‌های سازمان':'فقط موقعیت‌هایی که شما مدیر استخدام آن هستید')+
+    '<div class="grid g4" style="margin-bottom:14px">'+kpi('موقعیت باز',fa(ps.length))+kpi('داوطلب فعال',fa(S.candidates.filter(function(c){return ps.some(function(p){return p.id===c.pos})}).length))+kpi('غربالگری NOVA امروز','۱۸','دو نوبت: ۹ و ۱۵')+kpi('میانگین زمان تا استخدام','۳۴ روز')+'</div>'+
+    '<div class="grid g3">'+ps.map(function(p){var cs=S.candidates.filter(function(c){return c.pos===p.id});return '<div class="card"><h3>'+p.t+'</h3><div class="muted sm">'+p.unit+' · '+p.site+' · '+fa(p.open)+' نفر</div><div class="row" style="margin:10px 0"><span class="chip">'+fa(cs.length)+' داوطلب</span><span class="chip ok">'+fa(cs.filter(function(c){return c.tag.indexOf('⭐')===0}).length)+' پیشنهاد ویژه</span></div><div class="muted xs">شغل مرجع آلتایر: <b>'+(p.unit==='تولید'?'تکنسین مونتاژ / کیفیت':'توسعه‌دهنده Backend')+'</b></div><button class="btn sm" style="margin-top:10px" data-act="nova-open" data-id="'+p.id+'">مشاهده کانبان</button></div>'}).join('')+'</div>';
+  },
+  pipeline:function(){
+    var ps=visiblePositions();if(!ps.some(function(p){return p.id===ui.novaPos}))ui.novaPos=ps[0]&&ps[0].id;
+    var p=ps.find(function(x){return x.id===ui.novaPos});if(!p)return '<div class="empty">موقعیتی برای شما تعریف نشده است.</div>';
+    var STG=['دریافت رزومه','غربالگری NOVA','مصاحبه','سنجه','پیشنهاد','استخدام'];
+    var edit=can('nova','use');
+    return head('فرایند جذب','هر موقعیت کانبان مستقل خودش را دارد'+(edit?'':' · حالت فقط مشاهده'),'<select class="inp" style="width:auto" id="novaSel">'+ps.map(function(x){return '<option value="'+x.id+'"'+(x.id===p.id?' selected':'')+'>'+x.t+'</option>'}).join('')+'</select>')+
+    '<div class="kb">'+STG.map(function(s,i){var cs=S.candidates.filter(function(c){return c.pos===p.id&&c.stg===i});return '<div class="kcol"><h4><span>'+s+'</span><span class="chip">'+fa(cs.length)+'</span></h4>'+cs.map(function(c){return '<div class="kc"><b>'+esc(c.n)+'</b>'+(c.tag?'<div class="xs" style="margin-top:3px">'+esc(c.tag)+'</div>':'')+(c.sc!=null?'<div class="muted xs">امتیاز NOVA: '+fa(c.sc)+'</div>':'<div class="muted xs">در صف غربالگری</div>')+(edit?'<div class="acts">'+(i>0?'<button class="btn xs" data-act="cand" data-id="'+c.id+'" data-d="-1">→</button>':'')+(i<5?'<button class="btn xs" data-act="cand" data-id="'+c.id+'" data-d="1">مرحله بعد ←</button>':'')+'<button class="btn xs danger" data-act="reject" data-id="'+c.id+'">رد</button></div>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div>'+
+    '<p class="note" style="margin-top:12px">رد داوطلب همیشه با اطلاع‌رسانی ایمیلی و انتخاب دلیل انجام می‌شود. سوابق قبلی داوطلب روی کارت نمایش داده می‌شود.</p>';
+  },
+  sanjeh:function(){
+    var m=can('sanjeh','manage');
+    return head('سنجه · سامانه ارزیابی استخدامی','ماژول آزمون داخل NOVA؛ نتیجه هر آزمون به کارت داوطلب و شایستگی‌های شغل در آلتایر وصل است.',m?'<button class="btn pri" data-act="soon">باتری آزمون جدید</button>':'')+
+    '<div class="card"><div class="tblw"><table class="tbl"><tr><th>آزمون</th><th>خانواده شغلی</th><th>مدت</th><th>اجرا شده</th><th>میانگین</th></tr>'+S.batteries.map(function(b){return '<tr><td><b>'+b.t+'</b></td><td>'+b.fam+'</td><td>'+b.dur+'</td><td>'+fa(b.n)+'</td><td>'+(b.avg!=null?'<div class="row"><div class="bar" style="width:90px"><i style="width:'+b.avg+'%"></i></div>'+fa(b.avg)+'</div>':'<span class="muted">توصیفی</span>')+'</td></tr>'}).join('')+'</table></div></div>'+
+    (can('sanjeh','use')?'':'<p class="note" style="margin-top:12px">شما فقط نتیجه خلاصه آزمون داوطلبان موقعیت‌های خودتان را می‌بینید؛ پاسخ‌نامه‌ها فقط برای تیم جذب قابل مشاهده است.</p>');
+  }
+ },
+ vega:{
+  home:function(){
+    var mine=S.courses.filter(function(c){return c.prog[ME.u]!=null});
+    var avg=mine.length?Math.round(mine.reduce(function(a,c){return a+c.prog[ME.u]},0)/mine.length):0;
+    return head('یادگیری من','مسیر یادگیری بر اساس شغل و سطح شما در آلتایر پیشنهاد می‌شود.')+
+    '<div class="grid g3" style="margin-bottom:14px">'+kpi('دوره‌های من',fa(mine.length))+kpi('میانگین پیشرفت',fa(avg)+'٪')+kpi('ساعت آموزش امسال',fa(mine.reduce(function(a,c){return a+Math.round(c.h*c.prog[ME.u]/100)},0)))+'</div>'+
+    '<div class="grid g2">'+(mine.length?mine.map(function(c){var p=c.prog[ME.u];return '<div class="card"><div class="row" style="justify-content:space-between"><b>'+c.t+'</b><span class="chip p">'+c.cat+'</span></div><div class="muted xs" style="margin:4px 0 10px">'+fa(c.h)+' ساعت</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="row" style="justify-content:space-between;margin-top:8px"><span class="xs muted">'+fa(p)+'٪</span>'+(p<100?'<button class="btn xs" data-act="learn" data-id="'+c.id+'">ادامه</button>':'<span class="chip ok">تکمیل</span>')+'</div></div>'}).join(''):'<div class="card empty">دوره‌ای ثبت نشده؛ از کاتالوگ شروع کنید.</div>')+'</div>';
+  },
+  catalog:function(){
+    return head('کاتالوگ دوره‌ها')+'<div class="grid g3">'+S.courses.map(function(c){var in_=c.prog[ME.u]!=null;return '<div class="card"><span class="chip p">'+c.cat+'</span><h3 style="margin-top:8px">'+c.t+'</h3><div class="muted xs">'+fa(c.h)+' ساعت</div><button class="btn sm" style="margin-top:10px" '+(in_?'disabled':'')+' data-act="enroll" data-id="'+c.id+'">'+(in_?'ثبت‌نام شده':'ثبت‌نام')+'</button></div>'}).join('')+'</div>';
+  },
+  certs:function(){
+    var c=S.certs.filter(function(x){return x.u===ME.u});
+    return head('گواهی‌های من','گواهی‌ها با امضای مدیر سرمایه انسانی و کد استعلام صادر می‌شوند.')+
+    '<div class="card"><div class="tblw">'+(c.length?'<table class="tbl"><tr><th>دوره</th><th>تاریخ صدور</th><th>کد استعلام</th></tr>'+c.map(function(x){return '<tr><td>'+x.c+'</td><td>'+sh(x.at)+' <span class="en xs muted">'+gr(x.at)+'</span></td><td class="en">'+x.code+'</td></tr>'}).join('')+'</table>':'<div class="empty">هنوز گواهی صادر نشده است.</div>')+'</div></div>';
+  },
+  report:function(){
+    return head('گزارش آموزش سازمان','داده تجمیعی؛ جزئیات فردی فقط برای HRBP همان واحد')+
+    '<div class="grid g4" style="margin-bottom:14px">'+kpi('نرخ تکمیل دوره‌های الزامی','۷۱٪','هدف: ۹۰٪')+kpi('سرانه ساعت آموزش','۱۴٫۲')+kpi('دوره فعال',fa(S.courses.length))+kpi('گواهی صادرشده امسال','۲۱۸')+'</div>'+
+    '<div class="card"><h3>تکمیل دوره‌ها</h3>'+S.courses.map(function(c){var v=Object.values(c.prog);var a=v.length?Math.round(v.reduce(function(x,y){return x+y},0)/v.length):0;return '<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><span class="sm">'+c.t+'</span><span class="xs muted">'+fa(a)+'٪</span></div><div class="bar"><i style="width:'+a+'%"></i></div></div>'}).join('')+'</div>';
+  }
+ },
+ rigel:{
+  home:function(){
+    var ok=S.okrs[ME.u]||S.okrs.default;
+    return head('اهداف من · OKR فصل پاییز ۱۴۰۵','چک‌این هفتگی؛ نتایج کلیدی به شایستگی‌های شغل شما در آلتایر وصل است.','<button class="btn pri" data-act="checkin">ثبت چک‌این</button>')+
+    ok.map(function(o){var av=Math.round(o.krs.reduce(function(a,k){return a+k[1]},0)/o.krs.length);return '<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">'+ic('target').replace('<svg','<svg width="16" height="16"')+o.o+'</h3><span class="chip p">'+fa(av)+'٪</span></div>'+o.krs.map(function(k){return '<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="sm">'+k[0]+'</span><span class="xs muted">'+fa(k[1])+'٪</span></div><div class="bar"><i style="width:'+k[1]+'%"></i></div></div>'}).join('')+'</div>'}).join('');
+  },
+  review:function(){
+    var steps=[['تعیین اهداف','۱ مهر','ok'],['چک‌این میان‌فصل','۱۵ آبان','ok'],['خودارزیابی','۱ تا ۱۰ آذر','warn'],['ارزیابی مدیر','۱۰ تا ۲۰ آذر',''],['کالیبراسیون','۲۷ آذر',''],['جلسه بازخورد','دی ماه','']];
+    return head('چرخه ارزیابی پاییز ۱۴۰۵')+'<div class="card"><div class="grid g3">'+steps.map(function(s,i){return '<div class="kpi"><div class="l">مرحله '+fa(i+1)+'</div><b>'+s[0]+'</b><div class="d">'+s[1]+'</div>'+(s[2]==='ok'?'<span class="chip ok">انجام شد</span>':s[2]==='warn'?'<span class="chip warn">جاری</span>':'<span class="chip">آینده</span>')+'</div>'}).join('')+'</div></div>'+
+    '<p class="note" style="margin-top:12px">ارزیابی شما فقط برای خودتان، مدیر مستقیم، HRBP واحد و کمیته کالیبراسیون قابل مشاهده است. ایجنت Rigel هم به همین محدوده محدود است.</p>';
+  },
+  team:function(){
+    return head('تیم من','فقط اعضای زیرمجموعه مستقیم شما')+'<div class="card"><div class="tblw"><table class="tbl"><tr><th>نام</th><th>سمت</th><th>پیشرفت OKR</th><th>بازخورد ثبت‌شده</th><th>ارزیابی</th></tr>'+S.team.map(function(t){return '<tr><td><b>'+t.n+'</b></td><td>'+t.t+'</td><td><div class="row"><div class="bar" style="width:90px"><i style="width:'+t.okr+'%"></i></div>'+fa(t.okr)+'٪</div></td><td>'+fa(t.fb)+'</td><td>'+(t.rate==='در انتظار'?'<span class="chip warn">در انتظار</span>':'<span class="chip ok">'+t.rate+'</span>')+'</td></tr>'}).join('')+'</table></div></div>';
+  },
+  calib:function(){
+    var dist=[['فراتر از انتظار',18,15],['مطابق انتظار',64,65],['نیازمند بهبود',18,20]];
+    return head('کالیبراسیون','توزیع پیشنهادی مدیران در برابر راهنمای توزیع')+'<div class="card">'+dist.map(function(d){return '<div style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><b class="sm">'+d[0]+'</b><span class="xs muted">پیشنهاد مدیران '+fa(d[1])+'٪ · راهنما '+fa(d[2])+'٪</span></div><div class="bar"><i style="width:'+d[1]+'%"></i></div></div>'}).join('')+'<p class="note">واحد تولید شمال ۲۶٪ «فراتر از انتظار» پیشنهاد داده (راهنما: ۱۵٪) و برای بررسی در جلسه علامت خورده است.</p></div>';
+  }
+ },
+ altair:{
+  home:function(){
+    var j=ME.unit==='تولید'?S.jobs[1]:ME.unit==='سرمایه انسانی'?S.jobs[3]:S.jobs[0];
+    return head('مسیر شغلی من','آلتایر داده مرجع شغل، سطح و مهارت برای همه سیاره‌ها است.')+
+    '<div class="card"><h3>'+j.fam+' · '+j.job+'</h3><div class="row" style="gap:6px">'+j.lv.map(function(l,i){return (i?'<span class="muted">←</span>':'')+'<span class="chip '+(i===1?'p':'')+'">'+l+(i===1?' (سطح فعلی)':'')+'</span>'}).join('')+'</div><p class="muted sm">باند گرید: <span class="en">'+j.grade+'</span></p></div>'+
+    '<div class="card" style="margin-top:14px"><h3>فاصله مهارتی تا سطح بعد</h3>'+S.skills.map(function(s){return '<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><span class="sm">'+s[0]+'</span><span class="xs muted">فعلی '+fa(s[1])+' / مورد انتظار '+fa(s[2])+'</span></div><div class="bar"><i style="width:'+(s[1]/5*100)+'%"></i></div></div>'}).join('')+'<div class="note">وگا برای مهارت‌های زیر سطح مورد انتظار، دوره پیشنهاد می‌دهد.</div></div>';
+  },
+  catalog:function(){
+    return head('کاتالوگ مشاغل',can('altair','manage')?'ویرایش از طریق کمیته معماری شغل':'')+'<div class="card"><div class="tblw"><table class="tbl"><tr><th>خانواده شغلی</th><th>شغل</th><th>سطوح</th><th>گرید</th></tr>'+S.jobs.map(function(j){return '<tr><td>'+j.fam+'</td><td><b>'+j.job+'</b></td><td class="sm">'+j.lv.join(' · ')+'</td><td class="en">'+j.grade+'</td></tr>'}).join('')+'</table></div></div>';
+  },
+  skills:function(){
+    return head('ماتریس مهارت','سطح ۱ تا ۵ برای هر شغل و سطح')+'<div class="card"><div class="tblw"><table class="tbl"><tr><th>مهارت</th><th>کارشناس</th><th>کارشناس ارشد</th><th>خبره</th></tr>'+S.skills.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+fa(Math.max(1,s[2]-1))+'</td><td>'+fa(s[2])+'</td><td>'+fa(Math.min(5,s[2]+1))+'</td></tr>'}).join('')+'</table></div></div>';
+  },
+  links:function(){
+    var L=[['NOVA','شرح شغل و شایستگی برای آگهی و معیار غربالگری'],['سنجه','نگاشت آزمون به شایستگی'],['Rigel','انتظارات سطح برای ارزیابی و ارتقا'],['Vega','مسیر یادگیری بر اساس فاصله مهارتی'],['Sirius','داده شغل و واحد برای مسیر تأیید']];
+    return head('اتصال آلتایر به سیاره‌ها','آلتایر ستون فقرات داده است، نه یک سیاره مستقل')+'<div class="grid g2">'+L.map(function(l){return '<div class="card"><h3>'+ic('db').replace('<svg','<svg width="16" height="16"')+l[0]+'</h3><p class="muted sm" style="margin:0">'+l[1]+'</p></div>'}).join('')+'</div>';
+  }
+ }
+};
+function visiblePositions(){return S.positions.filter(function(p){return can('nova','use')||p.hm===ME.u})}
+
+/* =========================================================
+   9) ORBIT — orchestrator routing to specialist agents
+   ========================================================= */
+var ROUTES=[
+  {re:/درخواست|مرخصی|گواهی اشتغال|وام|معرفی.?نامه|تسویه|حساب بانکی|فیش/,mod:'sirius',agent:'Sirius',dom:'requests'},
+  {re:/آزمون|سنجه|تست|SANJEH/i,mod:'sanjeh',agent:'NOVA',dom:'assessments'},
+  {re:/داوطلب|کاندید|رزومه|استخدام|آگهی|جذب|مصاحبه/,mod:'nova',agent:'NOVA',dom:'candidates'},
+  {re:/دوره|آموزش|یادگیری|گواهینامه|کلاس/,mod:'vega',agent:'Vega',dom:'learning'},
+  {re:/ارزیابی|OKR|اوکی‌آر|عملکرد|کالیبراسیون|بازخورد|نمره/i,mod:'rigel',agent:'Rigel',dom:'performance'},
+  {re:/شغل|مسیر شغلی|مهارت|ارتقا|سطح|گرید/,mod:'altair',agent:'Altair',dom:'jobs'}
+];
+var OTHERS=/همکار|(?:ارزیابی|حقوق|نمره|امتیاز)\s*(?:آقای|خانم|علی|سارا|کامران|رضا|نگار|حامد|لیلا|مسعود|نرگس)|دیگران/;
+function orbitAnswer(q){
+  var r=ROUTES.find(function(x){return x.re.test(q)});
+  var res={route:'Orbit',ok:true,text:'',link:null};
+  if(!S.agents.Orbit.on){res.ok=false;res.text='Orbit موقتاً توسط ادمین غیرفعال شده است.';return res}
+  if(!r){res.text='سؤال شما به هیچ سیاره‌ای مرتبط نبود. می‌توانید درباره درخواست‌ها، دوره‌ها، OKR و ارزیابی، مسیر شغلی یا جذب بپرسید.';return res}
+  res.route='Orbit → '+r.agent;
+  if(S.policy.selfOnly&&OTHERS.test(q)&&!can(r.mod==='sanjeh'?'nova':r.mod,'manage')){res.ok=false;res.text='این پرسش به داده فرد دیگری مربوط است. ایجنت '+r.agent+' فقط به داده خود شما دسترسی دارد و جواب نمی‌دهد.';res.reason='سیاست «فقط داده خود فرد»';return res}
+  if(!planetVisible(r.mod)){res.ok=false;res.text='Orbit این سؤال را به '+r.agent+' نفرستاد، چون نقش شما ('+ROLES[ME.role].fa+') به '+(r.mod==='sanjeh'?SANJEH.fa:MODULES[r.mod].fa)+' دسترسی ندارد.';res.reason='عدم دسترسی نقش';return res}
+  if(!S.agents[r.agent].on){res.ok=false;res.text='ایجنت '+r.agent+' در حال حاضر غیرفعال است. می‌توانید مستقیم از سیاره استفاده کنید.';res.link=r.mod==='sanjeh'?'m-nova-sanjeh':'m-'+r.mod;res.reason='ایجنت غیرفعال';return res}
+  if(S.agents[r.agent].domains.indexOf(r.dom)<0){res.ok=false;res.text='دسترسی ایجنت '+r.agent+' به حوزه «'+DOMAINS[r.dom]+'» توسط ادمین بسته شده است.';res.reason='محدوده داده ایجنت';return res}
+  var mine=S.requests.filter(function(x){return x.by===ME.u});
+  switch(r.mod){
+    case 'sirius':res.text=mine.length?('شما '+fa(mine.length)+' درخواست دارید. آخرین: «'+mine[0].svc+'» با وضعیت «'+mine[0].st+'». برای خدمت جدید از «ثبت درخواست» استفاده کنید.'):'درخواستی ندارید. گواهی اشتغال معمولاً ظرف ۲ روز کاری صادر می‌شود.';res.link='m-sirius';break;
+    case 'vega':var c=S.courses.filter(function(x){return x.prog[ME.u]!=null&&x.prog[ME.u]<100});var nx=S.courses.filter(function(x){return x.prog[ME.u]==null})[0];res.text=c.length?('دوره «'+c[0].t+'» را '+fa(c[0].prog[ME.u])+'٪ گذرانده‌اید.'+(nx?' بر اساس فاصله مهارتی شما در آلتایر، دوره «'+nx.t+'» هم پیشنهاد می‌شود.':'')):'دوره فعالی ندارید. بر اساس شغل شما، دوره‌های بخش «'+(ME.unit==='تولید'?'تولید':'فنی')+'» پیشنهاد می‌شود.';res.link='m-vega';break;
+    case 'rigel':var o=S.okrs[ME.u]||S.okrs.default;res.text='میانگین پیشرفت OKRهای شما '+fa(Math.round(o[0].krs.reduce(function(a,k){return a+k[1]},0)/o[0].krs.length))+'٪ است. مهلت خودارزیابی ۱۰ آذر است.';res.link='m-rigel';break;
+    case 'altair':res.text='سطح بعدی شغل شما در آلتایر نیازمند ارتقای «طراحی API» و «امنیت نرم‌افزار» است. وگا برای هر دو دوره دارد.';res.link='m-altair';break;
+    case 'nova':res.text='NOVA امروز ۱۸ رزومه را غربال کرده؛ '+fa(S.candidates.filter(function(c){return c.tag.indexOf('⭐')===0}).length)+' داوطلب «پیشنهاد ویژه» در انتظار تصمیم هستند.'+(S.policy.maskPII?' (اطلاعات تماس داوطلبان در پاسخ‌های ایجنت پوشانده می‌شود.)':'');res.link='m-nova-pipeline';break;
+    case 'sanjeh':res.text='در سنجه '+fa(S.batteries.length)+' باتری آزمون فعال است. بیشترین اجرا: «'+S.batteries[3].t+'».';res.link='m-nova-sanjeh';break;
+  }
+  return res;
+}
+function orbitUI(){
+  var sugg={employee:['درخواست گواهی اشتغال چه مدت طول می‌کشد؟','کدام دوره را بگذرانم؟','ارزیابی همکارم چطور است؟'],manager:['OKR تیم کجاست؟','داوطلبان موقعیت من؟','مسیر شغلی تکنسین مونتاژ'],recruiter:['داوطلبان پیشنهاد ویژه','آزمون‌های سنجه','درخواست مرخصی'],hrbp:['کالیبراسیون واحد تولید','گزارش آموزش','کارتابل درخواست‌ها'],itadmin:['درخواست تغییر حساب بانکی','داوطلبان جذب'],superadmin:['داوطلبان پیشنهاد ویژه','وضعیت ارزیابی','مسیر شغلی']}[ME.role]||[];
+  var msgs=CHAT.length?CHAT.map(function(m){return m.u?'<div class="msg u">'+esc(m.t)+'</div>':'<div class="msg a'+(m.ok?'':' deny')+'"><div class="route">'+ic('bot').replace('<svg','<svg width="13" height="13"')+esc(m.route)+(m.ok?'':' · <span style="color:var(--bad)">مسدود شد</span>')+'</div>'+esc(m.t)+(m.link?'<div style="margin-top:8px"><button class="btn xs" data-act="nav" data-h="'+m.link+'">باز کردن سیاره</button></div>':'')+'</div>'}).join(''):'<div class="msg a"><div class="route">Orbit</div>سلام '+esc(ME.name.split(' ')[0])+'. من سؤال شما را به ایجنت تخصصی هر سیاره می‌سپارم. هر ایجنت فقط داده‌ای را می‌بیند که شما اجازه دیدنش را دارید.</div>';
+  return '<button class="fab" data-act="orbit" aria-label="Orbit">ORBIT</button>'+
+   (ui.orbitOpen?'<div class="scrim" data-act="orbit-close"></div>':'')+
+   '<div class="drawer'+(ui.orbitOpen?' open':'')+'"><header><span class="logo" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF4D6,#E3C98B 30%,#8a6a30 75%)"></span><div class="grow"><b class="en" style="letter-spacing:.14em">ORBIT</b><div class="muted xs">هماهنگ‌کننده ایجنت‌ها · مدل داخلی</div></div><button class="btn sm ghost" data-act="orbit-close">بستن</button></header>'+
+   '<div class="msgs" id="msgs">'+msgs+'</div><div class="sugg">'+sugg.map(function(s){return '<button data-act="ask" data-q="'+esc(s)+'">'+esc(s)+'</button>'}).join('')+'</div>'+
+   '<form id="orbitForm"><input class="inp" id="orbitIn" placeholder="سؤال خود را بنویسید…"><button class="btn pri">ارسال</button></form></div>';
+}
+function ask(q){
+  if(!q.trim())return;
+  CHAT.push({u:true,t:q});var r=orbitAnswer(q);CHAT.push({t:r.text,route:r.route,ok:r.ok,link:r.link});
+  S.orbitLog.unshift({at:Date.now(),u:ME.u,q:S.policy.logPrompts?q:'[متن ذخیره نمی‌شود]',route:r.route,ok:r.ok,reason:r.reason||''});if(S.orbitLog.length>200)S.orbitLog.length=200;
+  if(!r.ok)audit('پاسخ ایجنت مسدود شد',r.route,r.reason||'');
+  save();ui.orbitOpen=true;render();
+}
+function bindOrbit(){var m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(ui.orbitOpen){var i=$('#orbitIn');if(i)setTimeout(function(){i.focus()},50)}}
+
+/* =========================================================
+   10) ADMIN PANEL — access, control, monitoring, stability
+   ========================================================= */
+var ADMIN_IC={overview:'home',users:'users',access:'key',planets:'globe',agents:'bot',health:'pulse',audit:'file',config:'shield'};
+function renderAdmin(area){
+  var allowed=adminAreas();
+  if(!allowed.length){toast('دسترسی به پنل ادمین ندارید.','bad');audit('تلاش دسترسی رد شد','پنل ادمین','');go('galaxy');return}
+  if(allowed.indexOf(area)<0)area=allowed[0];
+  setP(null);
+  var nav=Object.keys(ADMIN_AREAS).filter(function(a){return allowed.indexOf(a)>=0}).map(function(a){return '<a class="'+(a===area?'on':'')+'" data-act="nav" data-h="admin-'+a+'">'+ic(ADMIN_IC[a])+ADMIN_AREAS[a]+(a==='health'&&openInc()?'<span class="chip warn" style="margin-right:auto">'+fa(openInc())+'</span>':'')+'</a>'}).join('');
+  $('#app').innerHTML=topbar('<div class="crumb"><span>/</span><b style="color:var(--tx)">پنل ادمین</b><span class="lbl2">'+ADMIN_AREAS[area]+'</span></div>')+
+  '<div class="shell"><aside class="sidenav"><div class="mhead"><span class="sph" style="--bgc:radial-gradient(circle at 40% 35%,#FFF4D6,#E3C98B 30%,#8a6a30 75%);--gl:rgba(227,201,139,.5)"></span><div><b>Orbit Admin</b><span>کنترل، نظارت و پایداری</span></div></div><nav class="nav"><div class="grp">مدیریت</div>'+nav+'<div class="grp">منظومه</div><a data-act="nav" data-h="galaxy">'+ic('globe')+'بازگشت به منظومه</a></nav><div class="lvl">نقش ادمین: '+ROLES[ME.role].fa+'<br>بخش‌های مجاز: '+fa(allowed.length)+' از '+fa(Object.keys(ADMIN_AREAS).length)+'</div></aside><main class="main">'+ADM[area]()+'</main></div>'+orbitUI();
+  bindOrbit();
+}
+function openInc(){return S.incidents.filter(function(i){return i.open}).length}
+function spark(seed,col){var pts=[],v=50;for(var i=0;i<30;i++){v=Math.max(10,Math.min(90,v+(Math.sin(seed*7+i*1.7)*14)));pts.push((i*100/29).toFixed(1)+','+(100-v).toFixed(1))}return '<svg class="spark" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="'+col+'" stroke-width="2.5" vector-effect="non-scaling-stroke" points="'+pts.join(' ')+'"/></svg>'}
+function uptime(seed,st){var h='';for(var i=0;i<30;i++){var x=Math.sin(seed*99.7+i*12.9898)*43758.5453;x=x-Math.floor(x);var c=(i===29&&st!=='ok')?(st==='warn'?'w':'b'):(x>0.985?'b':x>0.95?'w':'');h+='<i class="'+c+'" style="height:'+(c==='b'?'40':c==='w'?'70':'100')+'%"></i>'}return '<div class="upt">'+h+'</div>'}
+
+var ADM={
+ overview:function(){
+  var act=S.users.filter(function(u){return u.active}).length;
+  var bad=S.services.filter(function(s){return s.st!=='ok'});
+  var denied=S.orbitLog.filter(function(l){return !l.ok}).length;
+  return head('نمای کلی پلتفرم','وضعیت لحظه‌ای کاربران، سیاره‌ها، ایجنت‌ها و زیرساخت')+
+  '<div class="grid g4" style="margin-bottom:14px">'+kpi('کاربران فعال',fa(act),fa(S.users.length-act)+' غیرفعال')+kpi('نشست فعال',fa(S.users.filter(function(u){return Date.now()-u.last<36e5}).length),'یک ساعت اخیر')+kpi('سرویس‌های ناپایدار',fa(bad.length),bad.map(function(s){return s.fa}).join('، ')||'همه پایدار')+kpi('پاسخ مسدودشده ایجنت',fa(denied),'از '+fa(S.orbitLog.length)+' پرسش')+'</div>'+
+  '<div class="grid g2"><div class="card"><h3>سیاره‌ها</h3>'+Object.keys(MODULES).concat(['sanjeh']).map(function(k){var m=MODULES[k]||{fa:SANJEH.fa,role:SANJEH.role};var st=S.planets[k];return '<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line2)"><span>'+m.fa+' <span class="muted xs">'+m.role+'</span></span>'+(!st.on?'<span class="chip bad">خاموش</span>':st.maint?'<span class="chip warn">نگهداری</span>':'<span class="chip ok">فعال</span>')+'</div>'}).join('')+'</div>'+
+  '<div class="card"><h3>رویدادهای اخیر</h3><div class="log">'+(S.audit.slice(0,7).map(function(a){var u=user(a.u);return '<div class="ln"><span class="muted xs">'+shT(a.at)+'</span><span class="xs">'+esc(u?u.name:a.u)+'</span><span class="sm">'+esc(a.act)+' · <span class="muted">'+esc(a.target)+'</span></span></div>'}).join('')||'<div class="empty">رویدادی ثبت نشده</div>')+'</div></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>پشتیبان‌گیری</h3><div class="row" style="justify-content:space-between"><span>آخرین پشتیبان: <b>'+ago(S.backup.last)+'</b> · '+S.backup.size+' · '+S.backup.schedule+'</span><span class="chip ok">آخرین تست بازیابی: '+ago(S.backup.restoreTest)+'</span></div></div>';
+ },
+ users:function(){
+  return head('کاربران','افزودن، تغییر نقش، غیرفعال‌سازی و بازنشانی رمز. در نسخه اصلی با AD همگام می‌شود.','<button class="btn pri" data-act="user-add">'+ic('plus').replace('<svg','<svg width="16" height="16"')+'کاربر جدید</button>')+
+  '<div class="card"><div class="tblw"><table class="tbl"><tr><th>کاربر</th><th>واحد / محل</th><th>نقش</th><th>ورود دومرحله‌ای</th><th>آخرین ورود</th><th>وضعیت</th><th></th></tr>'+S.users.map(function(u){var self=u.u===ME.u;return '<tr><td><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="av">'+initials(u.name)+'</span><div><b>'+esc(u.name)+'</b><div class="muted xs en" dir="ltr" style="text-align:right">'+u.u+'</div></div></div></td><td class="sm">'+esc(u.unit)+'<div class="muted xs">'+(u.site==='HQ'?'دفتر مرکزی':'کارخانه شمال')+'</div></td><td><select class="inp" style="width:auto;padding:4px 8px;font-size:12.5px" data-act="role" data-u="'+u.u+'"'+(self?' disabled':'')+'>'+Object.keys(ROLES).map(function(r){return '<option value="'+r+'"'+(r===u.role?' selected':'')+'>'+ROLES[r].fa+'</option>'}).join('')+'</select></td><td>'+(u.mfa?'<span class="chip ok">فعال</span>':'<span class="chip">—</span>')+'</td><td class="xs muted">'+ago(u.last)+'</td><td><label class="sw"><input type="checkbox" data-act="user-active" data-u="'+u.u+'"'+(u.active?' checked':'')+(self?' disabled':'')+'><span></span></label></td><td><button class="btn xs" data-act="pwd" data-u="'+u.u+'">بازنشانی رمز</button></td></tr>'}).join('')+'</table></div></div>'+
+  '<p class="note" style="margin-top:12px">حساب خودتان قابل غیرفعال‌سازی یا تغییر نقش نیست تا پلتفرم بدون مدیر ارشد نماند.</p>';
+ },
+ access:function(){
+  var mods=['sirius','nova','sanjeh','vega','rigel','altair'];
+  return head('نقش‌ها و دسترسی','ماتریس دسترسی هر نقش به هر سیاره، و بخش‌های پنل ادمین. تغییرات فوراً اعمال و در لاگ ممیزی ثبت می‌شود.')+
+  '<div class="card mx"><h3>دسترسی به سیاره‌ها</h3><div class="tblw"><table class="tbl"><tr><th>نقش</th>'+mods.map(function(k){return '<th>'+(MODULES[k]?MODULES[k].fa:SANJEH.fa)+'</th>'}).join('')+'</tr>'+Object.keys(ROLES).map(function(r){return '<tr><td><b>'+ROLES[r].fa+'</b><div class="muted xs">'+fa(S.users.filter(function(u){return u.role===r}).length)+' کاربر</div></td>'+mods.map(function(k){var v=S.matrix[r][k];return '<td><select class="lv-'+v+'" data-act="mx" data-r="'+r+'" data-k="'+k+'"'+(r==='superadmin'?' disabled':'')+'>'+LEVELS.map(function(l){return '<option value="'+l+'"'+(l===v?' selected':'')+'>'+LV_FA[l]+'</option>'}).join('')+'</select></td>'}).join('')+'</tr>'}).join('')+'</table></div>'+
+  '<p class="muted xs" style="margin:10px 0 0">مشاهده: فقط خواندن · کاربر: انجام کار در محدوده خود · مدیریت: دیدن داده دیگران در محدوده سازمانی و تنظیمات سیاره. «سنجه» ماژول داخل NOVA است ولی دسترسی جدا دارد چون نتایج آزمون حساس‌اند.</p></div>'+
+  '<div class="card mx" style="margin-top:14px"><h3>دسترسی به پنل ادمین</h3><div class="tblw"><table class="tbl"><tr><th>نقش</th>'+Object.keys(ADMIN_AREAS).map(function(a){return '<th class="xs">'+ADMIN_AREAS[a]+'</th>'}).join('')+'</tr>'+Object.keys(ROLES).map(function(r){return '<tr><td><b>'+ROLES[r].fa+'</b></td>'+Object.keys(ADMIN_AREAS).map(function(a){var on=(S.adminRights[r]||[]).indexOf(a)>=0;return '<td><input type="checkbox" data-act="ar" data-r="'+r+'" data-a="'+a+'"'+(on?' checked':'')+(r==='superadmin'?' disabled':'')+'></td>'}).join('')+'</tr>'}).join('')+'</table></div>'+
+  '<p class="muted xs" style="margin:10px 0 0">اصل تفکیک وظایف: ادمین فنی (IT) پایداری و زیرساخت را مدیریت می‌کند ولی به‌طور پیش‌فرض به کاربران، دسترسی‌ها و داده منابع انسانی دسترسی ندارد.</p></div>';
+ },
+ planets:function(){
+  var rows=Object.keys(MODULES).concat(['sanjeh']).map(function(k){var m=MODULES[k]||{fa:SANJEH.fa,en:SANJEH.en,role:SANJEH.role,bgc:'radial-gradient(circle at 35% 35%,#e9d7ff,#8b6ccf 55%,#2e1d57)'};var st=S.planets[k];var aud=Object.keys(ROLES).filter(function(r){return S.matrix[r][k]!=='none'}).map(function(r){return ROLES[r].fa}).join('، ');
+   return '<tr><td><div class="row" style="flex-wrap:nowrap"><span style="width:26px;height:26px;border-radius:50%;flex:none;background:'+m.bgc+'"></span><div><b>'+m.fa+'</b> <span class="en xs muted">'+m.en+'</span><div class="muted xs">'+m.role+'</div></div></div></td><td class="xs">'+aud+'</td><td><label class="sw"><input type="checkbox" data-act="pl-on" data-k="'+k+'"'+(st.on?' checked':'')+'><span></span></label></td><td><label class="sw"><input type="checkbox" data-act="pl-maint" data-k="'+k+'"'+(st.maint?' checked':'')+'><span></span></label></td></tr>'}).join('');
+  var orgRows=Object.keys(ORG).map(function(k){var o=ORG[k];return '<tr><td><b>'+o.fa+'</b><div class="muted xs">'+o.role+'</div></td><td class="xs">همه کارکنان · ورود با توکن SSO</td><td><label class="sw"><input type="checkbox" data-act="pl-on" data-k="'+k+'"'+(S.planets[k].on?' checked':'')+'><span></span></label></td><td class="muted xs">—</td></tr>'}).join('');
+  return head('سیاره‌ها','روشن/خاموش کردن، حالت نگهداری و مخاطبان هر سیاره. مخاطبان از ماتریس دسترسی خوانده می‌شود.')+
+  '<div class="card"><h3>سیاره‌های سرمایه انسانی</h3><div class="tblw"><table class="tbl"><tr><th>سیاره</th><th>نقش‌های دارای دسترسی</th><th>فعال</th><th>حالت نگهداری</th></tr>'+rows+'</table></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>سامانه‌های سازمانی (حلقه بیرونی)</h3><div class="tblw"><table class="tbl"><tr><th>سامانه</th><th>مخاطب</th><th>نمایش</th><th></th></tr>'+orgRows+'</table></div></div>'+
+  '<p class="note" style="margin-top:12px">در حالت نگهداری، سیاره برای کاربران عادی قفل می‌شود و فقط ادمین‌های بخش «سیاره‌ها» می‌توانند وارد شوند.</p>';
+ },
+ agents:function(){
+  var rows=Object.keys(S.agents).map(function(a){var g=S.agents[a];return '<tr><td><b class="en">'+a+'</b><div class="muted xs">'+g.desc+'</div></td><td>'+Object.keys(DOMAINS).map(function(d){var on=g.domains.indexOf(d)>=0;return '<label class="chip'+(on?' p':'')+'" style="cursor:pointer;margin:2px"><input type="checkbox" style="display:none" data-act="ag-dom" data-a="'+a+'" data-d="'+d+'"'+(on?' checked':'')+'>'+DOMAINS[d]+'</label>'}).join('')+'</td><td><label class="sw"><input type="checkbox" data-act="ag-on" data-a="'+a+'"'+(g.on?' checked':'')+'><span></span></label></td></tr>'}).join('');
+  var pol=[['selfOnly','فقط داده خود فرد','ایجنت برای کاربر عادی هرگز داده همکار دیگر را برنمی‌گرداند'],['maskPII','پوشاندن اطلاعات شخصی','کد ملی، تلفن و ایمیل داوطلب و کارمند در پاسخ‌ها پوشانده می‌شود'],['localModel','فقط مدل داخلی','هیچ داده‌ای به سرویس خارج از سازمان ارسال نمی‌شود'],['logPrompts','ثبت متن پرسش‌ها','برای ممیزی؛ با خاموش‌کردن فقط مسیر و نتیجه ثبت می‌شود']];
+  return head('ایجنت‌ها و Orbit','یک مدل زبانی مشترک؛ دانش و دسترسی هر ایجنت جدا. Orbit فقط مسیر می‌دهد.')+
+  '<div class="grid g3" style="margin-bottom:14px">'+kpi('مدل',S.model.name.split(' ')[0],S.model.name.replace(/^[^ ]+ /,''))+kpi('پرسش‌های ثبت‌شده',fa(S.orbitLog.length))+kpi('مسدودشده توسط سیاست',fa(S.orbitLog.filter(function(l){return !l.ok}).length))+'</div>'+
+  '<div class="card"><h3>محدوده داده هر ایجنت</h3><div class="tblw"><table class="tbl"><tr><th>ایجنت</th><th>حوزه‌های داده مجاز (کلیک برای تغییر)</th><th>فعال</th></tr>'+rows+'</table></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>سیاست‌های حفاظتی</h3>'+pol.map(function(p){return '<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line2);flex-wrap:nowrap"><div><b class="sm">'+p[1]+'</b><div class="muted xs">'+p[2]+'</div></div><label class="sw"><input type="checkbox" data-act="pol" data-k="'+p[0]+'"'+(S.policy[p[0]]?' checked':'')+'><span></span></label></div>'}).join('')+'<div class="muted xs" style="margin-top:10px">نقطه اتصال مدل: <span class="en" dir="ltr">'+S.model.endpoint+'</span></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>لاگ مسیریابی Orbit</h3><div class="log">'+(S.orbitLog.slice(0,15).map(function(l){var u=user(l.u);return '<div class="ln"><span class="muted xs">'+shT(l.at)+'</span><span class="xs">'+esc(u?u.name:l.u)+'</span><span class="sm">'+(l.ok?'<span class="chip ok">پاسخ</span>':'<span class="chip bad">مسدود</span>')+' <span class="en xs">'+esc(l.route)+'</span> · '+esc(l.q)+(l.reason?' <span class="muted xs">('+esc(l.reason)+')</span>':'')+'</span></div>'}).join('')||'<div class="empty">هنوز پرسشی ثبت نشده. از دکمه ORBIT یک سؤال بپرسید.</div>')+'</div></div>';
+ },
+ health:function(){
+  var cols={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
+  return head('پایش و پایداری','سلامت سرویس‌ها، رخدادها، پشتیبان‌گیری و پنجره نگهداری','<div class="row"><button class="btn sm" data-act="hc-refresh">بررسی مجدد سلامت</button><button class="btn sm danger" data-act="hc-sim">شبیه‌سازی اختلال</button></div>')+
+  '<div class="grid g4" style="margin-bottom:14px">'+kpi('دسترس‌پذیری ۳۰ روز','۹۹٫۸۲٪','هدف SLO: ۹۹٫۵٪')+kpi('رخداد باز',fa(openInc()))+kpi('میانگین زمان پاسخ API',fa(S.services[1].lat)+' ms')+kpi('آخرین پشتیبان',ago(S.backup.last))+'</div>'+
+  '<div class="grid g2">'+S.services.map(function(s,i){return '<div class="card"><div class="row" style="justify-content:space-between"><b class="sm">'+s.fa+'</b>'+stChip(s.st)+'</div><div class="row" style="justify-content:space-between;margin:6px 0"><span class="muted xs">زمان پاسخ</span><b class="num en">'+s.lat+' ms</b></div>'+spark(i+ui.healthTick*0.37,cols[s.st])+'<div class="muted xs" style="margin:6px 0 4px">۳۰ روز اخیر</div>'+uptime(i,s.st)+'</div>'}).join('')+'</div>'+
+  '<div class="card" style="margin-top:14px"><h3>رخدادها</h3><div class="tblw"><table class="tbl"><tr><th>شناسه</th><th>سرویس</th><th>شرح</th><th>شدت</th><th>زمان</th><th>وضعیت</th></tr>'+S.incidents.map(function(x){var s=S.services.find(function(v){return v.id===x.svc});return '<tr><td class="en">'+x.id+'</td><td class="sm">'+(s?s.fa:x.svc)+'</td><td class="sm">'+esc(x.title)+'<div class="muted xs">'+esc(x.note)+'</div></td><td>'+x.sev+'</td><td class="xs">'+ago(x.at)+'</td><td>'+(x.open?'<button class="btn xs" data-act="inc-close" data-id="'+x.id+'">بستن رخداد</button>':'<span class="chip ok">بسته</span>')+'</td></tr>'}).join('')+'</table></div></div>'+
+  '<div class="grid g2" style="margin-top:14px"><div class="card"><h3>پشتیبان‌گیری و بازیابی</h3><p class="sm" style="margin:0 0 6px">زمان‌بندی: '+S.backup.schedule+' · نگهداری '+fa(S.backup.retention)+' روز</p><p class="sm" style="margin:0 0 6px">آخرین پشتیبان: '+shT(S.backup.last)+' ('+S.backup.size+')</p><p class="sm" style="margin:0 0 12px">آخرین تست بازیابی: '+shT(S.backup.restoreTest)+'</p><div class="row"><button class="btn sm" data-act="backup">پشتیبان‌گیری فوری</button><button class="btn sm" data-act="restore-test">تست بازیابی</button></div></div>'+
+  '<div class="card"><h3>نسخه و استقرار</h3><p class="sm" style="margin:0 0 6px">نسخه پلتفرم: <span class="en">1.0.0-orbit</span></p><p class="sm" style="margin:0 0 6px">زیرساخت: Docker · nginx · Node.js 22 · PostgreSQL 16</p><p class="sm" style="margin:0 0 12px">پنجره نگهداری: پنجشنبه‌ها ۲۲:۰۰ تا ۲۴:۰۰</p><span class="chip info">آخرین استقرار: ۲۵ آبان ۱۴۰۵</span></div></div>';
+ },
+ audit:function(){
+  var f=ui.auditF||'all';
+  var L=S.audit.filter(function(a){return f==='all'||(f==='deny'&&/رد|مسدود|ناموفق/.test(a.act))||(f==='access'&&/دسترسی|نقش/.test(a.act))});
+  return head('لاگ ممیزی','همه رویدادهای ورود، دسترسی، تغییر تنظیمات و پاسخ‌های مسدودشده ایجنت‌ها. غیرقابل ویرایش.')+
+  '<div class="tabs">'+[['all','همه'],['access','تغییر دسترسی'],['deny','رد و مسدودی']].map(function(t){return '<button class="'+(t[0]===f?'on':'')+'" data-act="auditf" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'+
+  '<div class="card"><div class="log">'+(L.slice(0,60).map(function(a){var u=user(a.u);return '<div class="ln"><span class="muted xs">'+shT(a.at)+'</span><span class="xs">'+esc(u?u.name:a.u)+'</span><span class="sm"><b>'+esc(a.act)+'</b> · '+esc(a.target)+(a.det?' <span class="muted xs">— '+esc(a.det)+'</span>':'')+'</span></div>'}).join('')||'<div class="empty">رویدادی ثبت نشده</div>')+'</div></div>';
+ },
+ config:function(){
+  var c=S.config;
+  return head('تنظیمات امنیتی','سیاست ورود، نشست و اطلاعیه عمومی')+
+  '<div class="grid g2"><div class="card"><h3>ورود و نشست</h3>'+
+   '<div class="row" style="justify-content:space-between;padding:6px 0;flex-wrap:nowrap"><span class="sm">ورود دومرحله‌ای برای نقش‌های دارای پنل ادمین</span><label class="sw"><input type="checkbox" data-act="cfg-b" data-k="mfaAdmins"'+(c.mfaAdmins?' checked':'')+'><span></span></label></div>'+
+   '<div class="row" style="justify-content:space-between;padding:6px 0;flex-wrap:nowrap"><span class="sm">ورود دومرحله‌ای برای همه کاربران</span><label class="sw"><input type="checkbox" data-act="cfg-b" data-k="mfaAll"'+(c.mfaAll?' checked':'')+'><span></span></label></div>'+
+   '<div class="field" style="margin-top:10px"><label class="f">مدت نشست بدون فعالیت (دقیقه)</label><input class="inp" type="number" min="5" data-act="cfg-n" data-k="sessionMin" value="'+c.sessionMin+'"></div>'+
+   '<div class="field"><label class="f">حداقل طول رمز (حساب‌های محلی)</label><input class="inp" type="number" min="8" data-act="cfg-n" data-k="pwdMin" value="'+c.pwdMin+'"></div>'+
+   '<div class="field"><label class="f">قفل حساب پس از چند تلاش ناموفق</label><input class="inp" type="number" min="3" data-act="cfg-n" data-k="lockAfter" value="'+c.lockAfter+'"></div>'+
+   '<div class="field"><label class="f">محدوده IP مجاز پنل ادمین</label><input class="inp en" dir="ltr" data-act="cfg-t" data-k="ipAllow" value="'+esc(c.ipAllow)+'"></div></div>'+
+  '<div class="card"><h3>اطلاعیه منظومه</h3><div class="field"><textarea class="inp" rows="4" data-act="cfg-t" data-k="banner">'+esc(c.banner)+'</textarea></div><p class="muted xs">در ستون کناری منظومه برای همه کاربران نمایش داده می‌شود.</p>'+
+   '<h3 style="margin-top:18px">داده نسخه پیش‌نمایش</h3><p class="muted sm">همه داده‌های این نمونه فقط در مرورگر شما ذخیره شده است.</p><button class="btn sm danger" data-act="reset">بازنشانی کامل داده نمایشی</button></div></div>';
+ }
+};
+
+/* =========================================================
+   11) EVENTS (delegated)
+   ========================================================= */
+var ACT={
+  nav:function(el){ui.menu=false;ui.orbitOpen=false;go(el.dataset.h)},
+  fill:function(el){$('#lgU').value=el.dataset.u;$('#lgW').value='Orbit#1405';$('#lgW').focus()},
+  'back-login':function(){pendingUser=null;renderLogin()},
+  menu:function(){ui.menu=!ui.menu;render()},
+  theme:function(){var d=document.documentElement;var t=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',t);try{localStorage.setItem('orbit-theme',t)}catch(e){}ui.menu=false;render()},
+  logout:function(){audit('خروج','پلتفرم','');ME=null;ui.menu=false;ui.orbitOpen=false;CHAT=[];try{sessionStorage.removeItem('orbit-sess')}catch(e){}go('login')},
+  myaccess:function(){ui.menu=false;render();modal('<h3>دسترسی‌های من</h3><p class="muted sm">نقش: '+ROLES[ME.role].fa+'</p><table class="tbl">'+['sirius','nova','sanjeh','vega','rigel','altair'].map(function(k){return '<tr><td>'+(MODULES[k]?MODULES[k].fa:SANJEH.fa)+'</td><td>'+lvChip(lvl(k))+'</td></tr>'}).join('')+'<tr><td>پنل ادمین</td><td>'+(adminAreas().length?adminAreas().map(function(a){return ADMIN_AREAS[a]}).join('، '):'<span class="lv-none">بدون دسترسی</span>')+'</td></tr></table><div style="margin-top:14px"><button class="btn" data-close>بستن</button></div>')},
+  planet:function(el,e){if(e.target.closest('.moon'))return;go('m-'+el.dataset.k)},
+  org:function(el){var o=ORG[el.dataset.k];audit('باز کردن سامانه سازمانی',o.fa,'SSO');modal('<h3>'+o.fa+'</h3><p class="muted sm">'+o.role+'</p><p class="sm">این سامانه خارج از پلتفرم Orbit است. در نسخه اصلی با توکن SSO (بدون ورود مجدد) در تب جدید باز می‌شود.</p><button class="btn" data-close>متوجه شدم</button>')},
+  orbit:function(){ui.orbitOpen=true;render()},
+  'orbit-close':function(){ui.orbitOpen=false;render()},
+  ask:function(el){ask(el.dataset.q)},
+  'req-done':function(el){var r=S.requests.find(function(x){return x.id===el.dataset.id});r.st='انجام شد';audit('بستن درخواست',r.id,r.svc);save();toast('درخواست بسته شد و وضعیت در Jira به‌روز شد.');render()},
+  'nova-open':function(el){ui.novaPos=el.dataset.id;go('m-nova-pipeline')},
+  cand:function(el){var c=S.candidates.find(function(x){return x.id==el.dataset.id});c.stg=Math.max(0,Math.min(5,c.stg+Number(el.dataset.d)));audit('جابه‌جایی داوطلب',c.n,'مرحله '+fa(c.stg+1));save();render()},
+  reject:function(el){var c=S.candidates.find(function(x){return x.id==el.dataset.id});var m=modal('<h3>رد داوطلب · '+esc(c.n)+'</h3><div class="field"><label class="f">دلیل رد</label><select class="inp" id="rjR"><option>عدم تطابق مهارت فنی</option><option>سابقه کاری ناکافی</option><option>نتیجه آزمون سنجه</option><option>انتظار حقوقی خارج از باند</option><option>موقعیت تکمیل شد</option></select></div><div class="note" style="margin-bottom:12px">ایمیل اطلاع‌رسانی با قالب «رد محترمانه» برای داوطلب ارسال می‌شود.</div><div class="row"><button class="btn danger" id="rjOk">رد با اطلاع‌رسانی</button><button class="btn" data-close>انصراف</button></div>');
+    $('#rjOk',m).onclick=function(){var why=$('#rjR',m).value;S.candidates=S.candidates.filter(function(x){return x!==c});audit('رد داوطلب با اطلاع‌رسانی',c.n,why);save();m.remove();toast('داوطلب رد شد و ایمیل اطلاع‌رسانی در صف ارسال قرار گرفت.');render()}},
+  learn:function(el){var c=S.courses.find(function(x){return x.id===el.dataset.id});c.prog[ME.u]=Math.min(100,c.prog[ME.u]+20);if(c.prog[ME.u]===100){S.certs.push({u:ME.u,c:c.t,code:'VG-1405-'+(7800+S.certs.length),at:Date.now()});toast('دوره تکمیل شد و گواهی صادر شد.')}save();render()},
+  enroll:function(el){var c=S.courses.find(function(x){return x.id===el.dataset.id});c.prog[ME.u]=0;audit('ثبت‌نام دوره',c.t,'');save();toast('ثبت‌نام انجام شد.');render()},
+  checkin:function(){toast('چک‌این هفتگی ثبت شد.');audit('چک‌این OKR','ریگل','')},
+  soon:function(){toast('در نسخه اصلی فعال می‌شود.','warn')},
+  'user-add':function(){var m=modal('<h3>کاربر جدید</h3><div class="field"><label class="f">نام و نام خانوادگی</label><input class="inp" id="nuN"></div><div class="field"><label class="f">نام کاربری</label><input class="inp en" dir="ltr" id="nuU" placeholder="f.lastname"></div><div class="field"><label class="f">سمت</label><input class="inp" id="nuT"></div><div class="field"><label class="f">نقش</label><select class="inp" id="nuR">'+Object.keys(ROLES).filter(function(r){return r!=='superadmin'}).map(function(r){return '<option value="'+r+'">'+ROLES[r].fa+'</option>'}).join('')+'</select></div><div class="err" id="nuE"></div><div class="row"><button class="btn pri" id="nuOk">افزودن</button><button class="btn" data-close>انصراف</button></div>');
+    $('#nuOk',m).onclick=function(){var n=$('#nuN',m).value.trim(),u=$('#nuU',m).value.trim().toLowerCase();if(!n||!/^[a-z][a-z0-9._-]{2,}$/.test(u)){$('#nuE',m).textContent='نام و نام کاربری معتبر (حروف لاتین) لازم است.';return}if(user(u)){$('#nuE',m).textContent='این نام کاربری وجود دارد.';return}S.users.push({u:u,name:n,title:$('#nuT',m).value.trim()||'—',unit:'—',site:'HQ',role:$('#nuR',m).value,active:true,mfa:false,last:0});audit('افزودن کاربر',u,ROLES[$('#nuR',m).value].fa);save();m.remove();toast('کاربر افزوده شد. رمز اولیه با ایمیل ارسال می‌شود.');render()}},
+  pwd:function(el){audit('بازنشانی رمز',el.dataset.u,'');save();toast('لینک بازنشانی رمز برای '+el.dataset.u+' ارسال شد.')},
+  auditf:function(el){ui.auditF=el.dataset.f;render()},
+  'hc-refresh':function(){ui.healthTick++;S.services.forEach(function(s){s.lat=Math.max(3,Math.round(s.lat*(0.85+Math.random()*0.3)))});audit('بررسی سلامت','زیرساخت','');save();toast('بررسی سلامت انجام شد.');render()},
+  'hc-sim':function(){var s=S.services[Math.floor(Math.random()*S.services.length)];if(s.id==='db'||s.id==='api')s=S.services[4];s.st='bad';s.lat=0;var id='INC-0'+(32+S.incidents.length);S.incidents.unshift({id:id,svc:s.id,title:'عدم پاسخ '+s.fa,sev:'بالا',open:true,at:Date.now(),note:'هشدار خودکار ارسال شد؛ سیاره‌های وابسته در حالت تخریب کنترل‌شده کار می‌کنند.'});audit('رخداد جدید',id,s.fa);save();toast('اختلال در «'+s.fa+'» شناسایی و رخداد '+id+' ثبت شد.','bad');render()},
+  'inc-close':function(el){var x=S.incidents.find(function(i){return i.id===el.dataset.id});x.open=false;var s=S.services.find(function(v){return v.id===x.svc});if(s){s.st='ok';s.lat=s.id==='ldap'?120:Math.max(20,s.lat||150)}audit('بستن رخداد',x.id,'');save();toast('رخداد بسته شد.');render()},
+  backup:function(){S.backup.last=Date.now();audit('پشتیبان‌گیری دستی','پایگاه داده','');save();toast('پشتیبان‌گیری انجام شد.');render()},
+  'restore-test':function(){S.backup.restoreTest=Date.now();audit('تست بازیابی','پایگاه داده','موفق');save();toast('تست بازیابی روی محیط جداگانه موفق بود.');render()},
+  reset:function(){var m=modal('<h3>بازنشانی داده نمایشی</h3><p class="sm">همه تغییرات این مرورگر پاک و داده اولیه بارگذاری می‌شود.</p><div class="row"><button class="btn danger" id="rsOk">بازنشانی</button><button class="btn" data-close>انصراف</button></div>');$('#rsOk',m).onclick=function(){var me=ME.u;S=seed();save();ME=user(me);m.remove();toast('داده بازنشانی شد.');render()}}
+};
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(ui.menu&&!e.target.closest('.menu')&&!(el&&el.dataset.act==='menu')){ui.menu=false;render();if(!el)return}
+  if(!el)return;
+  if(el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA')return;
+  var f=ACT[el.dataset.act];if(f){e.preventDefault();f(el,e)}
+});
+document.addEventListener('change',function(e){
+  var el=e.target,a=el.dataset&&el.dataset.act;if(!a)return;
+  if(a==='role'){var u=user(el.dataset.u);var old=u.role;u.role=el.value;audit('تغییر نقش',u.u,ROLES[old].fa+' ← '+ROLES[u.role].fa);save();toast('نقش '+u.name+' تغییر کرد.');render()}
+  else if(a==='user-active'){var u2=user(el.dataset.u);u2.active=el.checked;audit(el.checked?'فعال‌سازی کاربر':'غیرفعال‌سازی کاربر',u2.u,'');save();render()}
+  else if(a==='mx'){var o=S.matrix[el.dataset.r][el.dataset.k];S.matrix[el.dataset.r][el.dataset.k]=el.value;audit('تغییر دسترسی',ROLES[el.dataset.r].fa,(MODULES[el.dataset.k]?MODULES[el.dataset.k].fa:SANJEH.fa)+': '+LV_FA[o]+' ← '+LV_FA[el.value]);save();toast('دسترسی به‌روز شد.');render()}
+  else if(a==='ar'){var arr=S.adminRights[el.dataset.r]||(S.adminRights[el.dataset.r]=[]);var i=arr.indexOf(el.dataset.a);if(el.checked&&i<0)arr.push(el.dataset.a);if(!el.checked&&i>=0)arr.splice(i,1);audit('تغییر دسترسی پنل ادمین',ROLES[el.dataset.r].fa,ADMIN_AREAS[el.dataset.a]+(el.checked?' افزوده شد':' برداشته شد'));save();render()}
+  else if(a==='pl-on'){S.planets[el.dataset.k].on=el.checked;audit(el.checked?'روشن کردن سیاره':'خاموش کردن سیاره',el.dataset.k,'');save();render()}
+  else if(a==='pl-maint'){S.planets[el.dataset.k].maint=el.checked;audit(el.checked?'شروع نگهداری':'پایان نگهداری',el.dataset.k,'');save();toast(el.checked?'سیاره در حالت نگهداری قرار گرفت.':'سیاره دوباره در دسترس است.',el.checked?'warn':'');render()}
+  else if(a==='ag-on'){S.agents[el.dataset.a].on=el.checked;audit(el.checked?'فعال‌سازی ایجنت':'غیرفعال‌سازی ایجنت',el.dataset.a,'');save();render()}
+  else if(a==='ag-dom'){var g=S.agents[el.dataset.a];var j=g.domains.indexOf(el.dataset.d);if(el.checked&&j<0)g.domains.push(el.dataset.d);if(!el.checked&&j>=0)g.domains.splice(j,1);audit('تغییر محدوده داده ایجنت',el.dataset.a,DOMAINS[el.dataset.d]+(el.checked?' مجاز شد':' بسته شد'));save();render()}
+  else if(a==='pol'){S.policy[el.dataset.k]=el.checked;audit('تغییر سیاست ایجنت',el.dataset.k,el.checked?'فعال':'غیرفعال');save();render()}
+  else if(a==='cfg-b'){S.config[el.dataset.k]=el.checked;audit('تغییر تنظیمات امنیتی',el.dataset.k,el.checked?'فعال':'غیرفعال');save();toast('تنظیمات ذخیره شد.')}
+  else if(a==='cfg-n'){var v=parseInt(el.value,10);if(!isNaN(v)){S.config[el.dataset.k]=v;audit('تغییر تنظیمات امنیتی',el.dataset.k,String(v));save();toast('تنظیمات ذخیره شد.')}}
+  else if(a==='cfg-t'){S.config[el.dataset.k]=el.value;audit('تغییر تنظیمات',el.dataset.k,'');save();toast('ذخیره شد.')}
+  else if(el.id==='novaSel'){ui.novaPos=el.value;render()}
+});
+document.addEventListener('change',function(e){if(e.target.id==='novaSel'){ui.novaPos=e.target.value;render()}});
+document.addEventListener('submit',function(e){
+  e.preventDefault();var id=e.target.id;
+  if(id==='lgForm')doLogin();
+  else if(id==='otpForm'){var code=Array.prototype.map.call(document.querySelectorAll('.otp input'),function(i){return i.value}).join('');if(code==='140508'||code==='۱۴۰۵۰۸'){finishLogin(pendingUser);pendingUser=null}else{$('#otpE').textContent='کد وارد شده درست نیست.'}}
+  else if(id==='orbitForm'){var q=$('#orbitIn').value;ask(q)}
+  else if(id==='reqForm'){var svc=$('#rqS').value;var sv=SERVICES.find(function(s){return s[0]===svc});S.seq++;var rid='SR-1405-0'+S.seq;S.requests.unshift({id:rid,svc:svc,by:ME.u,st:'ثبت شد',at:Date.now(),sla:sv[1],jira:'HRS-2'+S.seq});audit('ثبت درخواست',rid,svc);save();toast('درخواست '+rid+' ثبت و به Jira ارسال شد.');go('m-sirius-home')}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.querySelector('.modal');if(m){m.remove();return}if(ui.orbitOpen){ui.orbitOpen=false;render()}}});
+
+try{var th=localStorage.getItem('orbit-theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}
+render();
+})();
+</script>
+</body>
+</html>

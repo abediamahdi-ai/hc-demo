@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>سیریوس · سامانه درخواست‌ها</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="css/app.css">
+<style>
+#pv-boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+#pv-boot .box{max-width:460px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+#pv-boot .spin{width:42px;height:42px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:pvspin 1s linear infinite}
+@keyframes pvspin{to{transform:rotate(360deg)}}
+#pv-badge{position:fixed;z-index:90;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(16px + env(safe-area-inset-right,0px));background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--muted);box-shadow:var(--shadow-1);display:flex;gap:8px;align-items:center;max-width:calc(100vw - 32px)}
+#pv-badge b{color:var(--ink)}
+@media (max-width:960px){#pv-badge{bottom:calc(76px + env(safe-area-inset-bottom,0px))}#pv-badge .long{display:none}}
+body:has(.lx) #pv-badge{bottom:calc(14px + env(safe-area-inset-bottom,0px));background:rgba(7,12,28,.88);border-color:rgba(212,175,106,.28);color:#A8B0C5}
+body:has(.lx) #pv-badge b{color:#F1DCA7}
+body:has(.lx) #pv-badge .btn{background:transparent;color:#F1DCA7;border-color:rgba(212,175,106,.35)}
+</style>
+<script src="js/jalali.js"></script>
+<div id="pv-boot"><div class="box"><div class="spin"></div><b style="font-size:17px">سیریوس · سامانه درخواست‌ها</b><span id="pv-msg" class="muted sm">در حال بارگذاری موتور پایگاه داده (PostgreSQL در مرورگر)…</span></div></div>
+<div id="root"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="overlay"></div>
+<div id="pv-badge" hidden><span><b>نسخه پیش‌نمایش</b><span class="long"> · همان کد سرور، داده فقط در مرورگر شما</span></span><button class="btn xs" id="pvReset">بازنشانی داده</button></div>
+<script type="module" src="runtime.js"></script>
+<script>document.getElementById('pvReset').addEventListener('click', function () { if (window.pvReset) window.pvReset(); });</script>
+
+</body></html>

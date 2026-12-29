@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HR Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("eg.theme")||"dark";if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<style>
+:root{--bg:#07111F;--bar:rgba(7,17,31,.92);--tx:#F4F5F7;--tx3:#A8B3C2;--mut:#708093;--line:rgba(200,169,107,.16);--champ:#E3C98B;--gold:#C8A96B;--btn:rgba(14,27,44,.7)}
+html[data-theme="light"]{--bg:#E9EEF6;--bar:rgba(255,255,255,.92);--tx:#0F1B33;--tx3:#47556F;--mut:#67748C;--line:rgba(16,32,64,.12);--champ:#86621F;--gold:#9A742C;--btn:#FFFFFF}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:'Vazirmatn',system-ui,Tahoma,sans-serif}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:12px;background:var(--bar);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;direction:ltr}
+.brand b{font-size:14px;font-weight:700;letter-spacing:.3em;color:var(--champ)}
+.brand small{font-size:9px;letter-spacing:.24em;color:var(--mut);margin-top:3px}
+.sep{width:1px;height:26px;background:var(--line)}
+.sysname{display:flex;align-items:center;gap:10px;min-width:0}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:0 0 14px rgba(200,169,107,.35),inset -4px -5px 8px rgba(0,0,0,.45)}
+.sysname b{font-size:15px;white-space:nowrap}
+.sysname span{font-size:12px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--btn);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{border-color:rgba(227,201,139,.45);color:var(--champ)}
+.btn svg{flex:none}
+.frame{position:fixed;top:calc(52px + env(safe-area-inset-top,0px));left:0;right:0;bottom:0;width:100%;height:calc(100% - 52px - env(safe-area-inset-top,0px));border:0;background:#fff}
+.sso{position:fixed;top:calc(52px + env(safe-area-inset-top,0px));left:0;right:0;bottom:0;z-index:4;display:grid;place-items:center;background:var(--bg)}
+.sso-box{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px}
+.sso-orb{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#F4E2B4 0%,#E3C98B 14%,rgba(200,169,107,.6) 30%,#13284a 62%,#060d19 100%);box-shadow:0 0 0 1px rgba(227,201,139,.4),0 0 40px rgba(200,169,107,.3);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 1px rgba(227,201,139,.7),0 0 60px rgba(200,169,107,.5)}}
+.sso b{font-size:16px}.sso span{font-size:13px;color:var(--tx3)}
+.frame.wait{visibility:hidden}
+.empty{position:fixed;inset:52px 0 0 0;display:grid;place-items:center;text-align:center;color:var(--tx3);padding:24px}
+@media (max-width:700px){.sysname span,.hide-sm{display:none}.btn{padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="portal.html" title="بازگشت به منظومه"><b>HR NEXUS</b><small>YOUR COMPANY</small></a>
+  <span class="sep"></span>
+  <div class="sysname"><span class="dot" id="dot"></span><b id="nm">سامانه</b><span id="ds"></span></div>
+  <span class="sp"></span>
+  <a class="btn gold" href="portal.html#orbit" title="پرسش از Orbit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><ellipse cx="12" cy="12" rx="10" ry="4.2"></ellipse></svg><span class="hide-sm">Orbit</span></a>
+  <a class="btn" id="full" href="#" title="باز کردن سامانه در صفحه کامل"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span class="hide-sm">صفحه کامل</span></a>
+  <a class="btn" href="portal.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>بازگشت به منظومه</a>
+</header>
+<iframe class="frame wait" id="frame" title="سامانه" hidden></iframe>
+<div class="sso" id="sso" hidden><div class="sso-box"><span class="sso-orb"></span><b id="sso-t">ورود یکپارچه…</b><span id="sso-s">با حساب HR Nexus شما وارد سامانه می‌شویم؛ رمز جداگانه لازم نیست.</span></div></div>
+<div class="empty" id="empty" hidden></div>
+<script>
+(function(){
+  var DEFAULTS={
+    requests:{name:"سیریوس",desc:"سامانه درخواست‌ها",url:"/systems/sirius/index.html",theme:"blue"},
+    nova:{name:"نوا",desc:"جذب استعداد",url:"/systems/nova/index.html",theme:"coral"},
+    sanjeh:{name:"سنجه",desc:"سامانه ارزیابی استخدامی",url:"/systems/sanjeh/index.html",theme:"plum"},
+    learning:{name:"وگا",desc:"یادگیری و توسعه",url:"/systems/vega/index.html",theme:"teal"},
+    rigel:{name:"ریگل",desc:"مدیریت عملکرد",url:"/systems/rigel/index.html",theme:"violet"},
+    altair:{name:"آلتایر",desc:"معماری مشاغل",url:"/systems/altair/index.html",theme:"ice"}
+  };
+  var THEMES={gold:["#E3C98B","#0f2341"],blue:["#5b8fe0","#0c234a"],navy:["#2c4870","#0a1730"],circuit:["#34507e","#0d1c38"],steel:["#4a5568","#121926"],teal:["#3fb3a6","#0b2a31"],indigo:["#4a4f96","#151a42"],green:["#2f5a52","#0b211e"],coral:["#ff9676","#3a1410"],violet:["#a985ff","#1f1340"],ice:["#9fd0ff","#0c2546"],plum:["#a882ea","#1e1440"]};
+
+  /* ---------- single sign-on: the HR Nexus session signs the user into each system ----------
+     Demo: the signed-in HR Nexus user is m.abedi (CHRO). In the server version this map comes from
+     the identity provider (same AD account in every system) and these steps are replaced by OIDC. */
+  var ME = { name: "مهدی عابدی", user: "m.abedi" };
+  var SSO = {
+    requests: { wait: 45000, login: "#lxForm", boot: "#pv-boot", steps: [["click", '.lx-acct[data-u="m.abedi"]'], ["click", "#lxSubmit"]] },
+    nova:     { login: "#lgForm,#mfaForm", steps: [["click", '[data-a="lgPick"][data-id="u9"]'], ["click", "#lgForm .n2-go"], ["click", '[data-a="lgFill"]'], ["click", "#mfaForm .n2-go"]] },
+    sanjeh:   { login: "#codeForm,#lf", steps: [["click", '[data-go="hr"]'], ["fill", "#pin", "1405"], ["submit", "#lf"]] },
+    learning: { login: "#lf", steps: [["click", '.persona[data-r="lead"]']] },
+    rigel:    { login: "#lf", steps: [["click", '.dacc[onclick*="e.rostami"]'], ["click", "#lf .lg-btn"]] },
+    altair:   { login: "#loginf", steps: [["click", '.persona[data-id="U8"]']] }
+  };
+  var run = null;
+  function visible(el) { if (!el) return false; var w = el.ownerDocument.defaultView, cs = w.getComputedStyle(el); return !el.hidden && cs.display !== "none" && cs.visibility !== "hidden"; }
+  function setVal(el, v) {
+    var proto = Object.getPrototypeOf(el), d = Object.getOwnPropertyDescriptor(proto, "value");
+    if (d && d.set) d.set.call(el, v); else el.value = v;
+    el.dispatchEvent(new el.ownerDocument.defaultView.Event("input", { bubbles: true }));
+    el.dispatchEvent(new el.ownerDocument.defaultView.Event("change", { bubbles: true }));
+  }
+  function act(doc, st) {
+    var el = doc.querySelector(st[1]); if (!el || !visible(el)) return false;
+    if (st[0] === "click") el.click();
+    else if (st[0] === "fill") setVal(el, st[2]);
+    else if (st[0] === "submit") { if (el.requestSubmit) el.requestSubmit(); else { var b = el.querySelector('[type="submit"],button'); if (b) b.click(); } }
+    return true;
+  }
+  function reveal(f) { var o = document.getElementById("sso"); o.hidden = true; f.classList.remove("wait"); if (run) { clearInterval(run.t); run = null; } }
+  function startSSO(id, f) {
+    var cfg = SSO[id]; if (run) { clearInterval(run.t); run = null; }
+    if (!cfg) { reveal(f); return; }
+    document.getElementById("sso-t").textContent = "ورود یکپارچه به " + (document.getElementById("nm").textContent || "سامانه") + "…";
+    document.getElementById("sso").hidden = false; f.classList.add("wait");
+    run = { i: 0, t0: Date.now(), last: 0, quiet: 0 };
+    run.t = setInterval(function () {
+      var doc; try { doc = f.contentDocument; } catch (e) { reveal(f); return; }
+      if (!doc || !doc.body) return;
+      var age = Date.now() - run.t0;
+      if (age > (cfg.wait || 20000)) { reveal(f); return; }
+      if (cfg.boot && visible(doc.querySelector(cfg.boot))) return;              // system still booting
+      var loginShown = [].some.call(doc.querySelectorAll(cfg.login), visible);
+      if (!loginShown) {                                                       // no login form on screen → signed in
+        if ((doc.body.innerText || "").length > 120 && age > 900) { run.quiet++; if (run.quiet >= 3) reveal(f); }
+        return;
+      }
+      run.quiet = 0;
+      if (Date.now() - run.last < 450) return;                                 // let the page react to the last step
+      for (var k = run.i; k < cfg.steps.length; k++) { if (act(doc, cfg.steps[k])) { run.i = k + 1; run.last = Date.now(); return; } }
+    }, 200);
+  }
+
+  function load(id){
+    var p=null;
+    try{var s=JSON.parse(localStorage.getItem("hrnexus.demo.v2")||"null");var g=s&&s.docs&&s.docs["config/galaxy"];(g&&g.data&&g.data.planets||[]).forEach(function(x){if(x.id===id)p=x})}catch(e){}
+    return p||DEFAULTS[id]||null;
+  }
+  function show(){
+    var id=(location.hash||"").slice(1), p=load(id), f=document.getElementById("frame"), e=document.getElementById("empty");
+    if(!p||!p.url||!/^\/systems\//.test(p.url)||p.status==="maintenance"||p.status==="hidden"){
+      f.hidden=true;e.hidden=false;e.textContent=p&&p.status==="maintenance"?(p.maintMsg||"این سامانه در حال نگهداری است."):"این سامانه در دسترس نیست. به منظومه برگردید.";return;
+    }
+    var src=p.url.replace(/^\//,""), t=THEMES[p.theme]||THEMES.navy;
+    document.title=p.name+" — HR Nexus";
+    document.getElementById("nm").textContent=p.name;
+    document.getElementById("ds").textContent=p.desc||"";
+    document.getElementById("dot").style.background="radial-gradient(circle at 38% 34%, #fff 0%, "+t[0]+" 32%, "+t[1]+" 80%)";
+    document.getElementById("full").setAttribute("href",src);
+    e.hidden=true;f.hidden=false;f.onload=function(){startSSO(id,f)};if(f.getAttribute("src")!==src){f.classList.add("wait");document.getElementById("sso").hidden=false;f.setAttribute("src",src);}
+  }
+  window.addEventListener("hashchange",show);show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1612 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rahyab Talent OS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Vazirmatn:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout concept: the product's own value chain is the spine — each section is one layer of the
+   8-layer architecture, opened by a live product mock rather than a stock illustration. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --surface-2:#E8ECF3; --ink:#0E1A2C; --muted:#56637A; --line:#D5DBE6;
+  --accent:#2343D3; --accent-ink:#FFFFFF; --accent-soft:#E1E7FC;
+  --ai:#9A5B00; --ai-soft:#FBEBD2; --ai-line:#E9B868;
+  --good:#16825A; --good-soft:#DDF3E9; --warn:#A66A00; --warn-soft:#FBEED6; --bad:#BD3B33; --bad-soft:#F9E1DF;
+  --shadow:0 1px 2px rgba(14,26,44,.06),0 8px 28px -12px rgba(14,26,44,.18);
+  --f-body:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
+  --f-disp-en:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-disp-fa:'Vazirmatn',Tahoma,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0F19; --surface:#111927; --surface-2:#182234; --ink:#E5EBF4; --muted:#93A0B5; --line:#243049;
+  --accent:#8399FF; --accent-ink:#0A0F19; --accent-soft:#1A2452;
+  --ai:#F1B356; --ai-soft:#33240E; --ai-line:#6B4B1A;
+  --good:#4BC489; --good-soft:#0F2E21; --warn:#E3AA4C; --warn-soft:#33260F; --bad:#F2766C; --bad-soft:#3A1715;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -12px rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0F19; --surface:#111927; --surface-2:#182234; --ink:#E5EBF4; --muted:#93A0B5; --line:#243049;
+  --accent:#8399FF; --accent-ink:#0A0F19; --accent-soft:#1A2452;
+  --ai:#F1B356; --ai-soft:#33240E; --ai-line:#6B4B1A;
+  --good:#4BC489; --good-soft:#0F2E21; --warn:#E3AA4C; --warn-soft:#33260F; --bad:#F2766C; --bad-soft:#3A1715;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -12px rgba(0,0,0,.6); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body.en{line-height:1.6}
+body:not(.en) .en, body.en .fa{display:none!important}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.25}
+body:not(.en) h1,body:not(.en) h2{font-family:var(--f-disp-fa);font-weight:900;letter-spacing:-.01em}
+body.en h1,body.en h2{font-family:var(--f-disp-en);font-weight:800;letter-spacing:-.025em}
+h1{font-size:clamp(2.1rem,5.2vw,3.9rem)}
+h2{font-size:clamp(1.6rem,3.4vw,2.5rem)}
+h3{font-size:1.15rem;font-weight:800}
+p{margin:0}
+.lead{color:var(--muted);font-size:1.08rem;max-width:64ch}
+.mono,.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:.78rem;font-weight:700;color:var(--accent);display:flex;gap:.5em;align-items:center;flex-wrap:wrap}
+body.en .eyebrow{letter-spacing:.08em;text-transform:uppercase}
+.eyebrow .layer{font-family:var(--f-mono);background:var(--accent-soft);padding:.1em .55em;border-radius:6px}
+section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
+.sh{display:grid;gap:14px;margin-bottom:36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:960px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.grid4{grid-template-columns:1fr}}
+.grid2>*,.grid3>*,.grid4>*{min-width:0}
+.arr::before{content:"→"}
+[dir="rtl"] .arr::before{content:"←"}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.brand small{font-weight:500;color:var(--muted);font-size:.72rem;font-family:var(--f-mono)}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:6px 10px;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.lang button{border:0;background:none;padding:6px 11px;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 18px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;font-size:.95rem;white-space:nowrap}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn.ghost:hover{border-color:var(--ink)}
+@media (max-width:1020px){.nav{display:none}.tools{margin-inline-start:auto}}
+@media (max-width:460px){.tools .btn{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,80px) 56px;border-top:0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center}
+@media (max-width:1020px){.hero .wrap{grid-template-columns:1fr}}
+.hero .wrap>*{min-width:0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .copy{display:grid;gap:22px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;padding-top:6px;border-top:1px dashed var(--line)}
+.proof b{display:block;color:var(--ink);font-size:1.25rem;font-family:var(--f-mono)}
+
+/* mock chrome */
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.mock-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:.8rem;color:var(--muted)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.mock-bar .url{font-family:var(--f-mono);font-size:.74rem;background:var(--surface);border:1px solid var(--line);padding:2px 10px;border-radius:6px;direction:ltr}
+.mock-body{padding:16px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-family:var(--f-mono);font-size:1.35rem;font-weight:600;line-height:1.2}
+.kpi .d{font-size:.7rem;font-family:var(--f-mono)}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.lbl{font-size:.75rem;font-weight:700;color:var(--muted)}
+body.en .lbl{letter-spacing:.06em;text-transform:uppercase}
+.funnel{display:grid;gap:6px}
+.frow{display:grid;grid-template-columns:96px 1fr 62px;gap:10px;align-items:center;font-size:.8rem}
+.frow .bar{height:16px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.frow .bar i{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.frow .c{font-family:var(--f-mono);text-align:end}
+.attn{border:1px solid var(--ai-line);background:var(--ai-soft);border-radius:10px;padding:12px;display:grid;gap:8px}
+.attn .h{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ai);font-size:.85rem}
+.attn ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.84rem}
+.attn li{display:flex;gap:8px;align-items:baseline}
+.attn li b{font-family:var(--f-mono);min-width:2ch}
+.spark{display:block;width:100%;height:auto}
+
+/* chips/pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.ai{background:var(--ai-soft);color:var(--ai)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.pill.mut{background:var(--surface-2);color:var(--muted)}
+.ai-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-mono);font-size:.68rem;font-weight:600;color:var(--ai);border:1px solid var(--ai-line);padding:1px 7px;border-radius:6px;background:var(--ai-soft)}
+.ai-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ai)}
+
+/* chain */
+.chain-band{background:var(--ink);color:var(--bg);padding-block:22px;border-top:0}
+.chain{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chain .st{flex:none;padding:7px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-size:.84rem;font-weight:600;transition:background .3s,color .3s;white-space:nowrap}
+.chain .st.on{background:var(--bg);color:var(--ink)}
+.chain .arr{flex:none;opacity:.5;font-size:.8rem}
+.chain-cap{font-size:.78rem;opacity:.7;margin-bottom:10px}
+
+/* equation */
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.eq .term{flex:1 1 160px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start}
+.eq .term.base{background:var(--surface-2)}
+.eq .op{align-self:center;font-family:var(--f-mono);font-size:1.4rem;color:var(--muted)}
+.eq .term b{font-size:1rem}
+.eq .term span{font-size:.86rem;color:var(--muted)}
+.mission{display:grid;gap:10px;padding-top:18px;border-top:3px solid var(--ink)}
+.mission .k{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.mission p{color:var(--muted)}
+
+/* layers */
+.layers{display:grid;gap:6px}
+.layer-row{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.layer-row:hover{border-color:var(--accent);transform:translateX(0) scale(1.005)}
+.layer-row .ln{font-family:var(--f-mono);color:var(--accent);font-weight:600;font-size:.85rem}
+.layer-row .lt{font-weight:800}
+.layer-row .ld{color:var(--muted);font-size:.86rem}
+.layer-row .go{color:var(--muted);font-size:.8rem}
+@media (max-width:620px){.layer-row{grid-template-columns:44px 1fr}.layer-row .go{display:none}}
+.engines{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.engines div{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:10px 12px;font-weight:800;font-size:.86rem;text-align:center}
+@media (max-width:720px){.engines{grid-template-columns:1fr 1fr}}
+
+/* org */
+.org{padding:18px;display:grid;gap:14px}
+.tree{display:grid;gap:4px;font-size:.86rem}
+.node{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;border:1px solid var(--line)}
+.node .nm{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node.l1{margin-inline-start:0}.node.l2{margin-inline-start:18px}.node.l3{margin-inline-start:36px}.node.l4{margin-inline-start:54px}
+.node.pos{border-style:dashed;background:var(--surface-2)}
+.node.vac{border-color:var(--warn);background:var(--warn-soft)}
+.hc{display:flex;gap:3px}
+.hc i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:block}
+.hc i.v{background:transparent;border:1.5px dashed var(--warn)}
+.stats5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:620px){.stats5{grid-template-columns:repeat(3,1fr)}}
+.stats5 div{border-inline-start:2px solid var(--line);padding-inline-start:10px}
+.stats5 b{display:block;font-family:var(--f-mono);font-size:1.5rem;line-height:1.2}
+.stats5 span{font-size:.76rem;color:var(--muted)}
+.stats5 .hl{border-color:var(--warn)}.stats5 .hl b{color:var(--warn)}
+.neq{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:1.1rem}
+.neq span{padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.neq i{font-style:normal;color:var(--bad);font-family:var(--f-mono)}
+.fieldlist{columns:2;column-gap:20px;font-size:.84rem;color:var(--muted);margin:0;padding:0;list-style:none}
+.fieldlist li{break-inside:avoid;padding:3px 0;border-bottom:1px dotted var(--line);font-family:var(--f-mono)}
+.note{font-size:.88rem;color:var(--muted);border-inline-start:3px solid var(--accent);padding-inline-start:12px}
+
+/* wizard */
+.wiz{display:grid;grid-template-columns:190px 1fr}
+@media (max-width:620px){.wiz{grid-template-columns:1fr}}
+.wiz-steps{border-inline-end:1px solid var(--line);padding:12px;display:grid;gap:2px;align-content:start;background:var(--surface-2)}
+@media (max-width:620px){.wiz-steps{border-inline-end:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,1fr)}}
+.wiz-steps button{border:0;background:none;text-align:start;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:.84rem;display:flex;gap:8px;align-items:center;color:var(--muted)}
+.wiz-steps button .sn{font-family:var(--f-mono);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;border:1px solid var(--line);flex:none}
+.wiz-steps button.done .sn{background:var(--good);border-color:var(--good);color:var(--surface)}
+.wiz-steps button[aria-current="step"]{background:var(--surface);color:var(--ink);font-weight:700}
+.wiz-steps button[aria-current="step"] .sn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:620px){.wiz-steps button .st-t{display:none}}
+.wiz-pane{padding:18px;display:grid;gap:14px;min-height:300px;align-content:start}
+.wiz-pane h4{font-size:1rem}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:.86rem;background:var(--surface);cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.field{display:grid;gap:5px;font-size:.84rem}
+.field label{font-weight:700;color:var(--muted);font-size:.78rem}
+.field .in,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--surface);font:inherit;font-size:.9rem;color:var(--ink);width:100%}
+.field textarea{min-height:76px;resize:vertical}
+.wiz-nav{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+.wiz-nav .btn{padding:7px 14px;font-size:.86rem}
+.approvals{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.82rem}
+.approvals .ap{border:1px solid var(--line);border-radius:8px;padding:5px 10px;display:flex;gap:6px;align-items:center;background:var(--surface)}
+.approvals .ap.ok{border-color:var(--good);color:var(--good)}
+.approvals .ap.now{border-color:var(--accent);color:var(--accent);font-weight:700}
+.approvals .arr{color:var(--muted)}
+.review{border:1px solid var(--ai-line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.review .rh{background:var(--ai-soft);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.review .rh b{color:var(--ai)}
+.checks{padding:8px 16px;display:grid}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.ck:last-child{border:0}
+.ck .k{color:var(--muted)}
+.challenge{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:var(--surface-2);font-size:.9rem;display:grid;gap:10px}
+.challenge .row{display:flex;gap:8px;flex-wrap:wrap}
+.challenge .row .btn{padding:6px 12px;font-size:.82rem}
+
+/* JD */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 12px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 12px;cursor:pointer;font-size:.86rem;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent);font-weight:700}
+.jd{padding:18px;display:grid;gap:12px;font-size:.9rem}
+.jd .jd-t{font-weight:800;font-size:1.05rem}
+.jd ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.warnbox{border:1px solid var(--warn);background:var(--warn-soft);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:.85rem;display:flex;gap:10px;align-items:flex-start}
+.warnbox b{color:var(--warn)}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.profile-grid div{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.82rem;background:var(--surface)}
+.profile-grid div b{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+
+/* pipeline */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 13px;cursor:pointer;font-size:.85rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.kanban-wrap{overflow-x:auto;padding:14px}
+.kanban{display:flex;gap:10px;min-width:max-content}
+.col{width:176px;background:var(--surface-2);border-radius:11px;padding:9px;display:grid;gap:7px;align-content:start}
+.col .ch{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;font-weight:800}
+.col .ch .cnt{font-family:var(--f-mono);color:var(--muted)}
+.col .sla{font-size:.68rem;color:var(--muted);font-family:var(--f-mono)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 9px;display:grid;gap:4px;font-size:.78rem;cursor:grab}
+.card .cn{font-weight:700}
+.card .cm{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--muted);font-size:.7rem}
+.card.drag{opacity:.4}
+.col.over{outline:2px dashed var(--accent);outline-offset:-2px}
+.stage-cfg{padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid var(--line)}
+@media (max-width:720px){.stage-cfg{grid-template-columns:1fr 1fr}}
+.stage-cfg div{font-size:.8rem;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.stage-cfg div b{display:block;font-size:.7rem;color:var(--muted)}
+.recipe{display:grid;gap:0;position:relative}
+.rstep{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:10px 0;position:relative}
+.rstep .rk{font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 8px;border-radius:6px;align-self:start;text-align:center}
+.rk.t{background:var(--accent-soft);color:var(--accent)}.rk.a{background:var(--surface-2);color:var(--ink)}.rk.c{background:var(--warn-soft);color:var(--warn)}.rk.x{background:var(--bad-soft);color:var(--bad)}.rk.i{background:var(--ai-soft);color:var(--ai)}
+.rstep p{font-size:.9rem}
+.rstep + .rstep{border-top:1px dashed var(--line)}
+
+/* candidate */
+.cand-pick{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cand-pick button{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:6px 12px 6px 6px;background:var(--surface);cursor:pointer;font-size:.85rem}
+[dir="rtl"] .cand-pick button{padding:6px 6px 6px 12px}
+.cand-pick button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:var(--accent-soft);color:var(--accent);flex:none}
+.match{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:18px}
+@media (max-width:620px){.match{grid-template-columns:1fr}}
+.ring{position:relative;width:150px;height:150px;margin-inline:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .rv b{font-family:var(--f-mono);font-size:2.2rem;line-height:1}
+.ring .rv span{font-size:.72rem;color:var(--muted);display:block}
+.why{display:grid;gap:10px}
+.why .grp{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start;font-size:.84rem}
+.why .grp .gk{font-weight:800;font-size:.76rem;padding-top:3px}
+.why .tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{border-radius:7px;padding:2px 9px;font-size:.78rem;border:1px solid var(--line);background:var(--surface)}
+.tag.s{border-color:var(--good);color:var(--good)}.tag.p{border-color:var(--warn);color:var(--warn)}.tag.m{border-color:var(--bad);color:var(--bad)}
+.factors{padding:0 18px 18px;display:grid;gap:6px}
+.fac{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:.78rem}
+.fac .bar{height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.fac .bar i{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .6s}
+.fac .fv{font-family:var(--f-mono);text-align:end}
+.hist{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.8rem}
+.c360{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.c360 div{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.82rem;background:var(--surface)}
+.c360 div b{display:block;font-size:.7rem;color:var(--muted)}
+@media (max-width:460px){.c360{grid-template-columns:1fr 1fr}}
+
+/* scorecard */
+.sc{padding:16px;display:grid;gap:12px}
+.comp{border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;gap:8px}
+.comp .top-r{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.comp .name{font-weight:800;font-size:.92rem}
+.rates{display:flex;gap:4px}
+.rates button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:var(--f-mono);font-size:.85rem}
+.rates button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.comp .ev{font-size:.82rem;color:var(--muted)}
+.diff{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.78rem}
+.panel-scores{border:1px dashed var(--line);border-radius:11px;padding:12px;display:grid;gap:8px;font-size:.84rem}
+.panel-scores .locked{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.ps-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center}
+.rec{display:flex;gap:6px;flex-wrap:wrap}
+.rec button{border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--surface);cursor:pointer;font-size:.8rem}
+.rec button[aria-pressed="true"]{border-color:var(--good);background:var(--good-soft);color:var(--good);font-weight:700}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:.74rem;color:var(--muted);font-weight:700;background:var(--surface-2);white-space:nowrap}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* offer */
+.vers{display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ver{border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:.82rem;display:grid;cursor:pointer;background:var(--surface);text-align:start}
+.ver small{color:var(--muted);font-family:var(--f-mono);font-size:.7rem}
+.ver[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.offer-b{padding:16px;display:grid;gap:12px}
+.cr{display:grid;gap:6px}
+.cr .scale{position:relative;height:30px;border-radius:8px;background:linear-gradient(90deg,var(--surface-2),var(--accent-soft),var(--surface-2))}
+[dir="rtl"] .cr .scale{transform:scaleX(-1)}
+.cr .pin{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--accent);border-radius:2px;transition:left .5s}
+.cr .mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--muted);opacity:.6}
+.cr .ends{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-family:var(--f-mono)}
+
+/* workspaces */
+.ws-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ws-tabs button{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 16px;cursor:pointer;display:grid;text-align:start;gap:1px}
+.ws-tabs button small{font-size:.74rem;color:var(--muted)}
+.ws-tabs button[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.ws-tabs button[aria-selected="true"] small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.ws-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:800px){.ws-grid{grid-template-columns:1fr}}
+.ws-grid>*{min-width:0}
+.list{display:grid}
+.li{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.86rem;align-items:center}
+.li:last-child{border:0}
+.li .sub{font-size:.74rem;color:var(--muted)}
+.box{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.velo{display:grid;gap:6px}
+.vrow{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;font-size:.78rem;align-items:center}
+.vrow .bar{height:9px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.vrow .bar i{display:block;height:100%;background:var(--accent)}
+.vrow .bar i.w{background:var(--warn)}
+.vrow .c{font-family:var(--f-mono);text-align:end}
+
+/* accountability */
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.dims{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.dims{grid-template-columns:1fr}}
+.dim{border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 11px 11px;padding:14px;display:grid;gap:8px;align-content:start}
+.dim:nth-child(2){border-color:var(--ink)}.dim:nth-child(3){border-color:var(--warn)}.dim:nth-child(4){border-color:var(--good)}
+.dim h3{font-size:1rem}
+.dim ul{margin:0;padding:0;list-style:none;font-size:.82rem;color:var(--muted);display:grid;gap:3px}
+.dim .w{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.delay{display:grid;gap:10px}
+.dbar{display:flex;height:40px;border-radius:9px;overflow:hidden;font-size:.76rem;font-weight:700}
+.dbar div{display:grid;place-items:center;color:#fff;min-width:0;white-space:nowrap;overflow:hidden}
+.dbar .r{background:var(--accent)}.dbar .h{background:var(--bad)}.dbar .a{background:var(--warn)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+.worklog{font-family:var(--f-mono);font-size:.78rem;display:grid}
+.worklog div{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.worklog div span:first-child{color:var(--muted)}
+
+/* intelligence */
+.insight{border:1px solid var(--ai-line);border-radius:var(--r);background:var(--surface);padding:16px;display:grid;gap:12px}
+.insight .ih{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp div{border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.cmp b{font-family:var(--f-mono);font-size:1.6rem;display:block;line-height:1.2}
+.cmp .bad b{color:var(--bad)}
+.cmp span{font-size:.76rem;color:var(--muted)}
+.causes{margin:0;padding-inline-start:18px;font-size:.86rem;display:grid;gap:3px}
+.fc{display:grid;gap:10px}
+.fc .stack{display:flex;height:34px;border-radius:9px;overflow:hidden;font-size:.74rem;font-weight:700;font-family:var(--f-mono)}
+.fc .stack div{display:grid;place-items:center;min-width:0;overflow:hidden}
+.health{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center}
+@media (max-width:460px){.health{grid-template-columns:1fr}}
+.agent{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.agent .ah{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.acts{display:grid}
+.act{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:.86rem;align-items:center}
+.act:last-child{border:0}
+.act .sub{font-size:.74rem;color:var(--muted)}
+.lvl{font-family:var(--f-mono);font-size:.7rem;padding:3px 8px;border-radius:6px;font-weight:600;white-space:nowrap}
+.lvl.l0{background:var(--surface-2);color:var(--muted)}.lvl.l1{background:var(--accent-soft);color:var(--accent)}.lvl.l2{background:var(--warn-soft);color:var(--warn)}.lvl.l3{background:var(--good-soft);color:var(--good)}
+.lvl.cap{text-decoration:line-through;opacity:.6}
+.nlq{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.nlq form{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.nlq input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font:inherit;color:var(--ink)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sugg button{border:1px dashed var(--line);border-radius:999px;padding:4px 11px;background:none;cursor:pointer;font-size:.78rem;color:var(--muted)}
+.sugg button:hover{border-color:var(--accent);color:var(--accent)}
+.ans{padding:14px 16px;display:grid;gap:10px;font-size:.88rem;min-height:180px}
+
+/* governance */
+.perm td{text-align:center}
+.perm td:first-child,.perm th:first-child{text-align:start;font-weight:700;white-space:nowrap}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}
+.dot.f{background:var(--accent)}.dot.s{background:transparent;border:3px solid var(--accent);width:14px;height:14px}.dot.r{background:var(--line)}.dot.n{background:transparent;border:1px dashed var(--line)}
+.audit td{font-size:.8rem}
+.chg{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap}
+.chg del{color:var(--bad)}.chg ins{color:var(--good);text-decoration:none}
+
+/* data model */
+.dm{display:grid;gap:18px}
+.lane{display:grid;gap:8px}
+.lane .lt{font-size:.78rem;font-weight:800;color:var(--muted)}
+.ents{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ent{border:1.5px solid var(--ink);border-radius:8px;padding:6px 11px;font-family:var(--f-mono);font-size:.8rem;background:var(--surface);font-weight:600}
+.ent.root{background:var(--ink);color:var(--bg)}
+.ents .arr{color:var(--muted);font-size:.8rem}
+.ent.side{border:1px dashed var(--line);font-weight:400;color:var(--muted)}
+.bridge{font-size:.84rem;color:var(--muted);padding:10px 14px;background:var(--surface-2);border-radius:10px}
+
+/* integration / global */
+.integ{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.integ div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);font-size:.86rem;display:grid;gap:2px}
+.integ div small{color:var(--muted);font-size:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.84rem;background:var(--surface)}
+
+/* KPI */
+.north{background:var(--ink);color:var(--bg);border-radius:18px;padding:clamp(20px,4vw,36px);display:grid;gap:16px}
+.north .formula{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:800}
+.north .formula span{border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:10px;padding:8px 14px}
+.north .formula i{font-style:normal;font-family:var(--f-mono);opacity:.7}
+.north p{opacity:.8;max-width:70ch;font-size:.92rem}
+.kpi-tbl td:first-child{font-weight:700}
+
+/* differentiators */
+.diffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.diffc{padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.diffc .k{font-family:var(--f-mono);color:var(--accent);font-size:.8rem;font-weight:600}
+.diffc p{color:var(--muted);font-size:.9rem}
+.graph{border-radius:var(--r);padding:20px;background:var(--accent-soft);display:grid;gap:12px}
+.graph .ents .ent{border-color:var(--accent);color:var(--accent)}
+.vs td{font-size:.86rem}
+.vs td:nth-child(3){font-weight:600}
+.yes{color:var(--good);font-weight:800}
+
+/* roadmap */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.phases{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.phases{grid-template-columns:1fr}}
+.ph{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px;display:grid;gap:10px;align-content:start}
+.ph .pk{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ph .pk b{font-family:var(--f-mono);font-size:.82rem;color:var(--accent)}
+.ph ul{margin:0;padding-inline-start:18px;font-size:.84rem;display:grid;gap:3px}
+.ph .exit{font-size:.78rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+.demo form{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.demo .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:460px){.demo .row2{grid-template-columns:1fr}}
+.ok-msg{border:1px solid var(--good);background:var(--good-soft);border-radius:10px;padding:12px;font-size:.88rem}
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted);font-size:.84rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.fade-in{animation:fi .5s ease both}
+@keyframes fi{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ux{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.ux{grid-template-columns:1fr}}
+.ux div{padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);display:grid;gap:6px}
+.ux p{font-size:.88rem;color:var(--muted)}
+</style>
+<script>
+(function(){var l='fa';try{l=localStorage.getItem('rahyab-lang')||'fa'}catch(e){}
+document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';window.__lang=l})();
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rahyab">
+      <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="6" r="2.6" fill="#fff"/><circle cx="19" cy="6" r="2.6" fill="#fff" opacity=".55"/><circle cx="12" cy="18" r="3.2" fill="#fff"/><path d="M5 6 12 18 19 6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>
+      <span><span class="fa">رهیاب</span><span class="en">Rahyab</span> <small>Talent OS</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#platform"><span class="fa">پلتفرم</span><span class="en">Platform</span></a>
+      <a href="#position"><span class="fa">پوزیشن‌محور</span><span class="en">Position-first</span></a>
+      <a href="#match"><span class="fa">تطبیق هوشمند</span><span class="en">AI Match</span></a>
+      <a href="#accountability"><span class="fa">پاسخ‌گویی</span><span class="en">Accountability</span></a>
+      <a href="#intelligence"><span class="fa">هوش جذب</span><span class="en">Intelligence</span></a>
+      <a href="#governance"><span class="fa">حاکمیت</span><span class="en">Governance</span></a>
+      <a href="#architecture"><span class="fa">معماری</span><span class="en">Architecture</span></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-fa" type="button" aria-pressed="true">فا</button>
+        <button id="lang-en" type="button" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn primary" href="#demo"><span class="fa">درخواست دمو</span><span class="en">Book a demo</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow"><span class="layer">Talent Acquisition OS</span><span class="fa">فراتر از ATS</span><span class="en">Beyond the ATS</span></p>
+      <h1><span class="fa">جذب از <em>نیاز سازمان</em> شروع می‌شود، نه از رزومه.</span><span class="en">Hiring starts with the <em>position</em>, not the résumé.</span></h1>
+      <p class="lead"><span class="fa">رهیاب کل زنجیره جذب را در یک معماری واحد می‌بیند: از ساختار سازمانی و پوزیشن تا درخواست جذب، ارزیابی ساختاریافته، پیشنهاد همکاری و کیفیت استخدام. هوش مصنوعی در تمام مسیر کنار تیم شماست، اما تصمیم استخدام همیشه با انسان می‌ماند.</span><span class="en">Rahyab runs the full hiring chain on one architecture: org structure and positions, requisitions, structured assessment, offers, and quality of hire. AI works alongside your team at every step, while the hiring decision always stays with people.</span></p>
+      <div class="cta">
+        <a class="btn primary" href="#demo"><span class="fa">دیدن محصول در عمل</span><span class="en">See it in action</span></a>
+        <a class="btn ghost" href="#architecture"><span class="fa">معماری محصول</span><span class="en">Product architecture</span></a>
+      </div>
+      <div class="proof">
+        <div><b class="n">8</b><span class="fa">لایه معماری</span><span class="en">architecture layers</span></div>
+        <div><b class="n">4</b><span class="fa">موتور مرکزی</span><span class="en">core engines</span></div>
+        <div><b>FA · EN</b><span class="fa">بومی، RTL و LTR</span><span class="en">native RTL &amp; LTR</span></div>
+        <div><b>HITL</b><span class="fa">تصمیم نهایی با انسان</span><span class="en">human-in-the-loop</span></div>
+      </div>
+    </div>
+
+    <div class="mock" aria-label="Command Center preview">
+      <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.rahyab.io/command-center</span></div>
+      <div class="mock-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div><div class="lbl">Talent Acquisition Command Center</div><b style="font-size:1.05rem"><span class="fa">برنامه جذب سه‌ماهه پاییز</span><span class="en">Q4 hiring plan</span></b></div>
+          <span class="pill warn"><span class="fa">۶ درخواست در ریسک</span><span class="en">6 reqs at risk</span></span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="l"><span class="fa">برنامه‌ریزی‌شده</span><span class="en">Planned</span></div><div class="v n">128</div><div class="d mut n">Hiring plan</div></div>
+          <div class="kpi"><div class="l"><span class="fa">تأمین‌شده</span><span class="en">Filled</span></div><div class="v n">94</div><div class="d up n">73%</div></div>
+          <div class="kpi"><div class="l"><span class="fa">باقیمانده</span><span class="en">Remaining</span></div><div class="v n">34</div><div class="d dn n">−4 gap</div></div>
+          <div class="kpi"><div class="l">Time to Hire</div><div class="v n">38d</div><div class="d up n">−6d</div></div>
+        </div>
+        <div>
+          <div class="lbl" style="margin-bottom:8px"><span class="fa">قیف زنده جذب</span><span class="en">Live funnel</span></div>
+          <div class="funnel" id="heroFunnel"></div>
+        </div>
+        <div class="attn">
+          <div class="h"><span class="ai-tag">AI</span><span class="fa">نیازمند توجه امروز</span><span class="en">AI Attention · today</span></div>
+          <ul>
+            <li><b class="n">6</b><span class="fa">درخواست جذب در معرض تأخیر از تاریخ هدف</span><span class="en">requisitions at risk of missing target date</span></li>
+            <li><b class="n">14</b><span class="fa">کاندیدا بیش از ۷۲ ساعت بدون اقدام</span><span class="en">candidates aging beyond 72h</span></li>
+            <li><b class="n">7</b><span class="fa">اسکورکارت مصاحبه عقب‌افتاده</span><span class="en">interview scorecards overdue</span></li>
+            <li><b class="n">3</b><span class="fa">پیشنهاد همکاری که احتمالاً رد می‌شود</span><span class="en">offers likely at risk</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAIN -->
+<section class="chain-band" aria-label="Value chain">
+  <div class="wrap">
+    <p class="chain-cap"><span class="fa">زنجیره ارزش جذب، یکپارچه در یک سیستم</span><span class="en">The hiring value chain, connected in one system</span></p>
+    <div class="chain" id="chain"></div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="fa">فلسفه محصول</span><span class="en">Product philosophy</span></p>
+      <h2><span class="fa">ATS سیستم ثبت است. رهیاب سیستم عامل جذب است.</span><span class="en">An ATS records hiring. Rahyab runs it.</span></h2>
+      <p class="lead"><span class="fa">بیشتر نرم‌افزارهای جذب فقط داده نگه می‌دارند. رهیاب چهار سیستم را روی یک مدل داده بنا می‌کند تا جذب قابل کنترل، هوشمند و پاسخ‌گو باشد.</span><span class="en">Most hiring software stores data. Rahyab builds four systems on one data model so hiring is controlled, intelligent and accountable.</span></p>
+    </div>
+    <div class="eq">
+      <div class="term base"><b>System of Record</b><span class="fa">ثبت یکپارچه پوزیشن، کاندیدا و تصمیم</span><span class="en">One record of positions, candidates and decisions</span></div>
+      <span class="op">+</span>
+      <div class="term"><b>System of Workflow</b><span class="fa">مراحل، تأییدها، SLA و اتوماسیون</span><span class="en">Stages, approvals, SLAs and automation</span></div>
+      <span class="op">+</span>
+      <div class="term"><b>System of Intelligence</b><span class="fa">تطبیق، پیش‌بینی و پیشنهاد اقدام</span><span class="en">Matching, forecasting, recommended actions</span></div>
+      <span class="op">+</span>
+      <div class="term"><b>System of Accountability</b><span class="fa">چه کسی، چه کاری، با چه اثری</span><span class="en">Who did what, and with what effect</span></div>
+    </div>
+
+    <div class="grid3" style="margin-top:44px">
+      <div class="mission"><span class="k">Control</span><h3><span class="fa">کنترل</span><span class="en">Control</span></h3><p><span class="fa">همه نیازهای جذب، مجوزها، پوزیشن‌ها، کاندیداها و تصمیم‌ها در یک جا و قابل ردیابی.</span><span class="en">Every hiring need, approval, position, candidate and decision in one traceable place.</span></p></div>
+      <div class="mission"><span class="k">Intelligence</span><h3><span class="fa">هوشمندی</span><span class="en">Intelligence</span></h3><p><span class="fa">سیستم می‌فهمد کجا گیر کرده‌ایم، چه کسی مناسب‌تر است و قدم بعدی چیست.</span><span class="en">The system sees where hiring is stuck, who fits best, and what to do next.</span></p></div>
+      <div class="mission"><span class="k">Accountability</span><h3><span class="fa">پاسخ‌گویی</span><span class="en">Accountability</span></h3><p><span class="fa">سهم هر رکروتر، مدیر استخدام، مصاحبه‌گر و تأییدکننده از سرعت و کیفیت جذب شفاف است.</span><span class="en">Each recruiter, hiring manager, interviewer and approver's share of speed and quality is visible.</span></p></div>
+    </div>
+
+    <div style="margin-top:56px" class="grid2">
+      <div class="sh" style="margin:0">
+        <p class="eyebrow"><span class="fa">معماری کلان</span><span class="en">System architecture</span></p>
+        <h3 style="font-size:1.5rem"><span class="fa">هشت لایه، چهار موتور مشترک</span><span class="en">Eight layers, four shared engines</span></h3>
+        <p class="lead"><span class="fa">هر لایه یک مرحله از زنجیره را پوشش می‌دهد. چهار موتور مرکزی روی همه لایه‌ها کار می‌کنند، پس هوش، اتوماسیون، تحلیل و حسابرسی جزیره‌ای نمی‌شوند. روی هر لایه بزنید تا به بخش مربوط بروید.</span><span class="en">Each layer covers one part of the chain. Four core engines run across all of them, so intelligence, automation, analytics and audit never become silos. Select a layer to jump to it.</span></p>
+        <div class="engines">
+          <div>AI Intelligence</div><div>Workflow &amp; Automation</div><div>Analytics &amp; Forecast</div><div>Governance &amp; Audit</div>
+        </div>
+      </div>
+      <div class="layers" id="layers"></div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITION -->
+<section id="position">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L1</span><span class="fa">سازمان و پوزیشن</span><span class="en">Organization &amp; Position</span></p>
+      <h2><span class="fa">پوزیشن، موجودیت مادر است.</span><span class="en">The position is the parent record.</span></h2>
+      <p class="lead"><span class="fa">بیشتر ATSها آگهی شغلی را مرکز سیستم می‌گذارند. رهیاب از ساختار سازمانی شروع می‌کند، پس همیشه می‌دانید چند پوزیشن مصوب دارید، کدام خالی است و کدام خالی‌ها هنوز درخواست جذب ندارند.</span><span class="en">Most ATSs put the job posting at the center. Rahyab starts from the org structure, so you always know how many positions are approved, which are vacant, and which vacancies still have no requisition.</span></p>
+    </div>
+    <div class="grid2">
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">/organization/positions</span></div>
+        <div class="org">
+          <div class="stats5">
+            <div><b class="n">823</b><span class="fa">پوزیشن مصوب</span><span class="en">Approved positions</span></div>
+            <div><b class="n">786</b><span class="fa">تأمین‌شده</span><span class="en">Filled</span></div>
+            <div class="hl"><b class="n">37</b><span class="fa">خالی</span><span class="en">Vacant</span></div>
+            <div><b class="n">22</b><span class="fa">درخواست فعال</span><span class="en">Active reqs</span></div>
+            <div class="hl"><b class="n">15</b><span class="fa">خالی بدون درخواست</span><span class="en">Vacant, no req</span></div>
+          </div>
+          <div class="tree">
+            <div class="node l1"><span class="nm"><span class="fa">شرکت</span><span class="en">Company</span> · Legal Entity</span><span class="pill mut n">823</span><span></span></div>
+            <div class="node l2"><span class="nm">Software Division</span><span class="pill mut n">312</span><span></span></div>
+            <div class="node l3"><span class="nm">Backend Department</span><span class="pill mut n">58</span><span></span></div>
+            <div class="node l4"><span class="nm">Payment Team</span><span class="pill mut n">14</span><span></span></div>
+            <div class="node l4 pos vac"><span class="nm">Senior Backend Engineer · G7</span><span class="hc" aria-label="3 filled, 1 vacant"><i></i><i></i><i></i><i class="v"></i></span><span class="pill warn n">3/4</span></div>
+            <div class="node l4 pos"><span class="nm">QA Engineer · G5</span><span class="hc"><i></i><i></i></span><span class="pill good n">2/2</span></div>
+            <div class="node l3"><span class="nm">Core Banking Department</span><span class="pill mut n">71</span><span></span></div>
+            <div class="node l2"><span class="nm">Operations · Factory</span><span class="pill mut n">300</span><span></span></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" type="button" data-jump="requisition" style="padding:7px 14px;font-size:.86rem"><span class="fa">+ درخواست جذب برای این پوزیشن</span><span class="en">+ Request hiring for this position</span></button>
+            <span class="pill acc">Org Chart View</span><span class="pill mut">Position Table View</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;gap:22px">
+        <div class="neq"><span>Position</span><i>≠</i><span>Requisition</span><i>≠</i><span>Opening</span></div>
+        <p class="note"><span class="fa">یک درخواست جذب می‌تواند برای پنج Opening باشد. این تفکیک، کنترل سرانه، برنامه‌ریزی نیروی کار، کنترل بودجه و تحلیل خالی‌ها را ممکن می‌کند.</span><span class="en">One requisition can cover five openings. Keeping them apart enables headcount control, workforce planning, budget control and vacancy analytics.</span></p>
+        <div>
+          <p class="lbl" style="margin-bottom:8px"><span class="fa">فیلدهای هر پوزیشن</span><span class="en">Every position carries</span></p>
+          <ul class="fieldlist">
+            <li>Position ID</li><li>Position / Job Title</li><li>Job Family · Sub-family</li><li>Grade · Level</li><li>Career Track</li><li>Manager Position</li><li>Location · Cost Center</li><li>Employment Type</li><li>Criticality</li><li>Headcount Budget</li><li>Current Incumbent</li><li>Vacancy Status</li><li>New / Replacement</li><li>Budget</li><li>Required Skills</li><li>Competency Profile</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUISITION -->
+<section id="requisition">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L2</span><span class="fa">تقاضای نیروی کار</span><span class="en">Workforce Demand</span></p>
+      <h2><span class="fa">درخواست جذبی که پیش از تأیید، به چالش کشیده می‌شود.</span><span class="en">A requisition that gets challenged before it gets approved.</span></h2>
+      <p class="lead"><span class="fa">مدیر از روی پوزیشن درخواست می‌دهد، ویزارد هشت‌مرحله‌ای اطلاعات را کامل می‌کند و پیش از رسیدن به زنجیره تأیید، هوش مصنوعی بودجه، تکراری‌بودن، استعداد داخلی و سختی بازار را بررسی می‌کند.</span><span class="en">The manager requests from the position, an eight-step wizard completes the details, and before the approval chain sees it, AI checks budget, duplicates, internal talent and market difficulty.</span></p>
+    </div>
+    <div class="grid2">
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">/requisitions/new</span></div>
+        <div class="wiz">
+          <div class="wiz-steps" id="wizSteps"></div>
+          <div class="wiz-pane" id="wizPane" aria-live="polite"></div>
+        </div>
+        <div class="wiz-nav">
+          <button class="btn ghost" type="button" id="wizPrev"><span class="fa">قبلی</span><span class="en">Back</span></button>
+          <button class="btn primary" type="button" id="wizNext"><span class="fa">بعدی</span><span class="en">Next</span></button>
+        </div>
+      </div>
+      <div class="review">
+        <div class="rh"><b><span class="ai-tag">AI</span> AI Requisition Review</b><span class="mono" style="font-size:.78rem">REQ-2026-184</span></div>
+        <div class="checks">
+          <div class="ck"><span class="k"><span class="fa">پوزیشن در ساختار سازمان</span><span class="en">Position in org structure</span></span><span class="pill good"><span class="fa">موجود</span><span class="en">Exists</span></span></div>
+          <div class="ck"><span class="k">Headcount Budget</span><span class="pill good">Approved</span></div>
+          <div class="ck"><span class="k">Budget Status</span><span class="pill good">Within range</span></div>
+          <div class="ck"><span class="k"><span class="fa">پوزیشن مشابه باز</span><span class="en">Similar open positions</span></span><span class="pill warn n">2</span></div>
+          <div class="ck"><span class="k"><span class="fa">درخواست تکراری</span><span class="en">Potential duplicate</span></span><span class="pill good">None</span></div>
+          <div class="ck"><span class="k"><span class="fa">استعداد داخلی در دسترس</span><span class="en">Internal talent available</span></span><span class="pill acc"><span class="n">3</span>&nbsp;<span class="fa">نفر</span><span class="en">employees</span></span></div>
+          <div class="ck"><span class="k">Estimated Time to Fill</span><span class="mono n">48 d</span></div>
+          <div class="ck"><span class="k">Market Difficulty</span><span class="pill bad">High</span></div>
+          <div class="ck"><span class="k">Recommended Priority</span><span class="pill warn">High</span></div>
+        </div>
+        <div class="challenge" id="challenge">
+          <div><b><span class="fa">چالش هوش مصنوعی:</span><span class="en">AI challenge:</span></b> <span class="fa">سه موقعیت مشابه در دو تیم دیگر باز است. آیا بهتر نیست این درخواست‌ها تجمیع شوند؟</span><span class="en">Three similar roles are open in two other teams. Should these requests be consolidated?</span></div>
+          <div class="row">
+            <button class="btn primary" type="button" data-ch="merge"><span class="fa">بررسی تجمیع</span><span class="en">Review consolidation</span></button>
+            <button class="btn ghost" type="button" data-ch="keep"><span class="fa">ادامه با توضیح</span><span class="en">Continue with reason</span></button>
+          </div>
+        </div>
+        <div style="padding:0 16px 16px;display:grid;gap:8px">
+          <p class="lbl"><span class="fa">زنجیره تأیید (قابل پیکربندی)</span><span class="en">Approval chain (configurable)</span></p>
+          <div class="approvals">
+            <span class="ap ok">✓ Hiring Manager</span><span class="arr"></span>
+            <span class="ap ok">✓ Department Head</span><span class="arr"></span>
+            <span class="ap now">● HRBP</span><span class="arr"></span>
+            <span class="ap">Finance</span><span class="arr"></span>
+            <span class="ap">CHRO</span><span class="arr"></span>
+            <span class="ap">CEO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOB ARCHITECTURE -->
+<section id="jobs">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L3</span><span class="fa">معماری شغل و تولید شرح شغل</span><span class="en">Job Architecture &amp; AI JD</span></p>
+      <h2><span class="fa">یک پروفایل شغلی مرجع، هر کانال یک نسخه.</span><span class="en">One master job profile, a version for every channel.</span></h2>
+      <p class="lead"><span class="fa">هر شغل یک پروفایل مادر دارد. هوش مصنوعی از روی پوزیشن، پروفایل، ورودی مدیر، گرید و بازار، نسخه‌های داخلی، آگهی بیرونی، لینکدین، صفحه فرصت‌های شغلی و نسخه کوتاه شبکه‌های اجتماعی را به فارسی و انگلیسی می‌سازد و الزامات غیرواقعی را هشدار می‌دهد.</span><span class="en">Each job has a master profile. From the position, profile, manager input, grade and market, AI drafts the internal JD, external ad, LinkedIn, careers-site and short social versions in Persian and English, and flags unrealistic requirements.</span></p>
+    </div>
+    <div class="grid2">
+      <div style="display:grid;gap:10px">
+        <p class="lbl">Master Profile · Backend Engineer III</p>
+        <div class="profile-grid">
+          <div><b>Role Purpose</b><span class="fa">طراحی و نگهداشت سرویس‌های پرداخت با دسترس‌پذیری بالا</span><span class="en">Design and run high-availability payment services</span></div>
+          <div><b>Career Level · Salary Band</b>P3 · Band G7</div>
+          <div><b>Required Skills</b>Go / Python, Distributed Systems, SQL</div>
+          <div><b>Preferred Skills</b>Kubernetes, Kafka, PCI-DSS</div>
+          <div><b>Competencies</b>Problem Solving, Ownership, Collaboration</div>
+          <div><b>Interview Competencies</b><span class="fa">۴ شایستگی، ۳ مصاحبه</span><span class="en">4 competencies, 3 interviews</span></div>
+          <div><b>Education · Experience</b><span class="fa">کارشناسی، ۵+ سال</span><span class="en">BSc, 5+ years</span></div>
+          <div><b>Assessment Framework</b>Coding + System Design</div>
+        </div>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">/jobs/REQ-2026-184/jd</span><span class="ai-tag" style="margin-inline-start:auto">AI draft</span></div>
+        <div class="tabs" role="tablist" id="jdTabs"></div>
+        <div class="jd" id="jdBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L3</span><span class="fa">پایپلاین و اتوماسیون</span><span class="en">Pipeline &amp; Automation</span></p>
+      <h2><span class="fa">پایپلاینی که شما طراحی می‌کنید، نه نرم‌افزار.</span><span class="en">A pipeline you design, not one the software dictates.</span></h2>
+      <p class="lead"><span class="fa">مدیر سیستم برای هر نوع جذب قالب جدا می‌سازد. هر مرحله مالک، SLA، فیلد اجباری، کیت مصاحبه، اسکورکارت، قالب ایمیل، قوانین ورود و خروج و اقدام هوش مصنوعی دارد. کارت‌ها را بین ستون‌ها بکشید.</span><span class="en">Admins build a separate template per hiring type. Each stage has an owner, SLA, required fields, interview kit, scorecard, email template, entry and exit rules, and an AI action. Drag cards between columns.</span></p>
+    </div>
+    <div class="mock">
+      <div class="mock-bar" style="justify-content:space-between;flex-wrap:wrap">
+        <span style="display:flex;gap:10px;align-items:center"><span class="dots"><i></i><i></i><i></i></span><b style="color:var(--ink)">Senior Backend Engineer</b><span class="mono">REQ-2026-184</span></span>
+        <span class="seg" role="group" aria-label="Pipeline template">
+          <button type="button" data-tpl="software" aria-pressed="true">Software Hiring</button>
+          <button type="button" data-tpl="factory" aria-pressed="false">Factory Hiring</button>
+        </span>
+      </div>
+      <div class="kanban-wrap"><div class="kanban" id="kanban"></div></div>
+      <div class="stage-cfg" id="stageCfg"></div>
+    </div>
+
+    <div class="grid2" style="margin-top:40px">
+      <div style="display:grid;gap:12px">
+        <h3><span class="fa">موتور اتوماسیون: رویداد ← شرط ← اقدام</span><span class="en">Automation engine: Trigger → Conditions → Actions</span></h3>
+        <p class="lead" style="font-size:.95rem"><span class="fa">هر رویداد در سیستم می‌تواند یک دستورالعمل اجرا کند. این نمونه، ورود کاندیدا به مصاحبه فنی را مدیریت می‌کند تا هیچ کاندیدایی بی‌صدا منتظر نماند.</span><span class="en">Any event can run a recipe. This one handles a candidate entering the technical interview, so nobody waits in silence.</span></p>
+        <div class="recipe">
+          <div class="rstep"><span class="rk t">TRIGGER</span><p><span class="fa">کاندیدا وارد مرحله مصاحبه فنی می‌شود</span><span class="en">Candidate enters Technical Interview</span></p></div>
+          <div class="rstep"><span class="rk a">ACTION</span><p><span class="fa">ارسال لینک زمان‌بندی، تخصیص کیت مصاحبه، اطلاع به مصاحبه‌گر</span><span class="en">Send scheduling link, assign interview kit, notify interviewer</span></p></div>
+          <div class="rstep"><span class="rk a">SLA</span><p><span class="fa">شروع شمارش ۷۲ ساعته</span><span class="en">Start 72h SLA clock</span></p></div>
+          <div class="rstep"><span class="rk c">IF 24h</span><p><span class="fa">اگر جلسه‌ای زمان‌بندی نشد، به رکروتر اطلاع بده</span><span class="en">No interview scheduled: notify recruiter</span></p></div>
+          <div class="rstep"><span class="rk x">IF 48h</span><p><span class="fa">ارجاع به سرپرست جذب</span><span class="en">Escalate to recruiting lead</span></p></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <h3><span class="fa">رد کاندیدا، با احترام و بدون اتلاف</span><span class="en">Rejection with respect, and nothing wasted</span></h3>
+        <p class="lead" style="font-size:.95rem"><span class="fa">هوش مصنوعی دلیل رد را پیشنهاد می‌دهد، رکروتر تأیید می‌کند، کاندیدا ایمیل محترمانه می‌گیرد و اگر ارزشمند بود به استخر استعداد می‌رود.</span><span class="en">AI suggests the reason, the recruiter confirms, the candidate gets a respectful email, and strong profiles move to a talent pool.</span></p>
+        <div class="recipe">
+          <div class="rstep"><span class="rk t">TRIGGER</span><p><span class="fa">کاندیدا رد می‌شود</span><span class="en">Candidate rejected</span></p></div>
+          <div class="rstep"><span class="rk i">AI</span><p><span class="fa">پیشنهاد دلیل رد بر اساس اسکورکارت‌ها</span><span class="en">Suggest rejection reason from scorecards</span></p></div>
+          <div class="rstep"><span class="rk c">HUMAN</span><p><span class="fa">تأیید رکروتر (الزامی)</span><span class="en">Recruiter confirms (required)</span></p></div>
+          <div class="rstep"><span class="rk a">ACTION</span><p><span class="fa">ایمیل اطلاع‌رسانی به کاندیدا + پیشنهاد Silver Medalist Pool</span><span class="en">Notify candidate by email + suggest Silver Medalist pool</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANDIDATE / MATCH -->
+<section id="match">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L3 · L6</span><span class="fa">کاندیدای ۳۶۰ و تطبیق قابل توضیح</span><span class="en">Candidate 360° &amp; Explainable Match</span></p>
+      <h2><span class="fa">امتیاز تطبیق بدون «چرا» ارزشی ندارد.</span><span class="en">A match score without a "why" is worthless.</span></h2>
+      <p class="lead"><span class="fa">هر فرد فقط یک رکورد دارد، حتی اگر برای هفت موقعیت درخواست داده باشد. تطبیق بر اساس گراف مهارت و شواهد است، نه کلیدواژه؛ و هر امتیاز با نقاط قوت، شکاف‌ها و ریسک‌ها توضیح داده می‌شود. یک کاندیدا را انتخاب کنید.</span><span class="en">Each person has exactly one record, even after applying to seven roles. Matching uses a skills graph and evidence, not keywords, and every score explains its strengths, gaps and risks. Pick a candidate.</span></p>
+    </div>
+    <div class="grid2">
+      <div class="mock">
+        <div class="cand-pick" id="candPick"></div>
+        <div class="match" id="matchTop"></div>
+        <div class="factors" id="factors"></div>
+        <div class="hist" id="hist"></div>
+      </div>
+      <div style="display:grid;gap:22px">
+        <div>
+          <p class="lbl" style="margin-bottom:8px">Candidate 360°</p>
+          <div class="c360">
+            <div><b>Identity</b><span class="fa">اطلاعات هویتی</span><span class="en">Personal details</span></div>
+            <div><b>Experience</b><span class="fa">سوابق کاری</span><span class="en">Work history</span></div>
+            <div><b>Skills</b>Skill Graph</div>
+            <div><b>Applications</b><span class="fa">همه درخواست‌ها</span><span class="en">All applications</span></div>
+            <div><b>Interviews</b><span class="fa">همه مصاحبه‌ها</span><span class="en">All interviews</span></div>
+            <div><b>Assessments</b><span class="fa">آزمون‌ها</span><span class="en">Tests</span></div>
+            <div><b>Communications</b><span class="fa">مکاتبات</span><span class="en">Messages</span></div>
+            <div><b>Offers</b><span class="fa">پیشنهادها</span><span class="en">Offers</span></div>
+            <div><b>AI Insights</b><span class="fa">بینش‌ها</span><span class="en">Insights</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="lbl" style="margin-bottom:8px"><span class="fa">ورود رزومه از همه مسیرها، تجزیه فوری</span><span class="en">Résumés from every channel, parsed on arrival</span></p>
+          <div class="chips">
+            <span>Career Site</span><span>LinkedIn</span><span>Employee Referral</span><span>Agency</span><span>Email</span><span>Job Boards</span><span>CSV Import</span><span>API</span><span>Recruiter Sourcing</span><span>Talent Pool</span>
+          </div>
+        </div>
+        <div class="box" style="background:var(--surface)">
+          <p class="lbl">Talent CRM</p>
+          <p style="font-size:.9rem"><span class="fa"><b>Candidate</b> درخواست داده؛ <b>Prospect</b> هنوز وارد فرایند نشده اما در استخر استعداد نگهداری و پرورش داده می‌شود. هر استخر مالک، برچسب، مهارت، وضعیت تعامل و پیشنهاد شغلی هوشمند دارد.</span><span class="en">A <b>candidate</b> has applied; a <b>prospect</b> hasn't yet but is nurtured in a talent pool. Each pool has an owner, tags, skills, engagement status and AI-recommended jobs.</span></p>
+          <div class="chips">
+            <span>High Potential Software <b class="n">212</b></span><span>Silver Medalists <b class="n">64</b></span><span>Future Leaders <b class="n">38</b></span><span>Former Employees <b class="n">91</b></span><span>Campus <b class="n">340</b></span>
+          </div>
+        </div>
+        <p class="note"><span class="fa">تحرک داخلی: کارکنان هم کاندیدا هستند، از نوع داخلی. برای این موقعیت: <b class="n">430</b> کاندیدای بیرونی و <b class="n">7</b> تطبیق بالقوه داخلی.</span><span class="en">Internal mobility: employees are candidates too, of an internal type. For this role: <b class="n">430</b> external candidates and <b class="n">7</b> potential internal matches.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEW -->
+<section id="selection">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L4</span><span class="fa">ارزیابی ساختاریافته و تصمیم</span><span class="en">Structured Selection &amp; Decision</span></p>
+      <h2><span class="fa">معیار قبل از مصاحبه تعریف می‌شود، نه بعد از آن.</span><span class="en">Criteria are set before the interview, not after.</span></h2>
+      <p class="lead"><span class="fa">هر مصاحبه کیت دارد: شایستگی، سؤال، سؤال پیگیری، شواهد مورد انتظار و نشانه‌های هشدار. مصاحبه‌گر تا ثبت اسکورکارت خودش امتیاز دیگران را نمی‌بیند تا اثر لنگر حذف شود. با رضایت کاندیدا، هوش مصنوعی خلاصه و امتیاز پیشنهادی می‌دهد و اختلافش با امتیاز انسانی ثبت می‌شود.</span><span class="en">Every interview has a kit: competency, question, probes, expected evidence and red flags. Interviewers can't see others' scores until they submit their own, which removes anchoring. With consent, AI summarizes and suggests a rating, and the gap with the human rating is logged.</span></p>
+    </div>
+    <div class="grid2">
+      <div class="mock">
+        <div class="mock-bar" style="justify-content:space-between"><span style="display:flex;gap:10px;align-items:center"><span class="dots"><i></i><i></i><i></i></span><b style="color:var(--ink)">Scorecard · Technical Interview</b></span><span class="pill acc">Blind mode</span></div>
+        <div class="sc" id="scorecard"></div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <h3>Decision Room</h3>
+        <p class="lead" style="font-size:.95rem"><span class="fa">در مرحله نهایی، کاندیداها کنار هم و با یک چارچوب مقایسه می‌شوند.</span><span class="en">At the final stage, finalists are compared side by side on one framework.</span></p>
+        <div class="tbl-wrap mock">
+          <table>
+            <thead><tr><th></th><th>Sara R.</th><th>Kian M.</th><th>Niloufar A.</th></tr></thead>
+            <tbody>
+              <tr><td>AI Match</td><td class="num">87%</td><td class="num">74%</td><td class="num">66%</td></tr>
+              <tr><td>Interview avg</td><td class="num">4.1</td><td class="num">3.6</td><td class="num">3.9</td></tr>
+              <tr><td>Coding Assessment</td><td class="num">88</td><td class="num">81</td><td class="num">72</td></tr>
+              <tr><td>Panel</td><td><span class="pill good">Strong Hire</span></td><td><span class="pill warn">Mixed</span></td><td><span class="pill good">Hire</span></td></tr>
+              <tr><td><span class="fa">حقوق مورد انتظار</span><span class="en">Expected comp</span></td><td><span class="pill warn">Above band</span></td><td><span class="pill good">In band</span></td><td><span class="pill good">In band</span></td></tr>
+              <tr><td><span class="fa">شروع</span><span class="en">Availability</span></td><td class="num">30d</td><td class="num">90d</td><td class="num">14d</td></tr>
+              <tr><td><span class="fa">ریسک</span><span class="en">Risks</span></td><td><span class="fa">پیشنهاد رقیب</span><span class="en">Competing offer</span></td><td><span class="fa">دوره اطلاع ۳ ماه</span><span class="en">3-month notice</span></td><td><span class="fa">داخلی، شکاف Cloud</span><span class="en">Internal, cloud gap</span></td></tr>
+              <tr><td>References</td><td><span class="pill good">2/2</span></td><td><span class="pill mut">Pending</span></td><td><span class="pill good">Internal</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><span class="fa">هوش مصنوعی هرگز «فرهنگ سازمانی ضعیف» را دلیل رد خودکار نمی‌کند. رد خودکار فقط برای قوانین قطعی مثل نداشتن مجوز کار مجاز است.</span><span class="en">AI never auto-rejects on "low culture fit". Automatic rejection is only allowed for deterministic rules such as missing work authorization.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L5</span><span class="fa">پیشنهاد همکاری و استخدام</span><span class="en">Offer &amp; Hire</span></p>
+      <h2><span class="fa">هر نسخه از پیشنهاد، با دلیل و تأییدکننده‌اش.</span><span class="en">Every offer version, with its reason and approver.</span></h2>
+      <p class="lead"><span class="fa">پیشنهاد حقوق در برابر باند و Compa Ratio دیده می‌شود، زنجیره تأیید قابل تنظیم است و پس از پذیرش، اطلاعات مستقیم به HRIS و فرایند آنبوردینگ منتقل می‌شود.</span><span class="en">Compensation is shown against band and compa-ratio, the approval chain is configurable, and on acceptance the data flows straight to the HRIS and onboarding.</span></p>
+    </div>
+    <div class="grid2">
+      <div class="mock">
+        <div class="vers" id="offerVers"></div>
+        <div class="offer-b" id="offerBody"></div>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="box" style="background:var(--surface)">
+          <p class="lbl">Offer Module</p>
+          <div class="chips"><span>Compensation Proposal</span><span>Salary Range</span><span>Compa Ratio</span><span>Benefits</span><span>Bonus</span><span>Sign-on</span><span>Start Date</span><span>Probation</span><span>Contract Type</span><span>Notice Period</span></div>
+        </div>
+        <div class="box" style="background:var(--surface)">
+          <p class="lbl">Candidate Experience Portal</p>
+          <p style="font-size:.9rem"><span class="fa">کاندیدا پرتال خودش را دارد: وضعیت درخواست، مصاحبه‌های پیش‌رو، تقویم، مدارک، پیام‌ها، آزمون‌ها، پیشنهاد، تنظیمات حریم خصوصی و پیشنهاد شغل‌های مرتبط؛ به‌همراه نظرسنجی رضایت بعد از مراحل کلیدی.</span><span class="en">Candidates get their own portal: application status, upcoming interviews, calendar, documents, messages, assessments, offer, privacy settings and related jobs, plus a satisfaction survey after key stages.</span></p>
+        </div>
+        <div class="grid2" style="gap:14px">
+          <div class="box" style="background:var(--surface)"><p class="lbl">Referral</p><p style="font-size:.86rem"><span class="fa">لینک معرفی برای هر کارمند، پیگیری وضعیت، پاداش و پرداخت.</span><span class="en">A referral link for every employee; status, bonus and payout tracking.</span></p></div>
+          <div class="box" style="background:var(--surface)"><p class="lbl">Agency Portal</p><p style="font-size:.86rem"><span class="fa">آژانس فقط شغل‌های اختصاص‌یافته را می‌بیند؛ مالکیت کاندیدا، کارمزد و قابلیت صدور فاکتور ثبت می‌شود.</span><span class="en">Agencies see only assigned jobs; ownership period, fees and invoice eligibility are recorded.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSPACES -->
+<section id="workspaces">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L7</span><span class="fa">فضای کار نقش‌محور</span><span class="en">Role-based workspaces</span></p>
+      <h2><span class="fa">هر نقش، همان چیزی را می‌بیند که باید درباره‌اش اقدام کند.</span><span class="en">Each role sees exactly what it needs to act on.</span></h2>
+      <p class="lead"><span class="fa">رکروتر یک مرکز فرماندهی دارد، مدیر استخدام یک نمای ساده بدون پیچیدگی ATS، و مدیرعامل و CHRO یک کابین مدیریتی به‌جای لیست کاندیداها.</span><span class="en">Recruiters get a command center, hiring managers a simple view without ATS complexity, and the CEO and CHRO an executive cockpit instead of candidate lists.</span></p>
+    </div>
+    <div class="ws-tabs" role="tablist" id="wsTabs">
+      <button type="button" role="tab" data-ws="rec" aria-selected="true"><b>Recruiter</b><small><span class="fa">مرکز فرماندهی</span><span class="en">Command center</span></small></button>
+      <button type="button" role="tab" data-ws="hm" aria-selected="false"><b>Hiring Manager</b><small><span class="fa">فضای ساده</span><span class="en">Simple workspace</span></small></button>
+      <button type="button" role="tab" data-ws="exec" aria-selected="false"><b>CEO · CHRO</b><small>Executive cockpit</small></button>
+    </div>
+    <div class="mock">
+      <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="wsUrl">/home/recruiter</span></div>
+      <div class="mock-body" id="wsBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNTABILITY -->
+<section id="accountability">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L7</span><span class="fa">تحلیل عملکرد و پاسخ‌گویی</span><span class="en">Performance &amp; Accountability</span></p>
+      <h2><span class="fa">رکروتر را با تعداد کلیک نمی‌سنجیم.</span><span class="en">We don't measure recruiters by clicks.</span></h2>
+      <p class="lead"><span class="fa">عملکرد رکروتر چهار بعد دارد و فعالیت فقط یکی از آن‌هاست. و چون تأخیر جذب معمولاً حاصل چند تأخیر کوچک در کل قیف است، تأخیر مدیران استخدام و تأییدکننده‌ها هم به همان شفافیت اندازه‌گیری می‌شود.</span><span class="en">Recruiter performance has four dimensions, and activity is only one. Since hiring delays usually come from many small delays across the funnel, hiring manager and approver delays are measured just as transparently.</span></p>
+    </div>
+    <div class="dims">
+      <div class="dim"><span class="w">Activity · <span class="fa">وزن ۱۰٪</span><span class="en">weight 10%</span></span><h3><span class="fa">فعالیت</span><span class="en">Activity</span></h3><ul><li>Candidates Reviewed / Sourced</li><li>Messages · Calls</li><li>Interviews · Submissions</li><li>Pipeline Moves · Follow-ups</li></ul></div>
+      <div class="dim"><span class="w">Productivity · <span class="fa">وزن ۳۰٪</span><span class="en">weight 30%</span></span><h3><span class="fa">بهره‌وری</span><span class="en">Productivity</span></h3><ul><li>Hires per Recruiter</li><li>Qualified per Recruiter</li><li>Interviews per Hire</li><li>Average Req Load</li></ul></div>
+      <div class="dim"><span class="w">Velocity · <span class="fa">وزن ۲۵٪</span><span class="en">weight 25%</span></span><h3><span class="fa">سرعت</span><span class="en">Velocity</span></h3><ul><li>Response Time</li><li>Time to Shortlist</li><li>Scheduling Time</li><li>Stage Aging</li></ul></div>
+      <div class="dim"><span class="w">Quality · <span class="fa">وزن ۳۵٪</span><span class="en">weight 35%</span></span><h3><span class="fa">کیفیت</span><span class="en">Quality</span></h3><ul><li>Hiring Manager Satisfaction</li><li>Candidate NPS</li><li>Quality of Hire</li><li>90-day Retention</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:14px"><span class="fa">وزن‌ها پیش‌فرض پیشنهادی ماست و برای هر سازمان قابل تنظیم است. لاگ خام فعالیت برای حسابرسی ثبت می‌شود اما مستقیم وارد ارزیابی عملکرد نمی‌شود.</span><span class="en">Weights are our suggested default and can be tuned per organization. The raw activity log is kept for audit but never feeds performance reviews directly.</span></p>
+
+    <div class="grid2" style="margin-top:36px">
+      <div class="mock">
+        <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">/analytics/recruiters/negar</span></div>
+        <div class="mock-body">
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div style="display:flex;gap:10px;align-items:center"><span class="av">N</span><div><b><span class="fa">نگار · رکروتر ارشد</span><span class="en">Negar · Senior Recruiter</span></b><div class="lbl">Software Division</div></div></div>
+            <span class="pill good"><span class="fa">روند سه‌ماهه رو به بهبود</span><span class="en">3-month trend improving</span></span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="l">Active Reqs</div><div class="v n">14</div><div class="d n">3 critical</div></div>
+            <div class="kpi"><div class="l">Hires</div><div class="v n">6</div><div class="d n">of 8 offers</div></div>
+            <div class="kpi"><div class="l">Offer Acceptance</div><div class="v n">87%</div><div class="d up n">+5pt</div></div>
+            <div class="kpi"><div class="l">SLA Compliance</div><div class="v n">94%</div><div class="d up n">+3pt</div></div>
+            <div class="kpi"><div class="l">Time to Shortlist</div><div class="v n">4.2d</div><div class="d up n">−1.1d</div></div>
+            <div class="kpi"><div class="l">HM Satisfaction</div><div class="v n">4.6</div><div class="d n">/ 5</div></div>
+            <div class="kpi"><div class="l">Candidate NPS</div><div class="v n">+48</div><div class="d up n">+6</div></div>
+            <div class="kpi"><div class="l">Quality of Hire</div><div class="v n">82%</div><div class="d n">90-day</div></div>
+          </div>
+          <div class="funnel" id="recFunnel"></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:18px;align-content:start">
+        <div class="delay">
+          <h3><span class="fa">این تأخیر مال کیست؟</span><span class="en">Whose delay is it?</span></h3>
+          <p style="color:var(--muted);font-size:.92rem"><span class="fa">میانگین ۱۴٫۱ روز انتظار در پایپلاین Software، به تفکیک مسئول. بدون این گزارش، تیم جذب برای تأخیری سرزنش می‌شود که بیشترش مال او نیست.</span><span class="en">An average of 14.1 waiting days in the Software pipeline, split by owner. Without this view, the recruiting team gets blamed for delay that is mostly not theirs.</span></p>
+          <div class="dbar" role="img" aria-label="Recruiter 2.1 days, Hiring manager 8.4 days, Approvals 3.6 days">
+            <div class="r" style="flex:2.1"><span class="n">2.1d</span></div>
+            <div class="h" style="flex:8.4"><span class="n">8.4d</span></div>
+            <div class="a" style="flex:3.6"><span class="n">3.6d</span></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i><span class="fa">رکروتر</span><span class="en">Recruiter</span></span>
+            <span><i style="background:var(--bad)"></i><span class="fa">مدیر استخدام</span><span class="en">Hiring manager</span></span>
+            <span><i style="background:var(--warn)"></i><span class="fa">تأییدها</span><span class="en">Approvals</span></span>
+          </div>
+        </div>
+        <div class="tbl-wrap mock">
+          <table>
+            <thead><tr><th>Hiring Manager SLA</th><th><span class="fa">هدف</span><span class="en">Target</span></th><th><span class="fa">واقعی</span><span class="en">Actual</span></th><th></th></tr></thead>
+            <tbody>
+              <tr><td>CV Review</td><td class="num">48h</td><td class="num">71h</td><td><span class="pill bad">Breach</span></td></tr>
+              <tr><td>Interview Feedback</td><td class="num">12h</td><td class="num">19h</td><td><span class="pill warn">Late</span></td></tr>
+              <tr><td>Scorecard Completion</td><td class="num">100%</td><td class="num">83%</td><td><span class="pill warn">Low</span></td></tr>
+              <tr><td>Offer Approval</td><td class="num">24h</td><td class="num">20h</td><td><span class="pill good">OK</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <p class="lbl" style="margin-bottom:6px">Recruiter Worklog · <span class="fa">ثبت خودکار</span><span class="en">auto-captured</span></p>
+          <div class="worklog">
+            <div><span>09:03</span><span>Reviewed candidate · Sara R.</span></div>
+            <div><span>09:11</span><span>Moved → Technical Interview</span></div>
+            <div><span>09:14</span><span>Sent scheduling email</span></div>
+            <div><span>09:34</span><span>Rejected · reason confirmed</span></div>
+            <div><span>10:02</span><span>Requisition REQ-2026-184 updated</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTELLIGENCE -->
+<section id="intelligence">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L6</span><span class="fa">لایه هوش جذب</span><span class="en">Recruiting Intelligence Layer</span></p>
+      <h2><span class="fa">سیستمی که فقط گزارش نمی‌دهد؛ اقدام پیشنهاد می‌کند.</span><span class="en">It doesn't just report. It recommends the next move.</span></h2>
+      <p class="lead"><span class="fa">هوش مصنوعی پایپلاین را مدام پایش می‌کند، گلوگاه‌ها را با بنچمارک داخلی مقایسه می‌کند، تحقق برنامه جذب را پیش‌بینی می‌کند و هر صبح یک گزارش اقدام می‌سازد. هر اقدام سطح اختیار مشخصی دارد.</span><span class="en">AI scans the pipeline continuously, compares bottlenecks with internal benchmarks, forecasts plan delivery and builds a morning action brief. Every action carries an explicit autonomy level.</span></p>
+    </div>
+
+    <div class="grid3">
+      <div class="insight">
+        <div class="ih"><span class="ai-tag">AI Insight</span><span class="pill bad">Bottleneck</span></div>
+        <b>Software Division</b>
+        <p style="font-size:.84rem;color:var(--muted)">Technical Interview → Hiring Manager</p>
+        <div class="cmp">
+          <div class="bad"><b class="n">18%</b><span class="fa">نرخ تبدیل فعلی</span><span class="en">Current conversion</span></div>
+          <div><b class="n">42%</b><span class="fa">بنچمارک شرکت</span><span class="en">Company benchmark</span></div>
+        </div>
+        <p class="lbl"><span class="fa">علل احتمالی</span><span class="en">Potential causes</span></p>
+        <ul class="causes">
+          <li><span class="fa">معیارهای مصاحبه بیش از حد سخت‌گیرانه</span><span class="en">Interview criteria too strict</span></li>
+          <li><span class="fa">عدم هم‌راستایی رکروتر و پنل فنی</span><span class="en">Recruiter and panel misaligned</span></li>
+          <li><span class="fa">ناسازگاری الزامات شرح شغل</span><span class="en">Inconsistent JD requirements</span></li>
+        </ul>
+        <p class="note"><span class="fa">پیشنهاد: اسکورکارت‌های ۲۰ کاندیدای اخیر بازبینی شود.</span><span class="en">Recommendation: review scorecards of the last 20 candidates.</span></p>
+      </div>
+
+      <div class="insight" style="border-color:var(--line)">
+        <div class="ih"><b>Hiring Forecast · Q4</b><span class="pill acc">Confidence <span class="n">78%</span></span></div>
+        <div class="fc">
+          <div class="stack" role="img" aria-label="Target 42: 17 hired, 14 likely, 7 at risk, 4 gap">
+            <div style="flex:17;background:var(--good);color:var(--surface)"><span class="n">17</span></div>
+            <div style="flex:14;background:var(--accent);color:var(--accent-ink)"><span class="n">14</span></div>
+            <div style="flex:7;background:var(--warn);color:var(--surface)"><span class="n">7</span></div>
+            <div style="flex:4;background:repeating-linear-gradient(45deg,var(--bad-soft) 0 6px,var(--surface) 6px 12px);color:var(--bad);border:1px solid var(--bad)"><span class="n">4</span></div>
+          </div>
+          <div class="legend" style="font-size:.76rem">
+            <span><i style="background:var(--good)"></i><span class="fa">جذب‌شده</span><span class="en">Hired</span></span>
+            <span><i style="background:var(--accent)"></i><span class="fa">محتمل</span><span class="en">Likely</span></span>
+            <span><i style="background:var(--warn)"></i><span class="fa">در ریسک</span><span class="en">At risk</span></span>
+            <span><i style="background:var(--bad)"></i><span class="fa">شکاف</span><span class="en">Gap</span></span>
+          </div>
+          <div class="list">
+            <div class="li"><span>Software</span><span class="mono n">9 / 18 · gap 2</span></div>
+            <div class="li"><span>Commercial</span><span class="mono n">4 / 9 · gap 1</span></div>
+            <div class="li"><span>Factory</span><span class="mono n">4 / 15 · gap 1</span></div>
+          </div>
+          <p style="font-size:.78rem;color:var(--muted)"><span class="fa">هدف <span class="n">42</span> استخدام، به تفکیک دپارتمان</span><span class="en">Target of 42 hires, by department</span></p>
+        </div>
+      </div>
+
+      <div class="insight" style="border-color:var(--line)">
+        <div class="ih"><b>Recruiting Health Score</b><span class="pill warn">Risk: Medium</span></div>
+        <div class="health">
+          <div class="ring" style="width:120px;height:120px"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--surface-2)" stroke-width="3.2"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--warn)" stroke-width="3.2" stroke-dasharray="72 100" pathLength="100" stroke-linecap="round"/></svg><div class="rv"><div><b class="n" style="font-size:1.8rem">72</b><span>/ 100</span></div></div></div>
+          <div class="velo" id="healthBars"></div>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted)">REQ-2026-184 · Senior Backend Engineer</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="agent">
+        <div class="ah">
+          <div><b>Recruiting Agent Brief</b><div class="lbl"><span class="fa">هر روز ساعت ۸ صبح</span><span class="en">Every day at 8:00</span></div></div>
+          <div class="seg" role="group" aria-label="Autonomy ceiling" id="autoSeg">
+            <button type="button" data-cap="0" aria-pressed="false">Recommend</button>
+            <button type="button" data-cap="1" aria-pressed="false">Draft</button>
+            <button type="button" data-cap="2" aria-pressed="true">Approve</button>
+            <button type="button" data-cap="3" aria-pressed="false">Auto</button>
+          </div>
+        </div>
+        <div class="acts" id="agentActs"></div>
+        <p style="padding:10px 16px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)"><span class="fa">سقف اختیار عامل را تغییر دهید: هیچ اقدامی بالاتر از سقف تعیین‌شده توسط سازمان اجرا نمی‌شود.</span><span class="en">Change the agent's autonomy ceiling: no action runs above the level your organization sets.</span></p>
+      </div>
+      <div class="nlq">
+        <form id="nlqForm">
+          <label for="nlqIn" class="lbl" style="position:absolute;width:1px;height:1px;overflow:hidden">Ask</label>
+          <input id="nlqIn" type="text" autocomplete="off">
+          <button class="btn primary" type="submit"><span class="fa">بپرس</span><span class="en">Ask</span></button>
+        </form>
+        <div class="sugg" id="nlqSugg"></div>
+        <div class="ans" id="nlqAns" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNANCE -->
+<section id="governance">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="layer">L8</span><span class="fa">حاکمیت، حسابرسی و حکمرانی هوش مصنوعی</span><span class="en">Governance, Audit &amp; AI Governance</span></p>
+      <h2><span class="fa">هر تغییر ردی دارد. هر پیشنهاد هوش مصنوعی هم.</span><span class="en">Every change leaves a trace. So does every AI suggestion.</span></h2>
+      <p class="lead"><span class="fa">دسترسی بر اساس نقش و دامنه سازمانی تعریف می‌شود. هر تغییر با مقدار قبلی و جدید، زمان، منبع و دلیل ثبت می‌شود. هر خروجی هوش مصنوعی با مدل، نسخه پرامپت، داده ورودی، اطمینان و تصمیم نهایی انسان ذخیره می‌شود.</span><span class="en">Access is defined by role and organizational scope. Every change is logged with old and new value, time, source and reason. Every AI output is stored with model, prompt version, inputs, confidence and the human's final decision.</span></p>
+    </div>
+    <div class="grid2">
+      <div style="display:grid;gap:10px">
+        <h3>Permission Architecture · Role × Scope</h3>
+        <div class="tbl-wrap mock">
+          <table class="perm">
+            <thead><tr><th>Role</th><th>Positions</th><th>Reqs</th><th>Candidates</th><th>Scorecards</th><th>Offers</th><th>Analytics</th></tr></thead>
+            <tbody id="permBody"></tbody>
+          </table>
+        </div>
+        <div class="legend" style="font-size:.78rem">
+          <span><i class="dot f"></i><span class="fa">کامل</span><span class="en">Full</span></span>
+          <span><i class="dot s"></i><span class="fa">محدود به دامنه</span><span class="en">Scoped</span></span>
+          <span><i class="dot r"></i><span class="fa">فقط مشاهده</span><span class="en">Read</span></span>
+          <span><i class="dot n"></i><span class="fa">بدون دسترسی</span><span class="en">None</span></span>
+        </div>
+        <p class="note"><span class="fa">نمونه دامنه: رکروتر A فقط Software Division، HRBP فقط مالی و بازرگانی، مدیرعامل کل سازمان.</span><span class="en">Scope example: Recruiter A sees Software Division only, an HRBP sees Finance and Commercial, the CEO sees the whole organization.</span></p>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div style="display:grid;gap:10px">
+          <h3>Audit Trail</h3>
+          <div class="tbl-wrap mock">
+            <table class="audit">
+              <thead><tr><th>Who</th><th>What</th><th>Change</th><th>When · Source</th></tr></thead>
+              <tbody>
+                <tr><td>C&amp;B · Reza K.</td><td>Salary Offer</td><td class="chg"><del>500M</del> → <ins>550M</ins></td><td class="mono">10-21 14:32 · Web</td></tr>
+                <tr><td>HRBP · Mina S.</td><td>Req Priority</td><td class="chg"><del>Normal</del> → <ins>High</ins></td><td class="mono">10-20 09:05 · Web</td></tr>
+                <tr><td>Agent</td><td>Stage SLA alert</td><td class="chg">— → <ins>Escalated</ins></td><td class="mono">10-20 08:00 · AI</td></tr>
+                <tr><td>Admin</td><td>Pipeline template</td><td class="chg"><ins>+ Medical stage</ins></td><td class="mono">10-18 16:40 · API</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="box" style="background:var(--surface)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>AI Governance Log</h3><span class="pill ai">Override rate <span class="n">12%</span></span></div>
+          <div class="list">
+            <div class="li"><div>AI: <b>Reject</b> → Recruiter: <b>Advance</b><div class="sub">claude-opus · prompt v14 · conf 0.61</div></div><span class="pill warn">Override</span></div>
+            <div class="li"><div>AI: <b>Strong match</b> → Recruiter: <b>Advance</b><div class="sub">claude-opus · prompt v14 · conf 0.88</div></div><span class="pill good">Agreed</span></div>
+            <div class="li"><div>AI rating <b class="n">3.8</b> → Interviewer <b class="n">4</b><div class="sub">Problem Solving · transcript-linked</div></div><span class="pill mut">Δ 0.2</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="fa">معماری داده و یکپارچگی</span><span class="en">Data model &amp; integration</span></p>
+      <h2><span class="fa">اگر مدل داده درست بسته شود، بیشتر کیفیت محصول تضمین شده است.</span><span class="en">Get the data model right and most of the product's quality follows.</span></h2>
+      <p class="lead"><span class="fa">دو زنجیره اصلی، یکی سمت سازمان و یکی سمت استعداد، در Application به هم می‌رسند. همه موجودیت‌های جانبی به این دو زنجیره متصل‌اند.</span><span class="en">Two core chains, one on the organization side and one on the talent side, meet at the application. Every supporting entity attaches to these two chains.</span></p>
+    </div>
+    <div class="dm">
+      <div class="lane"><span class="lt"><span class="fa">زنجیره سازمان</span><span class="en">Organization chain</span></span>
+        <div class="ents"><span class="ent root">Organization</span><span class="arr"></span><span class="ent">OrgUnit</span><span class="arr"></span><span class="ent">Position</span><span class="arr"></span><span class="ent">Opening</span><span class="arr"></span><span class="ent">Requisition</span><span class="arr"></span><span class="ent">JobPosting</span></div></div>
+      <div class="bridge"><span class="fa"><b>نقطه اتصال:</b> هر Application یک Person را به یک Requisition وصل می‌کند؛ پس هر استخدام تا پوزیشن و بودجه‌اش قابل ردیابی است.</span><span class="en"><b>Join point:</b> each Application links a Person to a Requisition, so every hire traces back to its position and budget.</span></div>
+      <div class="lane"><span class="lt"><span class="fa">زنجیره استعداد</span><span class="en">Talent chain</span></span>
+        <div class="ents"><span class="ent root">Person</span><span class="arr"></span><span class="ent">CandidateProfile</span><span class="arr"></span><span class="ent">Application</span><span class="arr"></span><span class="ent">StageEvent</span><span class="arr"></span><span class="ent">Interview</span><span class="arr"></span><span class="ent">Scorecard</span><span class="arr"></span><span class="ent">Assessment</span><span class="arr"></span><span class="ent">Decision</span><span class="arr"></span><span class="ent">Offer</span><span class="arr"></span><span class="ent">Hire</span></div></div>
+      <div class="lane"><span class="lt"><span class="fa">موجودیت‌های جانبی</span><span class="en">Supporting entities</span></span>
+        <div class="ents"><span class="ent side">Skill</span><span class="ent side">Competency</span><span class="ent side">Job</span><span class="ent side">HiringTeam</span><span class="ent side">TalentPool</span><span class="ent side">Source</span><span class="ent side">Campaign</span><span class="ent side">Activity</span><span class="ent side">Task</span><span class="ent side">Approval</span><span class="ent side">SLA</span><span class="ent side">Automation</span><span class="ent side">Document</span><span class="ent side">Communication</span><span class="ent side">Survey</span><span class="ent side">Agency</span><span class="ent side">Referral</span><span class="ent side">AIDecisionLog</span></div></div>
+    </div>
+
+    <div class="grid2" style="margin-top:48px">
+      <div style="display:grid;gap:12px">
+        <h3>API-first Integration</h3>
+        <div class="integ">
+          <div>HRIS · Payroll<small>Hire handoff</small></div>
+          <div>LinkedIn · Job Boards<small>Sourcing</small></div>
+          <div>Google / Microsoft Calendar<small>Scheduling</small></div>
+          <div>Gmail · Outlook<small>Communication</small></div>
+          <div>Zoom · Teams<small>Interviews</small></div>
+          <div>Slack · Chat<small>Notifications</small></div>
+          <div>Assessment Platforms<small>Testing</small></div>
+          <div>Background Check<small>Verification</small></div>
+          <div>eSignature<small>Offers</small></div>
+          <div>Career Website<small>Applications</small></div>
+          <div>BI · ERP · Finance<small>Budget, reporting</small></div>
+          <div>SSO · Identity Provider<small>Access</small></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <h3>Global Readiness</h3>
+        <p style="color:var(--muted);font-size:.92rem"><span class="fa">جهانی‌بودن یک افزونه نیست؛ از روز اول در هسته معماری است. فارسی و انگلیسی بومی هستند، نه ترجمه سطحی رابط.</span><span class="en">Global isn't an add-on; it is in the core from day one. Persian and English are native, not a surface translation.</span></p>
+        <div class="chips"><span>Multi-language</span><span>Multi-currency</span><span>Multi-country</span><span>Multi legal entity</span><span>Multi-timezone</span><span>Jalali + Gregorian</span><span>RTL + LTR</span><span>Configurable privacy</span><span>Data retention</span><span>Accessibility</span><span>Responsive &amp; mobile</span></div>
+        <div class="ux" style="margin-top:10px;grid-template-columns:1fr">
+          <div><b>Progressive Complexity</b><p><span class="fa">هر کاربر فقط آنچه لازم دارد را می‌بیند.</span><span class="en">Each user sees only what they need.</span></p></div>
+          <div><b>One-click Action</b><p><span class="fa">انتقال، رد، زمان‌بندی، ایمیل و شورت‌لیست با یک کلیک.</span><span class="en">Move, reject, schedule, email and shortlist in one click.</span></p></div>
+          <div><b>Contextual AI</b><p><span class="fa">هوش مصنوعی در همان صفحه‌ای است که کار انجام می‌شود، نه یک چت‌بات جدا.</span><span class="en">AI lives on the page where the work happens, not in a separate chatbot.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section id="kpi">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="fa">چارچوب شاخص‌ها</span><span class="en">KPI framework</span></p>
+      <h2><span class="fa">سرعت بدون کیفیت، فقط خطای سریع‌تر است.</span><span class="en">Speed without quality is just faster mistakes.</span></h2>
+    </div>
+    <div class="north">
+      <span class="lbl" style="color:inherit;opacity:.7">North Star Metric</span>
+      <div class="formula"><span>Quality-Adjusted Hiring Velocity</span><i>=</i><span><span class="fa">تحویل به‌موقع برنامه جذب</span><span class="en">On-time plan delivery</span></span><i>×</i><span><span class="fa">شاخص کیفیت استخدام</span><span class="en">Quality-of-Hire index</span></span></div>
+      <p><span class="fa">تعریف پیشنهادی: «تحویل به‌موقع» یعنی سهم استخدام‌هایی که تا تاریخ هدف درخواست جذب شروع به کار کرده‌اند؛ «کیفیت استخدام» ترکیب ماندگاری ۹۰ روزه، رضایت مدیر استخدام و نتیجه ارزیابی عملکرد ۶ ماهه است. این تعریف باید پیش از اجرا با کمیته سرمایه انسانی قفل شود.</span><span class="en">Proposed definition: on-time delivery is the share of hires who started by the requisition's target date; quality of hire combines 90-day retention, hiring manager satisfaction and the 6-month performance result. Lock this definition with the people committee before rollout.</span></p>
+    </div>
+    <div class="tbl-wrap mock" style="margin-top:20px">
+      <table class="kpi-tbl">
+        <thead><tr><th>KPI</th><th><span class="fa">چه چیزی را نشان می‌دهد</span><span class="en">What it tells you</span></th><th><span class="fa">مالک</span><span class="en">Owner</span></th><th><span class="fa">دوره</span><span class="en">Cadence</span></th></tr></thead>
+        <tbody>
+          <tr><td>Hiring Plan Achievement</td><td><span class="fa">تحقق برنامه جذب مصوب</span><span class="en">Delivery against the approved plan</span></td><td>CHRO</td><td><span class="fa">ماهانه</span><span class="en">Monthly</span></td></tr>
+          <tr><td>Time to Fill · Time to Hire</td><td><span class="fa">سرعت از تأیید تا پذیرش و شروع</span><span class="en">Speed from approval to acceptance and start</span></td><td>TA Lead</td><td><span class="fa">هفتگی</span><span class="en">Weekly</span></td></tr>
+          <tr><td>Quality of Hire</td><td><span class="fa">کیفیت واقعی استخدام پس از ورود</span><span class="en">Real quality after joining</span></td><td>HRBP</td><td><span class="fa">فصلی</span><span class="en">Quarterly</span></td></tr>
+          <tr><td>Offer Acceptance</td><td><span class="fa">رقابت‌پذیری پیشنهاد و تجربه کاندیدا</span><span class="en">Offer competitiveness and experience</span></td><td>C&amp;B · TA</td><td><span class="fa">ماهانه</span><span class="en">Monthly</span></td></tr>
+          <tr><td>Candidate NPS · HM Satisfaction</td><td><span class="fa">تجربه دو مشتری اصلی جذب</span><span class="en">Experience of TA's two customers</span></td><td>TA Lead</td><td><span class="fa">ماهانه</span><span class="en">Monthly</span></td></tr>
+          <tr><td>SLA Compliance</td><td><span class="fa">انضباط فرایند در همه نقش‌ها</span><span class="en">Process discipline across all roles</span></td><td>TA Ops</td><td><span class="fa">هفتگی</span><span class="en">Weekly</span></td></tr>
+          <tr><td>Source Effectiveness · Cost per Hire</td><td><span class="fa">بازده هزینه هر کانال</span><span class="en">Return on each channel's spend</span></td><td>TA Ops · Finance</td><td><span class="fa">فصلی</span><span class="en">Quarterly</span></td></tr>
+          <tr><td>Internal Hire Ratio</td><td><span class="fa">سلامت تحرک داخلی</span><span class="en">Internal mobility health</span></td><td>CHRO</td><td><span class="fa">فصلی</span><span class="en">Quarterly</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATORS -->
+<section id="why">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="fa">تمایز</span><span class="en">What sets it apart</span></p>
+      <h2><span class="fa">هفت قابلیتی که یک ATS خوب را به پلتفرم هوش استعداد تبدیل می‌کند.</span><span class="en">Seven capabilities that turn a good ATS into a talent intelligence platform.</span></h2>
+    </div>
+    <div class="diffs">
+      <div class="diffc"><span class="k">Organizational Intelligence</span><h3><span class="fa">فهم ساختار سازمان</span><span class="en">Understands the org</span></h3><p><span class="fa">سیستم پوزیشن، سرانه و بودجه را واقعاً می‌شناسد.</span><span class="en">Positions, headcount and budget are first-class data.</span></p></div>
+      <div class="diffc"><span class="k">Recruiter OS</span><h3><span class="fa">سیستم عامل رکروتر</span><span class="en">Runs the recruiter's day</span></h3><p><span class="fa">فقط ردیاب کاندیدا نیست؛ کار رکروتر را مدیریت می‌کند.</span><span class="en">Not a candidate tracker; it manages the recruiter's work.</span></p></div>
+      <div class="diffc"><span class="k">HM Accountability</span><h3><span class="fa">پاسخ‌گویی مدیر استخدام</span><span class="en">Manager delays are visible</span></h3><p><span class="fa">تأخیر مدیران دیگر پنهان نمی‌ماند.</span><span class="en">Hiring manager delays no longer hide.</span></p></div>
+      <div class="diffc"><span class="k">AI Recruiting Agent</span><h3><span class="fa">عامل هوشمند جذب</span><span class="en">Recommends actions</span></h3><p><span class="fa">با سطح اختیار قابل کنترل، اقدام پیشنهاد و اجرا می‌کند.</span><span class="en">Proposes and executes within a controlled autonomy level.</span></p></div>
+      <div class="diffc"><span class="k">Explainable Match</span><h3><span class="fa">تطبیق قابل توضیح</span><span class="en">Matches explain themselves</span></h3><p><span class="fa">هر امتیاز، دلیل، شکاف و ریسکش را نشان می‌دهد.</span><span class="en">Every score shows its reasons, gaps and risks.</span></p></div>
+      <div class="diffc"><span class="k">Recruitment Digital Twin</span><h3><span class="fa">دوقلوی دیجیتال جذب</span><span class="en">A live model of hiring</span></h3><p><span class="fa">تقاضا، ظرفیت، پایپلاین، عملکرد، پیش‌بینی و ریسک در یک مدل زنده.</span><span class="en">Demand, capacity, pipeline, performance, forecast and risk in one live model.</span></p></div>
+    </div>
+    <div class="graph" style="margin-top:16px">
+      <span class="k mono" style="color:var(--accent);font-size:.8rem">7 · Talent Intelligence Graph</span>
+      <h3><span class="fa">از «چه کسی را استخدام کنیم» به «کدام شکاف مهارتی را پر کنیم»</span><span class="en">From "who do we hire" to "which skills gap do we close"</span></h3>
+      <div class="ents">
+        <span class="ent">Positions</span><span class="arr"></span><span class="ent">Skills needed</span><span class="arr"></span><span class="ent">Skills we have</span><span class="arr"></span><span class="ent">Skills to acquire</span><span class="arr"></span><span class="ent">Candidates who close the gap</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap mock" style="margin-top:28px">
+      <table class="vs">
+        <thead><tr><th><span class="fa">موضوع</span><span class="en">Area</span></th><th><span class="fa">ATS متداول</span><span class="en">Typical ATS</span></th><th><span class="fa">رهیاب</span><span class="en">Rahyab</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="fa">مرکز مدل داده</span><span class="en">Center of the data model</span></td><td>Job / Requisition</td><td>Position <span class="yes">✓</span></td></tr>
+          <tr><td><span class="fa">کنترل سرانه و بودجه</span><span class="en">Headcount &amp; budget control</span></td><td><span class="fa">خارج از سیستم</span><span class="en">Outside the system</span></td><td><span class="fa">پیش از تأیید درخواست</span><span class="en">Before requisition approval</span> <span class="yes">✓</span></td></tr>
+          <tr><td><span class="fa">هوش مصنوعی</span><span class="en">AI</span></td><td><span class="fa">چت‌بات یا امتیاز بدون توضیح</span><span class="en">Chatbot or unexplained score</span></td><td><span class="fa">لایه هوش در کل زنجیره + لاگ حکمرانی</span><span class="en">Intelligence across the chain + governance log</span> <span class="yes">✓</span></td></tr>
+          <tr><td><span class="fa">سنجش رکروتر</span><span class="en">Recruiter measurement</span></td><td><span class="fa">حجم فعالیت</span><span class="en">Activity volume</span></td><td><span class="fa">چهار بعد: فعالیت، بهره‌وری، سرعت، کیفیت</span><span class="en">Activity, productivity, velocity, quality</span> <span class="yes">✓</span></td></tr>
+          <tr><td><span class="fa">سهم مدیر استخدام در تأخیر</span><span class="en">Hiring manager share of delay</span></td><td><span class="fa">نامرئی</span><span class="en">Invisible</span></td><td><span class="fa">تفکیک تأخیر به مسئول</span><span class="en">Delay split by owner</span> <span class="yes">✓</span></td></tr>
+          <tr><td><span class="fa">فارسی و راست‌به‌چپ</span><span class="en">Persian &amp; RTL</span></td><td><span class="fa">ترجمه سطحی یا ناموجود</span><span class="en">Shallow or missing</span></td><td><span class="fa">بومی، تقویم جلالی</span><span class="en">Native, Jalali calendar</span> <span class="yes">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sh">
+      <p class="eyebrow"><span class="fa">مسیر ساخت</span><span class="en">Build path</span></p>
+      <h2><span class="fa">اول مدل هسته قفل می‌شود، بعد رابط کاربری.</span><span class="en">Lock the core model first, then build the interface.</span></h2>
+      <p class="lead"><span class="fa">هر فاز فقط وقتی شروع می‌شود که معیار خروج فاز قبل محقق شده باشد. هوش مصنوعی روی داده‌ای ساخته می‌شود که فازهای اول تمیز کرده‌اند.</span><span class="en">Each phase starts only when the previous phase meets its exit criterion. AI is built on the data the first phases clean up.</span></p>
+    </div>
+    <div class="phases">
+      <div class="ph"><div class="pk"><b>Phase 1</b><span class="pill acc">Core</span></div><h3><span class="fa">هسته سازمان و جذب</span><span class="en">Org &amp; hiring core</span></h3><ul><li>Org &amp; Position</li><li>Requisition + Approval</li><li>Configurable Pipeline</li><li>Candidate 360</li><li>Audit Trail</li></ul><p class="exit"><span class="fa">معیار خروج: ۱۰۰٪ درخواست‌های جذب به یک پوزیشن مصوب متصل باشند.</span><span class="en">Exit: 100% of requisitions linked to an approved position.</span></p></div>
+      <div class="ph"><div class="pk"><b>Phase 2</b><span class="pill acc">Selection</span></div><h3><span class="fa">انتخاب ساختاریافته و پیشنهاد</span><span class="en">Structured selection &amp; offer</span></h3><ul><li>Interview Kits · Scorecards</li><li>Decision Room</li><li>Offer + Versioning</li><li>SLA Engine</li><li>HRIS handoff</li></ul><p class="exit"><span class="fa">معیار خروج: نرخ تکمیل اسکورکارت بالای ۹۰٪.</span><span class="en">Exit: scorecard completion above 90%.</span></p></div>
+      <div class="ph"><div class="pk"><b>Phase 3</b><span class="pill ai">AI</span></div><h3><span class="fa">لایه هوش</span><span class="en">Intelligence layer</span></h3><ul><li>Explainable Match</li><li>AI Requisition Review</li><li>Bottleneck &amp; Forecast</li><li>Copilot + NL Analytics</li><li>AI Governance Log</li></ul><p class="exit"><span class="fa">معیار خروج: نرخ رد پیشنهاد AI توسط انسان پایدار و زیر ۲۰٪.</span><span class="en">Exit: human override rate of AI stable and below 20%.</span></p></div>
+      <div class="ph"><div class="pk"><b>Phase 4</b><span class="pill good">Platform</span></div><h3><span class="fa">پلتفرم هوش استعداد</span><span class="en">Talent intelligence</span></h3><ul><li>Recruiting Agent (autonomy levels)</li><li>Talent CRM · Internal Mobility</li><li>Agency &amp; Referral Portals</li><li>Talent Intelligence Graph</li></ul><p class="exit"><span class="fa">معیار خروج: هر خالی، تطبیق داخلی پیش از جذب بیرونی دارد.</span><span class="en">Exit: every vacancy gets an internal match check before external hiring.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap demo">
+    <div class="sh" style="margin:0">
+      <p class="eyebrow"><span class="fa">شروع کنید</span><span class="en">Get started</span></p>
+      <h2><span class="fa">جذب سازمانتان را از روی پوزیشن‌ها ببینید.</span><span class="en">See your hiring from the positions up.</span></h2>
+      <p class="lead"><span class="fa">در جلسه دمو، ساختار سازمانی و یک درخواست جذب واقعی شما را روی رهیاب پیاده می‌کنیم و قیف، تأخیرها و پیش‌بینی را با هم می‌بینیم.</span><span class="en">In the demo we load your org structure and one real requisition into Rahyab and walk through the funnel, delays and forecast together.</span></p>
+      <ul style="margin:0;padding-inline-start:20px;color:var(--muted);display:grid;gap:4px">
+        <li><span class="fa">۴۵ دقیقه، با تیم جذب و یک مدیر استخدام</span><span class="en">45 minutes with your TA team and one hiring manager</span></li>
+        <li><span class="fa">به فارسی یا انگلیسی</span><span class="en">In Persian or English</span></li>
+        <li><span class="fa">خروجی: نقشه شکاف فرایند جذب فعلی شما</span><span class="en">Output: a gap map of your current hiring process</span></li>
+      </ul>
+    </div>
+    <form id="demoForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="d-name"><span class="fa">نام و نام خانوادگی</span><span class="en">Full name</span></label><input id="d-name" required></div>
+        <div class="field"><label for="d-role"><span class="fa">سمت</span><span class="en">Role</span></label><input id="d-role"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="d-co"><span class="fa">سازمان</span><span class="en">Company</span></label><input id="d-co" required></div>
+        <div class="field"><label for="d-size"><span class="fa">تعداد کارکنان</span><span class="en">Headcount</span></label>
+          <select id="d-size"><option>50–200</option><option>200–1,000</option><option selected>1,000–5,000</option><option>5,000+</option></select></div>
+      </div>
+      <div class="field"><label for="d-mail"><span class="fa">ایمیل کاری</span><span class="en">Work email</span></label><input id="d-mail" type="email" required dir="ltr"></div>
+      <div class="field"><label for="d-msg"><span class="fa">بزرگ‌ترین چالش جذب شما</span><span class="en">Your biggest hiring challenge</span></label><textarea id="d-msg"></textarea></div>
+      <p id="demoErr" class="pill bad" hidden></p>
+      <button class="btn primary" type="submit" style="justify-content:center"><span class="fa">ثبت درخواست دمو</span><span class="en">Request demo</span></button>
+      <div id="demoOk" class="ok-msg" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b><span class="fa">رهیاب</span><span class="en">Rahyab</span></b> · Talent Acquisition OS · <span class="n">2026</span></span>
+    <span><span class="fa">این صفحه یک نمونه محصول است؛ اعداد و نام‌ها نمونه‌اند.</span><span class="en">This page is a product prototype; figures and names are examples.</span></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+var lang = window.__lang || 'fa';
+var FA='۰۱۲۳۴۵۶۷۸۹';
+function D(s){ s=String(s); return lang==='fa'? s.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/[0-9]/g,function(d){return FA[d]}).replace(/(\d|[۰-۹])%/g,'$1٪') : s; }
+function T(o){ return typeof o==='string'? o : o[lang]; }
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* convert static Persian-only spans once */
+function walk(node,fn){ if(node.nodeType===3){fn(node);return} if(node.nodeType===1 && node.tagName!=='SCRIPT' && node.tagName!=='STYLE'){ for(var i=0;i<node.childNodes.length;i++) walk(node.childNodes[i],fn) } }
+$$('.fa').forEach(function(el){ walk(el,function(t){ if(t.parentNode.closest('.n')) return; t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(d){return FA[d]}) }) });
+/* shared numbers */
+$$('.n').forEach(function(el){ el.dataset.raw = el.textContent; });
+function renderNums(){ $$('.n').forEach(function(el){ if(el.dataset.raw!==undefined && !el.dataset.dyn) el.textContent = D(el.dataset.raw); }); }
+
+/* ---------- HERO FUNNEL ---------- */
+var funnel=[[{fa:'متقاضی',en:'Applicants'},14820],[{fa:'واجد شرایط',en:'Qualified'},1242],[{fa:'مصاحبه',en:'Interviews'},416],[{fa:'نهایی',en:'Finals'},92],[{fa:'پیشنهاد',en:'Offers'},58],[{fa:'استخدام',en:'Hires'},51]];
+function renderFunnel(el,data){
+  var max=Math.log10(data[0][1]);
+  el.innerHTML=data.map(function(r){var w=Math.max(4,Math.log10(r[1])/max*100);return '<div class="frow"><span>'+esc(T(r[0]))+'</span><span class="bar"><i style="width:'+w+'%"></i></span><span class="c">'+D(r[1].toLocaleString('en-US'))+'</span></div>'}).join('')
+    + '<div style="font-size:.68rem;color:var(--muted);text-align:end">'+(lang==='fa'?'مقیاس لگاریتمی':'log scale')+'</div>';
+}
+var recF=[[{fa:'منبع‌یابی',en:'Sourced'},82],[{fa:'واجد شرایط',en:'Qualified'},31],[{fa:'مصاحبه',en:'Interviews'},26],[{fa:'پیشنهاد',en:'Offers'},8],[{fa:'استخدام',en:'Hires'},6]];
+function renderLinFunnel(el,data){
+  el.innerHTML=data.map(function(r){return '<div class="frow"><span>'+esc(T(r[0]))+'</span><span class="bar"><i style="width:'+(r[1]/data[0][1]*100)+'%"></i></span><span class="c">'+D(r[1])+'</span></div>'}).join('');
+}
+
+/* ---------- CHAIN ---------- */
+var chain=[['سازمان','Organization'],['پوزیشن','Position'],['نیاز جذب','Hiring Need'],['درخواست جذب','Requisition'],['تأیید','Approval'],['منبع‌یابی','Sourcing'],['کاندیدا','Candidate'],['ارزیابی','Assessment'],['تصمیم','Decision'],['پیشنهاد','Offer'],['استخدام','Hire'],['کیفیت استخدام','Quality of Hire']];
+var chainIdx=0;
+function renderChain(){
+  $('#chain').innerHTML=chain.map(function(c,i){return (i?'<span class="arr" aria-hidden="true"></span>':'')+'<span class="st'+(i===chainIdx?' on':'')+'">'+esc(lang==='fa'?c[0]:c[1])+'</span>'}).join('');
+}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(function(){chainIdx=(chainIdx+1)%chain.length;var s=$$('#chain .st');s.forEach(function(e,i){e.classList.toggle('on',i===chainIdx)})},1400);
+}
+
+/* ---------- LAYERS ---------- */
+var layers=[
+ ['L1',{fa:'سازمان',en:'Organization'},{fa:'ساختار سازمانی و معماری پوزیشن',en:'Org structure and position architecture'},'position'],
+ ['L2',{fa:'تقاضای نیروی کار',en:'Workforce Demand'},{fa:'پوزیشن، درخواست جذب و تأیید',en:'Positions, requisitions and approvals'},'requisition'],
+ ['L3',{fa:'جذب استعداد',en:'Talent Acquisition'},{fa:'منبع‌یابی، پایپلاین و مدیریت کاندیدا',en:'Sourcing, pipeline and candidate management'},'pipeline'],
+ ['L4',{fa:'انتخاب',en:'Selection'},{fa:'غربالگری، مصاحبه، ارزیابی و تصمیم',en:'Screening, interview, assessment and decision'},'selection'],
+ ['L5',{fa:'پیشنهاد و استخدام',en:'Offer & Hire'},{fa:'پیشنهاد، تأیید، استخدام و تحویل به HRIS',en:'Offer, approval, hire and HRIS handoff'},'offer'],
+ ['L6',{fa:'هوش',en:'Intelligence'},{fa:'تطبیق، پیش‌بینی و پیشنهاد اقدام',en:'Matching, prediction and recommendations'},'intelligence'],
+ ['L7',{fa:'تحلیل',en:'Analytics'},{fa:'تحلیل جذب، بهره‌وری و پاسخ‌گویی',en:'Recruiting analytics, productivity, accountability'},'accountability'],
+ ['L8',{fa:'حاکمیت',en:'Governance'},{fa:'دسترسی، حسابرسی، انطباق و یکپارچگی',en:'Permissions, audit, compliance and integration'},'governance']];
+function renderLayers(){
+  $('#layers').innerHTML=layers.map(function(l){return '<a class="layer-row" href="#'+l[3]+'"><span class="ln">'+l[0]+'</span><span><span class="lt">'+esc(T(l[1]))+'</span><br><span class="ld">'+esc(T(l[2]))+'</span></span><span class="go arr" aria-hidden="true"></span></a>'}).join('');
+}
+
+/* ---------- WIZARD ---------- */
+var wiz={i:6,reason:'Replacement',prio:'High'};
+var wsteps=[{fa:'پوزیشن',en:'Position'},{fa:'دلیل جذب',en:'Hiring reason'},{fa:'توجیه کسب‌وکاری',en:'Justification'},{fa:'تاریخ هدف',en:'Target date'},{fa:'جزئیات استخدام',en:'Employment'},{fa:'بازه حقوق',en:'Compensation'},{fa:'اولویت',en:'Priority'},{fa:'تأییدها',en:'Approvals'}];
+function opts(list,cur,key){return '<div class="opts">'+list.map(function(o){return '<button type="button" class="opt" data-k="'+key+'" data-v="'+o+'" aria-pressed="'+(o===cur)+'">'+esc(o)+'</button>'}).join('')+'</div>'}
+function wizPane(){
+  var i=wiz.i, h='<h4>'+D(i+1)+'. '+esc(T(wsteps[i]))+'</h4>';
+  var fa=lang==='fa';
+  if(i===0) h+='<div class="field"><label>Position</label><div class="in">Senior Backend Engineer · Payment Team · G7</div></div><div class="field"><label>'+(fa?'وضعیت سرانه':'Headcount status')+'</label><div class="in">'+D('4 approved · 3 filled · 1 vacant')+'</div></div>';
+  if(i===1) h+=opts(['New Headcount','Replacement','Backfill','Growth','Project','Temporary','Internship'],wiz.reason,'reason');
+  if(i===2) h+='<div class="field"><label>'+(fa?'چرا به این نفر نیاز داریم؟':'Why do we need this person?')+'</label><textarea id="wz-just">'+(fa?'جایگزینی همکار مستعفی در تیم پرداخت؛ پروژه درگاه جدید در آذر شروع می‌شود و بدون این نقش، تحویل یک ماه عقب می‌افتد.':'Replacing a resigned engineer on the Payment team; the new gateway project starts in December and slips a month without this role.')+'</textarea></div>';
+  if(i===3) h+='<div class="field"><label>'+(fa?'تاریخ هدف شروع به کار':'Target start date')+'</label><div class="in">'+(fa?D('۲۴ آذر 1405')+' · Dec 15, 2026':'Dec 15, 2026 · '+'۲۴ آذر ۱۴۰۵')+'</div></div><p class="note">'+(fa?'تخمین هوش مصنوعی برای زمان تأمین: '+D(48)+' روز. تاریخ هدف شما '+D(48)+' روز دیگر است؛ حاشیه‌ای وجود ندارد.':'AI time-to-fill estimate: 48 days. Your target is 48 days away, so there is no buffer.')+'</p>';
+  if(i===4) h+='<div class="field"><label>Employment Type</label><div class="in">Full-time · Permanent</div></div><div class="field"><label>Location</label><div class="in">'+(fa?'تهران · هیبرید':'Tehran · Hybrid')+'</div></div>';
+  if(i===5) h+='<div class="field"><label>Band G7</label><div class="in">'+D('480M – 620M IRR / month · midpoint 550M')+'</div></div>';
+  if(i===6) h+=opts(['Critical','High','Normal','Low'],wiz.prio,'prio')+'<p class="note">'+(fa?'هوش مصنوعی اولویت High را پیشنهاد داده است.':'AI recommends High priority.')+'</p>';
+  if(i===7) h+='<p style="font-size:.88rem">'+(fa?'مسیر تأیید بر اساس ساختار سازمان و مبلغ بودجه تعیین شد:':'Approval route set from the org structure and budget amount:')+'</p><div class="approvals"><span class="ap">Hiring Manager</span><span class="arr"></span><span class="ap">Department Head</span><span class="arr"></span><span class="ap">HRBP</span><span class="arr"></span><span class="ap">Finance</span><span class="arr"></span><span class="ap">CHRO</span><span class="arr"></span><span class="ap">CEO</span></div><button type="button" class="btn primary" id="wzSubmit" style="justify-self:start;padding:7px 14px;font-size:.86rem">'+(fa?'ارسال برای بررسی هوش مصنوعی و تأیید':'Submit for AI review & approval')+'</button><div id="wzDone" hidden class="ok-msg">'+(fa?'REQ-2026-184 ثبت شد و به بررسی هوش مصنوعی رفت.':'REQ-2026-184 created and sent to AI review.')+'</div>';
+  $('#wizPane').innerHTML=h;
+  $('#wizSteps').innerHTML=wsteps.map(function(s,j){return '<button type="button" data-i="'+j+'" class="'+(j<i?'done':'')+'"'+(j===i?' aria-current="step"':'')+'><span class="sn">'+(j<i?'✓':D(j+1))+'</span><span class="st-t">'+esc(T(s))+'</span></button>'}).join('');
+  $('#wizPrev').disabled=i===0; $('#wizNext').disabled=i===7;
+  var sb=$('#wzSubmit'); if(sb) sb.onclick=function(){$('#wzDone').hidden=false;$('#wzDone').classList.add('fade-in')};
+}
+$('#wizSteps').addEventListener('click',function(e){var b=e.target.closest('button');if(b){wiz.i=+b.dataset.i;wizPane()}});
+$('#wizPane').addEventListener('click',function(e){var b=e.target.closest('.opt');if(b){wiz[b.dataset.k]=b.dataset.v;wizPane()}});
+$('#wizPrev').onclick=function(){if(wiz.i>0){wiz.i--;wizPane()}};
+$('#wizNext').onclick=function(){if(wiz.i<7){wiz.i++;wizPane()}};
+$('#challenge').addEventListener('click',function(e){var b=e.target.closest('[data-ch]');if(!b)return;var fa=lang==='fa';
+  var m=b.dataset.ch==='merge'?(fa?'سه درخواست مشابه در یک نمای ترکیبی باز شد. تصمیم با HRBP است.':'Three similar requisitions opened in a merged view. The HRBP decides.'):(fa?'دلیل ادامه ثبت شد و در لاگ حکمرانی هوش مصنوعی ذخیره شد.':'Reason recorded and saved to the AI governance log.');
+  var p=document.createElement('div');p.className='ok-msg fade-in';p.textContent=m;$$('.ok-msg',this).forEach(function(x){x.remove()});this.appendChild(p)});
+
+/* ---------- JD ---------- */
+var jdTabs=[
+ {k:'int',t:'Internal JD'},{k:'ext',t:'External Ad'},{k:'li',t:'LinkedIn'},{k:'soc',t:'Social'}];
+var jdCur='ext';
+function jdBody(){
+  var fa=lang==='fa',h='';
+  if(jdCur==='int') h='<div class="jd-t">Backend Engineer III · G7</div><p>'+(fa?'هدف نقش: طراحی، توسعه و پایداری سرویس‌های پرداخت با دسترس‌پذیری ۹۹٫۹۵٪.':'Role purpose: design, build and keep payment services at 99.95% availability.')+'</p><ul><li>'+(fa?'مالکیت فنی سرویس تسویه و درگاه':'Technical ownership of settlement and gateway services')+'</li><li>'+(fa?'بازبینی کد و راهبری دو مهندس':'Code review and guidance for two engineers')+'</li><li>'+(fa?'همکاری با تیم امنیت در انطباق PCI-DSS':'Work with security on PCI-DSS compliance')+'</li></ul>';
+  if(jdCur==='ext') h='<div class="jd-t">'+(fa?'مهندس ارشد بک‌اند · تیم پرداخت':'Senior Backend Engineer · Payments')+'</div><p>'+(fa?'به تیمی بپیوندید که روزانه میلیون‌ها تراکنش بانکی را پردازش می‌کند. دنبال کسی هستیم که سیستم توزیع‌شده را از نزدیک ساخته و نگه داشته باشد.':'Join the team that processes millions of banking transactions a day. We want someone who has built and run distributed systems up close.')+'</p><ul><li>'+(fa?'۵ سال یا بیشتر تجربه بک‌اند با Go یا Python':'5+ years of backend work in Go or Python')+'</li><li>'+(fa?'تجربه سیستم‌های توزیع‌شده و پایگاه داده رابطه‌ای':'Distributed systems and relational databases')+'</li><li>'+(fa?'امتیاز: Kubernetes، Kafka، تجربه فین‌تک':'Plus: Kubernetes, Kafka, fintech experience')+'</li></ul>';
+  if(jdCur==='li') h='<div class="jd-t">We\'re hiring · Senior Backend Engineer (Payments)</div><p>'+(fa?'نسخه کوتاه‌شده برای لینکدین با سه نکته کلیدی، هشتگ‌های مهارتی و لینک مستقیم به صفحه شغل. به انگلیسی و فارسی.':'A shorter LinkedIn version with three hooks, skill hashtags and a direct apply link, in English and Persian.')+'</p><p class="mono" style="font-size:.8rem;color:var(--muted)">#Golang #DistributedSystems #Fintech #Hiring</p>';
+  if(jdCur==='soc') h='<div class="jd-t">'+(fa?'نسخه ۲۸۰ کاراکتری':'280-character version')+'</div><p>'+(fa?'میلیون‌ها تراکنش در روز، یک تیم کوچک و جدی. مهندس ارشد بک‌اند پرداخت می‌خواهیم. Go/Python، سیستم توزیع‌شده. ←':'Millions of transactions a day, one small serious team. Hiring a Senior Backend Engineer for payments. Go/Python, distributed systems. →')+'</p>';
+  h+='<div class="warnbox"><span class="ai-tag">AI</span><div><b>'+(fa?'الزام احتمالاً غیرواقعی':'Potentially unrealistic requirement')+'</b><br>'+(fa?'«۵ سال تجربه با Framework X» درخواست شده، در حالی که این فناوری ۳ سال پیش منتشر شده است.':'"5 years with Framework X" is requested, but that technology was released 3 years ago.')+'</div></div>';
+  $('#jdBody').innerHTML=h;
+  $('#jdTabs').innerHTML=jdTabs.map(function(t){return '<button type="button" role="tab" data-k="'+t.k+'" aria-selected="'+(t.k===jdCur)+'">'+t.t+'</button>'}).join('')+'<button type="button" disabled style="opacity:.5">FA · EN</button>';
+}
+$('#jdTabs').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){jdCur=b.dataset.k;jdBody()}});
+
+/* ---------- KANBAN ---------- */
+var tpls={
+ software:[['Applied',48,'24h',[['Arash T.',62],['Mona F.',58]]],['AI Review',31,'4h',[['Pouya N.',71]]],['Recruiter Review',18,'24h',[['Kian M.',74]]],['Recruiter Interview',11,'72h',[]],['Technical Interview',7,'72h',[['Sara R.',87,'warn']]],['Coding Assessment',5,'5d',[]],['Team Interview',4,'72h',[]],['Hiring Manager',3,'48h',[['Niloufar A.',66,'bad']]],['Reference Check',2,'72h',[]],['Offer',1,'24h',[]],['Hired',0,'—',[]]],
+ factory:[['Applied',64,'24h',[['Hamid G.',55],['Leila B.',61]]],['Screening',38,'24h',[['Omid S.',68]]],['HR Interview',17,'48h',[['Zahra K.',72]]],['Technical Interview',9,'72h',[['Saeed J.',77,'warn']]],['Medical',5,'5d',[]],['Offer',2,'24h',[]]]
+};
+var tplCur='software';
+var cfg={software:{fa:['Stage Owner: Technical Panel','SLA: 72h','Interview Kit: System Design','Scorecard: 4 competencies','Entry Rule: AI Review passed','Exit Rule: 2 scorecards submitted','Automation: Scheduling link','AI Action: Summarize transcript'],en:null},factory:{fa:['Stage Owner: Line Supervisor','SLA: 72h','Interview Kit: Practical test','Scorecard: 3 competencies','Entry Rule: HR Interview passed','Exit Rule: Practical score ≥ 70','Automation: SMS reminder','AI Action: Shift fit check'],en:null}};
+function renderKanban(){
+  var cols=tpls[tplCur];
+  $('#kanban').innerHTML=cols.map(function(c,ci){return '<div class="col" data-ci="'+ci+'"><div class="ch"><span>'+c[0]+'</span><span class="cnt">'+D(c[1])+'</span></div><div class="sla">SLA '+D(c[2])+'</div>'+c[3].map(function(k,ki){var st=k[2]==='bad'?'<span class="pill bad">SLA</span>':k[2]==='warn'?'<span class="pill warn">48h</span>':'';return '<div class="card" draggable="true" data-ci="'+ci+'" data-ki="'+ki+'"><span class="cn">'+esc(k[0])+'</span><span class="cm"><span class="ai-tag">'+D(k[1])+'%</span>'+st+'</span></div>'}).join('')+'</div>'}).join('');
+  $('#stageCfg').innerHTML=cfg[tplCur].fa.map(function(s){var p=s.split(': ');return '<div><b>'+p[0]+'</b>'+esc(p[1])+'</div>'}).join('');
+}
+var dragSrc=null;
+$('#kanban').addEventListener('dragstart',function(e){var c=e.target.closest('.card');if(!c)return;dragSrc=[+c.dataset.ci,+c.dataset.ki];c.classList.add('drag');try{e.dataTransfer.setData('text/plain','x')}catch(x){}});
+$('#kanban').addEventListener('dragend',function(e){$$('.card.drag').forEach(function(c){c.classList.remove('drag')});$$('.col.over').forEach(function(c){c.classList.remove('over')})});
+$('#kanban').addEventListener('dragover',function(e){var col=e.target.closest('.col');if(col){e.preventDefault();$$('.col.over').forEach(function(c){if(c!==col)c.classList.remove('over')});col.classList.add('over')}});
+$('#kanban').addEventListener('drop',function(e){var col=e.target.closest('.col');if(!col||!dragSrc)return;e.preventDefault();var to=+col.dataset.ci,cols=tpls[tplCur];if(to===dragSrc[0])return;var k=cols[dragSrc[0]][3].splice(dragSrc[1],1)[0];k[2]=undefined;cols[dragSrc[0]][1]--;cols[to][1]++;cols[to][3].unshift(k);dragSrc=null;renderKanban()});
+$$('[data-tpl]').forEach(function(b){b.onclick=function(){tplCur=b.dataset.tpl;$$('[data-tpl]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});renderKanban()}});
+
+/* ---------- MATCH ---------- */
+var cands=[
+ {id:'a',ini:'SR',name:{fa:'سارا رضایی',en:'Sara Rezaei'},role:{fa:'Lead Engineer · بانک خصوصی',en:'Lead Engineer · private bank'},score:87,
+  strong:['Python','Distributed Systems','Fintech','Team Leadership'],partial:['Kubernetes'],missing:['PCI-DSS'],risk:{fa:'نقش فعلی به‌طور محسوس ارشدتر از این پوزیشن است',en:'Current role is significantly more senior'},
+  f:[92,88,85,90,70,95,80,84],hist:[['2023',{fa:'درخواست · رد شد',en:'Applied · Rejected'},'mut'],['2025',{fa:'درخواست · مصاحبه نهایی',en:'Applied · Final interview'},'warn'],['2026',{fa:'منبع‌یابی · فرایند جاری',en:'Sourced · In process'},'acc']]},
+ {id:'b',ini:'KM',name:{fa:'کیان مرادی',en:'Kian Moradi'},role:{fa:'Backend Engineer · استارتاپ پرداخت',en:'Backend Engineer · payments startup'},score:74,
+  strong:['Go','Payments APIs'],partial:['Team Leadership','Distributed Systems'],missing:['Kafka at scale'],risk:{fa:'دوره اطلاع سه‌ماهه',en:'Three-month notice period'},
+  f:[80,72,78,82,76,90,70,60],hist:[['2026',{fa:'معرفی کارمند · فرایند جاری',en:'Employee referral · In process'},'acc']]},
+ {id:'c',ini:'NA',name:{fa:'نیلوفر احمدی',en:'Niloufar Ahmadi'},role:{fa:'کاندیدای داخلی · Core Banking',en:'Internal · Core Banking'},score:66,internal:true,
+  strong:['Core Banking','Domain Knowledge','SQL'],partial:['Python'],missing:['Cloud-native'],risk:{fa:'ریسکی شناسایی نشد؛ جابه‌جایی داخلی نیاز به جانشین در تیم فعلی دارد',en:'No risk flagged; internal move needs a backfill in her current team'},
+  f:[64,70,60,95,72,90,78,70],hist:[['2021',{fa:'استخدام · Core Banking',en:'Hired · Core Banking'},'good'],['2026',{fa:'تحرک داخلی · فرایند جاری',en:'Internal mobility · In process'},'acc']]}];
+var facN=[{fa:'تطبیق مهارت',en:'Skill match'},{fa:'تجربه مرتبط',en:'Experience relevance'},{fa:'شباهت نقش',en:'Role similarity'},{fa:'زمینه صنعت',en:'Industry context'},{fa:'ارشدیت',en:'Seniority'},{fa:'زبان و مکان',en:'Language & location'},{fa:'مسیر شغلی',en:'Career trajectory'},{fa:'شواهد ارزیابی',en:'Assessment evidence'}];
+var candCur='a';
+function renderMatch(){
+  var c=cands.filter(function(x){return x.id===candCur})[0],fa=lang==='fa';
+  $('#candPick').innerHTML=cands.map(function(x){return '<button type="button" data-c="'+x.id+'" aria-pressed="'+(x.id===candCur)+'"><span class="av">'+x.ini+'</span><span style="display:grid;text-align:start"><b>'+esc(T(x.name))+'</b><small style="color:var(--muted);font-size:.72rem">'+esc(T(x.role))+'</small></span></button>'}).join('');
+  var col=c.score>=80?'var(--good)':c.score>=70?'var(--accent)':'var(--warn)';
+  $('#matchTop').innerHTML='<div><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--surface-2)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="'+col+'" stroke-width="3" pathLength="100" stroke-dasharray="'+c.score+' 100" stroke-linecap="round" style="transition:stroke-dasharray .6s"/></svg><div class="rv"><div><b>'+D(c.score)+'</b><span>'+(fa?'٪ تطبیق':'% match')+'</span></div></div></div>'+(c.internal?'<div style="text-align:center;margin-top:6px"><span class="pill acc">'+(fa?'کاندیدای داخلی':'Internal candidate')+'</span></div>':'')+'</div>'
+   +'<div class="why"><div class="lbl">'+(fa?'چرا این امتیاز؟':'Why this score?')+'</div>'
+   +'<div class="grp"><span class="gk" style="color:var(--good)">Strong</span><span class="tags">'+c.strong.map(function(s){return '<span class="tag s">'+esc(s)+'</span>'}).join('')+'</span></div>'
+   +'<div class="grp"><span class="gk" style="color:var(--warn)">Partial</span><span class="tags">'+c.partial.map(function(s){return '<span class="tag p">'+esc(s)+'</span>'}).join('')+'</span></div>'
+   +'<div class="grp"><span class="gk" style="color:var(--bad)">Missing</span><span class="tags">'+c.missing.map(function(s){return '<span class="tag m">'+esc(s)+'</span>'}).join('')+'</span></div>'
+   +'<div class="grp"><span class="gk">Risk</span><span style="font-size:.84rem">'+esc(T(c.risk))+'</span></div></div>';
+  $('#factors').innerHTML='<div class="lbl" style="margin-bottom:2px">'+(fa?'اجزای امتیاز':'Score components')+'</div>'+facN.map(function(n,i){return '<div class="fac"><span>'+esc(T(n))+'</span><span class="bar"><i style="width:'+c.f[i]+'%"></i></span><span class="fv">'+D(c.f[i])+'</span></div>'}).join('');
+  $('#hist').innerHTML='<span class="lbl">Candidate History</span>'+c.hist.map(function(h,i){return (i?'<span class="arr" style="color:var(--muted)"></span>':'')+'<span class="pill '+h[2]+'">'+D(h[0])+' · '+esc(T(h[1]))+'</span>'}).join('');
+}
+$('#candPick').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){candCur=b.dataset.c;renderMatch()}});
+
+/* ---------- SCORECARD ---------- */
+var sc={r:[4,4,3,null],rec:'Hire',submitted:false};
+var comps=[{n:'Strategic Thinking',e:{fa:'برای مقیاس‌پذیری سرویس تسویه، دو گزینه را با هزینه و ریسک مقایسه کرد.',en:'Compared two scaling options for settlement on cost and risk.'}},
+ {n:'Problem Solving',e:{fa:'مسئله قفل توزیع‌شده را مرحله‌به‌مرحله حل کرد و حالت خطا را پوشش داد.',en:'Solved the distributed lock problem step by step, including failure modes.'},ai:3.8},
+ {n:'Accountability',e:{fa:'یک حادثه تولید را با جزئیات و درس‌آموخته روایت کرد.',en:'Walked through a production incident with detail and lessons learned.'}},
+ {n:'Collaboration',e:{fa:'شواهد را اینجا ثبت کنید…',en:'Record evidence here…'}}];
+function renderSC(){
+  var fa=lang==='fa',h='';
+  comps.forEach(function(c,i){
+    h+='<div class="comp"><div class="top-r"><span class="name">'+c.n+'</span><span class="rates" role="group" aria-label="'+c.n+'">'+[1,2,3,4,5].map(function(v){return '<button type="button" data-ci="'+i+'" data-v="'+v+'" aria-pressed="'+(sc.r[i]===v)+'">'+D(v)+'</button>'}).join('')+'</span></div><div class="ev"><b>Evidence:</b> '+esc(T(c.e))+'</div>';
+    if(c.ai) h+='<div class="diff"><span class="ai-tag">AI suggested '+D(c.ai)+'</span><span>'+(fa?'امتیاز شما':'Your rating')+': <b class="mono">'+D(sc.r[i]||'—')+'</b></span>'+(sc.r[i]?'<span class="pill mut">Δ '+D(Math.abs(sc.r[i]-c.ai).toFixed(1))+' '+(fa?'ثبت می‌شود':'logged')+'</span>':'')+'</div>';
+    h+='</div>';
+  });
+  h+='<div class="lbl">Recommendation</div><div class="rec">'+['Strong Hire','Hire','Mixed','No Hire','Strong No Hire'].map(function(r){return '<button type="button" data-rec="'+r+'" aria-pressed="'+(sc.rec===r)+'">'+r+'</button>'}).join('')+'</div>';
+  var done=sc.r.every(function(x){return x});
+  h+='<div class="panel-scores">';
+  if(!sc.submitted){
+    h+='<div class="locked"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>'+(fa?'امتیاز ۲ مصاحبه‌گر دیگر تا ثبت اسکورکارت شما پنهان است.':'Scores from 2 other interviewers stay hidden until you submit.')+'</span></div>';
+    h+='<button type="button" class="btn primary" id="scSubmit" style="justify-self:start;padding:7px 14px;font-size:.85rem"'+(done?'':' disabled')+'>'+(done?(fa?'ثبت اسکورکارت':'Submit scorecard'):(fa?'همه شایستگی‌ها را امتیاز دهید':'Rate every competency first'))+'</button>';
+  } else {
+    h+='<div class="ps-row"><b>'+(fa?'شما':'You')+'</b><span class="mono">'+D((sc.r.reduce(function(a,b){return a+b},0)/4).toFixed(2))+'</span><span class="pill good">'+sc.rec+'</span></div><div class="ps-row"><b>Panelist 2</b><span class="mono">'+D('4.25')+'</span><span class="pill good">Strong Hire</span></div><div class="ps-row"><b>Panelist 3</b><span class="mono">'+D('3.50')+'</span><span class="pill warn">Mixed</span></div><div style="font-size:.78rem;color:var(--muted)">'+(fa?'نرخ تکمیل اسکورکارت این مصاحبه: ':'Scorecard completion for this interview: ')+D('100%')+'</div>';
+  }
+  h+='</div>';
+  $('#scorecard').innerHTML=h;
+  var s=$('#scSubmit');if(s)s.onclick=function(){sc.submitted=true;renderSC()};
+}
+$('#scorecard').addEventListener('click',function(e){var b=e.target.closest('[data-ci]');if(b&&!sc.submitted){sc.r[+b.dataset.ci]=+b.dataset.v;renderSC();return}var r=e.target.closest('[data-rec]');if(r){sc.rec=r.dataset.rec;renderSC()}});
+
+/* ---------- OFFER ---------- */
+var offers=[{v:'v1',d:'10-14',base:500,bonus:'10%',st:{fa:'رد شد توسط کاندیدا',en:'Declined by candidate'},p:'bad',who:'Recruiter → HM → C&B'},
+ {v:'v2',d:'10-21',base:550,bonus:'12%',st:{fa:'در انتظار CHRO',en:'Awaiting CHRO'},p:'warn',who:'C&B → HRBP → CHRO'},
+ {v:'Final',d:'—',base:550,bonus:'12% + sign-on',st:{fa:'پیش‌نویس',en:'Draft'},p:'mut',who:'CHRO → CEO'}];
+var offCur=1;
+function renderOffer(){
+  var o=offers[offCur],fa=lang==='fa',min=480,max=620,mid=550,cr=(o.base/mid);
+  $('#offerVers').innerHTML=offers.map(function(x,i){return '<button type="button" class="ver" data-o="'+i+'" aria-pressed="'+(i===offCur)+'"><b>Offer '+x.v+'</b><small>'+D(x.d)+'</small></button>'}).join('');
+  var pos=(o.base-min)/(max-min)*100;
+  $('#offerBody').innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>Sara Rezaei · Senior Backend Engineer</b><span class="pill '+o.p+'">'+esc(T(o.st))+'</span></div>'
+   +'<div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="l">Base / month</div><div class="v">'+D(o.base)+'M</div><div class="d">IRR</div></div><div class="kpi"><div class="l">Compa Ratio</div><div class="v">'+D(cr.toFixed(2))+'</div><div class="d">Band G7</div></div><div class="kpi"><div class="l">Bonus</div><div class="v" style="font-size:1rem">'+D(o.bonus)+'</div><div class="d">annual</div></div></div>'
+   +'<div class="cr"><div class="lbl">'+(fa?'جایگاه در باند حقوقی':'Position in salary band')+'</div><div class="scale"><span class="mid"></span><span class="pin" style="left:calc('+pos+'% - 1px)"></span></div><div class="ends"><span>'+D(min)+'M</span><span>mid '+D(mid)+'M</span><span>'+D(max)+'M</span></div></div>'
+   +'<div style="font-size:.84rem"><span class="lbl">Approval · </span>'+esc(o.who)+'</div>'
+   +(offCur===1?'<div class="warnbox"><span class="ai-tag">AI</span><div>'+(fa?'کاندیدا پیشنهاد رقیب دارد. احتمال پذیرش v2 حدود ':'Candidate has a competing offer. Estimated v2 acceptance: ')+D('64%')+(fa?' برآورد می‌شود؛ افزودن sign-on این عدد را به ':'; adding a sign-on lifts it to about ')+D('81%')+(fa?' می‌رساند.':'.')+'</div></div>':'');
+}
+$('#offerVers').addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b){offCur=+b.dataset.o;renderOffer()}});
+
+/* ---------- WORKSPACES ---------- */
+var wsCur='rec';
+function renderWS(){
+  var fa=lang==='fa',h='';
+  $('#wsUrl').textContent={rec:'/home/recruiter',hm:'/home/hiring-manager',exec:'/cockpit/executive'}[wsCur];
+  if(wsCur==='rec'){
+    h='<div><b style="font-size:1.1rem">'+(fa?'صبح بخیر نگار':'Good morning, Negar')+'</b><div class="lbl">'+(fa?D('چهارشنبه ۷ آبان 1405')+' · Oct 28, 2026':'Wednesday, Oct 28, 2026 · ۷ آبان ۱۴۰۵')+'</div></div>'
+     +'<div class="kpis"><div class="kpi"><div class="l">Active Reqs</div><div class="v">'+D(17)+'</div><div class="d"><span class="dn">'+D(4)+' critical</span> · '+D(3)+' at risk</div></div><div class="kpi"><div class="l">Active Candidates</div><div class="v">'+D(184)+'</div><div class="d">'+D(21)+' need action</div></div><div class="kpi"><div class="l">'+(fa?'مصاحبه‌های امروز':"Today's interviews")+'</div><div class="v">'+D(8)+'</div><div class="d">'+D(7)+' waiting HM</div></div><div class="kpi"><div class="l">SLA Risks</div><div class="v dn">'+D(12)+'</div><div class="d">'+D(18)+' tasks</div></div></div>'
+     +'<div class="ws-grid"><div class="box"><div class="lbl">'+(fa?'صف اقدام من':'My action queue')+'</div><div class="list">'
+     +'<div class="li"><div>Sara R. · Technical Interview<div class="sub">'+(fa?'زمان‌بندی نشده · '+D(46)+' ساعت':'Not scheduled · 46h')+'</div></div><span class="pill bad">SLA</span></div>'
+     +'<div class="li"><div>REQ-2026-140 · Product Designer<div class="sub">'+(fa?'جلسه تصمیم لازم است':'Decision meeting needed')+'</div></div><span class="pill warn">'+(fa?'امروز':'Today')+'</span></div>'
+     +'<div class="li"><div>Kian M. · Reference Check<div class="sub">'+(fa?'یک معرف پاسخ نداده':'One referee pending')+'</div></div><span class="pill mut">'+(fa?'پیگیری':'Follow up')+'</span></div>'
+     +'<div class="li"><div>REQ-2026-128 · Data Engineer<div class="sub">'+(fa?'پوشش پایپلاین زیر هدف':'Pipeline coverage below target')+'</div></div><span class="pill ai">AI</span></div>'
+     +'</div></div><div class="attn"><div class="h"><span class="ai-tag">AI</span>'+(fa?'پیشنهادهای امروز':'Recommendations')+'</div><ul><li><b>'+D(5)+'</b>'+(fa?'کاندیدا نیاز به پیگیری دارند':'candidates need follow-up')+'</li><li><b>'+D(2)+'</b>'+(fa?'شغل پایپلاین ضعیف دارند':'jobs have weak pipelines')+'</li><li><b>'+D(1)+'</b>'+(fa?'پیشنهاد احتمالاً در ریسک است':'offer is likely at risk')+'</li></ul></div></div>';
+  }
+  if(wsCur==='hm'){
+    h='<div><b style="font-size:1.1rem">'+(fa?'موقعیت‌های باز من':'My open positions')+'</b><div class="lbl">Payment Team · '+(fa?'مدیر استخدام':'Hiring manager')+'</div></div>'
+     +'<div class="ws-grid"><div class="box"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Senior Backend Engineer</b><span class="pill bad">Risk: High</span></div>'
+     +'<div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><div class="l">Pipeline Health</div><div class="v">'+D('74%')+'</div></div><div class="kpi"><div class="l">Shortlisted</div><div class="v">'+D(8)+'</div></div><div class="kpi"><div class="l">Interview</div><div class="v">'+D(3)+'</div></div><div class="kpi"><div class="l">Final</div><div class="v">'+D(1)+'</div></div></div>'
+     +'<div style="font-size:.84rem">'+(fa?'تاریخ هدف: ':'Target hire date: ')+'<b>'+(fa?D('۲۴ آذر 1405')+' · Dec 15, 2026':'Dec 15, 2026 · ۲۴ آذر ۱۴۰۵')+'</b></div></div>'
+     +'<div class="box"><div class="lbl">'+(fa?'منتظر شما':'Waiting for you')+'</div><div class="list"><div class="li"><div>'+(fa?'بررسی رزومه':'CV review')+' · '+D(4)+' '+(fa?'نفر':'candidates')+'<div class="sub">'+(fa?D('71')+' ساعت، SLA ':'71h, SLA ')+D('48h')+'</div></div><span class="pill bad">'+(fa?'عقب':'Late')+'</span></div><div class="li"><div>Scorecard · Sara R.<div class="sub">'+(fa?'مصاحبه دیروز':'Interviewed yesterday')+'</div></div><span class="pill warn">'+(fa?'امروز':'Due today')+'</span></div><div class="li"><div>'+(fa?'تأیید پیشنهاد':'Offer approval')+' · v2<div class="sub">C&amp;B</div></div><span class="pill mut">'+(fa?'بعدی':'Next')+'</span></div></div>'
+     +'<button type="button" class="btn primary" style="justify-self:start;padding:7px 14px;font-size:.85rem">'+(fa?'بررسی ۴ رزومه':'Review 4 CVs')+'</button></div></div>';
+  }
+  if(wsCur==='exec'){
+    var vel=[['Time to Approve',4],['Time to Start Recruiting',3],['Time to Shortlist',9],['Time to Interview',7],['Time to Offer',8],['Time to Accept',4],['Time to Start',21]];
+    h='<div class="kpis"><div class="kpi"><div class="l">Approved Positions</div><div class="v">'+D(823)+'</div><div class="d">'+D(37)+' vacant</div></div><div class="kpi"><div class="l">Hiring Delivery</div><div class="v">'+D('17/42')+'</div><div class="d">forecast '+D(31)+'</div></div><div class="kpi"><div class="l">Quality of Hire</div><div class="v">'+D('81%')+'</div><div class="d up">'+D('90-day retention 93%')+'</div></div><div class="kpi"><div class="l">Cost per Hire</div><div class="v">'+D('142M')+'</div><div class="d">IRR · agency '+D('18%')+'</div></div></div>'
+     +'<div class="ws-grid"><div class="box"><div class="lbl">Velocity · '+(fa?'میانه روز':'median days')+'</div><div class="velo">'+vel.map(function(v){return '<div class="vrow"><span>'+v[0]+'</span><span class="bar"><i class="'+(v[1]>=9?'w':'')+'" style="width:'+(v[1]/21*100)+'%"></i></span><span class="c">'+D(v[1])+'d</span></div>'}).join('')+'</div></div>'
+     +'<div class="box"><div class="lbl">Hiring by Business Unit</div><div class="list"><div class="li"><span>Software</span><span><span class="mono">'+D('9/18')+'</span> <span class="pill warn">At risk</span></span></div><div class="li"><span>Commercial</span><span><span class="mono">'+D('4/9')+'</span> <span class="pill good">On track</span></span></div><div class="li"><span>Factory</span><span><span class="mono">'+D('4/15')+'</span> <span class="pill bad">Critical</span></span></div></div><p class="note">'+(fa?'بیشترین تأخیر: Time to Start. دوره اطلاع کاندیداها ۷۰٪ این زمان را می‌سازد.':'Largest delay: Time to Start. Candidate notice periods make up 70% of it.').replace(/[0-9]/g,function(d){return fa?FA[d]:d})+'</p></div></div>';
+  }
+  $('#wsBody').innerHTML=h;
+  $$('#wsTabs [data-ws]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.ws===wsCur)});
+}
+$('#wsTabs').addEventListener('click',function(e){var b=e.target.closest('[data-ws]');if(b){wsCur=b.dataset.ws;renderWS()}});
+
+/* ---------- HEALTH ---------- */
+var health=[['Pipeline Coverage',80],['Candidate Quality',75],['HM Response',42],['Recruiter Activity',91],['Stage Velocity',63],['Offer Probability',70]];
+function renderHealth(){$('#healthBars').innerHTML=health.map(function(h){return '<div class="vrow" style="grid-template-columns:112px 1fr 30px"><span>'+h[0]+'</span><span class="bar"><i class="'+(h[1]<50?'w':'')+'" style="width:'+h[1]+'%"></i></span><span class="c">'+D(h[1])+'</span></div>'}).join('')}
+
+/* ---------- AGENT ---------- */
+var lvlN=['Recommend','Draft','Execute w/ approval','Auto-execute'];
+var acts=[{t:{fa:'تماس با Sara R. درباره پیشنهاد رقیب',en:'Contact Sara R. about her competing offer'},s:{fa:'پیش‌نویس پیام آماده است',en:'Message drafted'},l:1},
+ {t:{fa:'ارجاع مصاحبه عقب‌افتاده REQ-2026-184',en:'Escalate overdue interview on REQ-2026-184'},s:{fa:'به سرپرست جذب',en:'To recruiting lead'},l:2},
+ {t:{fa:'یادآوری ۲ اسکورکارت عقب‌افتاده',en:'Remind 2 overdue scorecards'},s:{fa:'اعلان به مصاحبه‌گران',en:'Notify interviewers'},l:3},
+ {t:{fa:'منبع‌یابی ۱۰ کاندیدا برای REQ-128',en:'Source 10 candidates for REQ-128'},s:{fa:'از Talent Pool و LinkedIn',en:'From talent pool and LinkedIn'},l:2},
+ {t:{fa:'زمان‌بندی جلسه تصمیم REQ-140',en:'Schedule decision meeting for REQ-140'},s:{fa:'Google Calendar',en:'Google Calendar'},l:2}];
+var cap=2;
+function renderAgent(){
+  $('#agentActs').innerHTML=acts.map(function(a){var eff=Math.min(a.l,cap);return '<div class="act"><div>'+esc(T(a.t)).replace(/[0-9]/g,function(d){return lang==='fa'?FA[d]:d})+'<div class="sub">'+esc(T(a.s))+'</div></div><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(eff<a.l?'<span class="lvl l'+a.l+' cap">'+lvlN[a.l]+'</span>':'')+'<span class="lvl l'+eff+'">'+lvlN[eff]+'</span></span></div>'}).join('');
+  $$('#autoSeg [data-cap]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.cap===cap)});
+}
+$('#autoSeg').addEventListener('click',function(e){var b=e.target.closest('[data-cap]');if(b){cap=+b.dataset.cap;renderAgent()}});
+
+/* ---------- NL ANALYTICS ---------- */
+var qs=[
+ {q:{fa:'چرا Time to Hire این ماه بالا رفته؟',en:'Why did Time to Hire go up this month?'},
+  a:{fa:'Time to Hire از ۳۲ به ۳۸ روز رسیده. ۴٫۱ روز از این افزایش در مرحله بررسی مدیر استخدام تیم Software است و ۱٫۶ روز در تأیید پیشنهاد. سهم رکروترها تغییری نکرده.',en:'Time to Hire rose from 32 to 38 days. 4.1 days of the increase sit in Software hiring-manager review and 1.6 days in offer approval. Recruiter time is flat.'},
+  bars:[['HM Review',4.1],['Offer Approval',1.6],['Recruiter',0.3]]},
+ {q:{fa:'کدام رکروتر بیشترین Offer Acceptance را داشته؟',en:'Which recruiter has the highest offer acceptance?'},
+  a:{fa:'در سه ماه اخیر نگار با ۸۷٪ (۷ از ۸)، سپس امید با ۸۰٪ و سارا با ۷۱٪.',en:'Over the last quarter: Negar at 87% (7 of 8), then Omid at 80% and Sara at 71%.'},
+  bars:[['Negar',87],['Omid',80],['Sara',71]]},
+ {q:{fa:'نرخ قبولی مصاحبه فنی تیم پرداخت در سه ماه گذشته',en:'Technical interview pass rate for Payments, last 3 months'},
+  a:{fa:'نرخ قبولی از ۴۴٪ در مرداد به ۱۸٪ در مهر رسیده؛ هم‌زمان با تغییر پنل فنی در شهریور.',en:'The pass rate fell from 44% in August to 18% in October, coinciding with the technical panel change in September.'},
+  bars:[['Aug',44],['Sep',29],['Oct',18]]}];
+function answer(i){
+  var x=qs[i],fa=lang==='fa',max=Math.max.apply(null,x.bars.map(function(b){return b[1]}));
+  $('#nlqAns').innerHTML='<div class="fade-in" style="display:grid;gap:10px"><div style="display:flex;gap:8px;align-items:center"><span class="ai-tag">AI</span><b>'+esc(T(x.q))+'</b></div><p>'+esc(D(T(x.a)))+'</p><div class="velo">'+x.bars.map(function(b){return '<div class="vrow" style="grid-template-columns:110px 1fr 46px"><span>'+b[0]+'</span><span class="bar"><i style="width:'+(b[1]/max*100)+'%"></i></span><span class="c">'+D(b[1])+'</span></div>'}).join('')+'</div><div style="font-size:.74rem;color:var(--muted)">'+(fa?'منبع: داده زنده ATS · قابل ذخیره به‌عنوان گزارش':'Source: live ATS data · save as report')+'</div></div>';
+}
+function renderNLQ(){
+  var fa=lang==='fa';
+  $('#nlqIn').placeholder=fa?'از داده‌های جذب بپرسید…':'Ask your hiring data…';
+  $('#nlqSugg').innerHTML=qs.map(function(x,i){return '<button type="button" data-q="'+i+'">'+esc(T(x.q))+'</button>'}).join('');
+  if(!$('#nlqAns').dataset.i) $('#nlqAns').dataset.i='0';
+  var di=$('#nlqAns').dataset.i; if(di==='x') { $('#nlqAns').innerHTML='<p style="color:var(--muted)">'+(fa?'این نسخه نمایشی فقط به سه سؤال نمونه بالا پاسخ می‌دهد. در محصول، هر سؤال روی داده واقعی ATS اجرا می‌شود.':'This demo answers only the three sample questions above. In the product, any question runs against live ATS data.')+'</p>' } else answer(+di);
+}
+$('#nlqSugg').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b){$('#nlqAns').dataset.i=b.dataset.q;$('#nlqIn').value=T(qs[+b.dataset.q].q);answer(+b.dataset.q)}});
+$('#nlqForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#nlqIn').value.trim();if(!v)return;var idx=-1;qs.forEach(function(x,i){if(x.q.fa===v||x.q.en===v)idx=i});$('#nlqAns').dataset.i=idx<0?'x':String(idx);renderNLQ()});
+
+/* ---------- PERMISSIONS ---------- */
+var perm=[['Super Admin','ffffff'],['TA Admin','ffffff'],['Recruiting Lead','sssssf'],['Recruiter','rssssr'],['Hiring Manager','rsssrs'],['Interviewer','nnrsnn'],['HRBP','rssrrs'],['C&B','rrnnfs'],['Executive','rrrrrf'],['Agency','nnsnnn'],['Candidate','nnsnsn']];
+function renderPerm(){$('#permBody').innerHTML=perm.map(function(p){return '<tr><td>'+esc(p[0])+'</td>'+p[1].split('').map(function(c){return '<td><i class="dot '+c+'" aria-label="'+({f:'full',s:'scoped',r:'read',n:'none'}[c])+'"></i></td>'}).join('')+'</tr>'}).join('')}
+
+/* ---------- DEMO FORM ---------- */
+$('#demoForm').addEventListener('submit',function(e){e.preventDefault();var fa=lang==='fa';var n=$('#d-name').value.trim(),c=$('#d-co').value.trim(),m=$('#d-mail').value.trim();var err=$('#demoErr');
+  if(!n||!c||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){err.textContent=fa?'نام، سازمان و یک ایمیل کاری معتبر را وارد کنید.':'Enter your name, company and a valid work email.';err.hidden=false;return}
+  err.hidden=true;var ok=$('#demoOk');ok.textContent=fa?('ممنون '+n+'. درخواست شما در این صفحه ثبت شد. این نسخه نمونه به سرور متصل نیست، پس برای هماهنگی جلسه از کانال مستقیم استفاده کنید.'):('Thanks, '+n+'. Your request is recorded on this page. This prototype is not connected to a server, so please arrange the session through a direct channel.');ok.hidden=false});
+
+/* ---------- LANGUAGE ---------- */
+function applyLang(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+  document.body.classList.toggle('en',lang==='en');
+  $('#lang-fa').setAttribute('aria-pressed',lang==='fa'); $('#lang-en').setAttribute('aria-pressed',lang==='en');
+  renderNums(); renderFunnel($('#heroFunnel'),funnel); renderLinFunnel($('#recFunnel'),recF); renderChain(); renderLayers(); wizPane(); jdBody(); renderKanban(); renderMatch(); renderSC(); renderOffer(); renderWS(); renderHealth(); renderAgent(); renderNLQ(); renderPerm();
+}
+function setLang(l){lang=l;try{localStorage.setItem('rahyab-lang',l)}catch(e){}applyLang()}
+$('#lang-fa').onclick=function(){setLang('fa')}; $('#lang-en').onclick=function(){setLang('en')};
+$$('[data-jump]').forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.jump).scrollIntoView()}});
+applyLang();
+})();
+</script>
+
+</body></html>
